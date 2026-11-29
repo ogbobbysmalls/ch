@@ -14,7 +14,8 @@
 <title>B&amp;C Go China</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap&text=%E4%BB%8A%E4%B9%A6%E5%9C%BA%E7%BB%83%E5%8F%A5%E8%AF%91%E6%95%B0%E8%8D%B7%E4%B8%AD%E5%9B%BD%E7%94%A8%E5%90%83%E8%BD%A6%E8%B7%AF%E9%92%B1%E4%BD%8F%E4%B9%B0%E6%9D%91%E8%81%8A%E6%95%91%E6%87%82%E8%A1%8C">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap&text=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789%20.%2C%3A%3B%21%3F%27%E2%80%99%E2%80%98%22%E2%80%9C%E2%80%9D%28%29-%E2%80%93%E2%80%94%26%2F%2B%25%E2%82%AC%C2%A5%C2%B7%E2%80%A6%C3%97%23%40%2A_%C3%A9%C3%AB%C3%A8%C3%AA%C3%AF%C3%AD%C3%B6%C3%B3%C3%BC%C3%BA%C3%A0%C3%A1%C3%A4%C3%A2%C3%A7%C3%B1%C3%89">
 <style>:root{padding-top:env(safe-area-inset-top,0px);color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}</style>
 </head>
@@ -432,6 +433,31 @@ nav.tabs button.goldtab[aria-current="page"] .han{color:#9F1D17}
 .obar{border-top:2px solid var(--gold)}
 .sheet{border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--gold)}
 .toast{border-radius:4px}
+/* === Analyse-ronde: contrast, home, laden === */
+:root{--gold-text:#85621F}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--gold-text:#D6B067}}
+:root[data-theme="dark"]{--gold-text:#D6B067}
+.eyebrow{color:var(--gold-text)}
+.train .eyebrow{color:#FFF1D6}
+.day.today{color:var(--seal);border-color:var(--seal)}
+.train .chip[aria-pressed="true"],.train .go{color:#2A1A10}
+.qchips .chip .han{color:var(--seal)}
+.day.prac{color:var(--ink)}
+nav.tabs .in button{color:color-mix(in srgb,#FCEFD2 86%,transparent)}
+nav.tabs .in button .han{color:color-mix(in srgb,#FCEFD2 78%,transparent)}
+nav.tabs .in button.goldtab{color:#3F2E12}
+nav.tabs .in button.goldtab .han{color:#5E4318}
+nav.tabs{background:#9F1D17}
+.homeqs{display:flex;flex-direction:column;gap:8px}
+.tools2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tools2 .lang{width:100%;min-width:0}
+.tools2 .ll{font-size:.95rem}
+.lseal.emo{background:var(--gold-soft);box-shadow:none;transform:none;font-family:inherit;font-size:1.1rem}
+.ltxt .ll,.ltxt small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.secph{min-height:420px}
+@media (max-width:359px){.qgrid{grid-template-columns:1fr}}
+@media (pointer:coarse){.icon-btn{width:44px;height:44px}}
+.settings .sync{display:flex;gap:8px;align-items:center;color:var(--muted);margin:0}
 </style>
 
 <div id="app" class="wrap"></div>
@@ -588,7 +614,7 @@ const INTERVAL=[0, 30*60e3, 8*H, 1*D, 3*D, 7*D];
 
 // ---------- Helpers ----------
 const $=s=>document.querySelector(s);
-function h(tag,attrs,...kids){const e=document.createElement(tag);if(attrs)for(const[k,v]of Object.entries(attrs)){if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='html')e.innerHTML=v;else e.setAttribute(k,v===true?'':v)}for(const k of kids.flat()){if(k==null||k===false)continue;e.append(k.nodeType?k:document.createTextNode(String(k)))}return e}
+function h(tag,attrs,...kids){const e=document.createElement(tag);if(attrs&&typeof attrs.class==='string'&&/\b(han|prompt-zh|ozh|tzh|zhbig|zhsmall)\b/.test(attrs.class)&&!attrs.lang)e.setAttribute('lang','zh-CN');if(attrs)for(const[k,v]of Object.entries(attrs)){if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='html')e.innerHTML=v;else e.setAttribute(k,v===true?'':v)}for(const k of kids.flat()){if(k==null||k===false)continue;e.append(k.nodeType?k:document.createTextNode(String(k)))}return e}
 const dkey=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const addDays=(k,n)=>{const[y,m,d]=k.split('-').map(Number);return dkey(new Date(y,m-1,d+n,12).getTime())};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1342,7 +1368,7 @@ function renderBook(app){
     h('div',{class:'row between'},h('div',null,h('div',{class:'eyebrow'},'Zinnenboek · 书'),h('h1',{style:'font-size:1.5rem'},PHRASES.length+' zinnen en woorden')),h('div',{class:'row',style:'flex-wrap:nowrap'},offlineBtn(),langBtn('zh','中文','Chinees',false,enterZh,'Wissel naar Chinees voor een local'))),
     sfield(search,()=>{book.q='';paintSearch()}),jumps);
   app.replaceChildren(head,h('div',{id:'bbody',style:'display:flex;flex-direction:column;gap:18px'},h('div',{id:'bres',hidden:true,style:'display:flex;flex-direction:column;gap:12px'}),h('div',{id:'bdef',style:'display:flex;flex-direction:column;gap:18px'})));paintBookBody()}
-function jump(id){book.q='';const s=$('#bsearch');if(s){s.value='';s.dispatchEvent(new Event('input'))}paintSearch();const el=document.getElementById(id);if(el){const y=el.getBoundingClientRect().top+window.scrollY-($('.bookhead')?.offsetHeight||0)-8;window.scrollTo({top:y,behavior:'auto'})}}
+function jump(id){flushSections();book.q='';const s=$('#bsearch');if(s){s.value='';s.dispatchEvent(new Event('input'))}paintSearch();const el=document.getElementById(id);if(el){const y=el.getBoundingClientRect().top+window.scrollY-($('.bookhead')?.offsetHeight||0)-8;window.scrollTo({top:y,behavior:'auto'})}}
 function catTiles(){const t=c=>h('button',{class:'ctile'+(c.food?' food':''),onclick:()=>jump('sec-'+c.id)},h('span',{class:'ce'},c.e),h('span',{class:'cl'},c.s));
   return h('div',{style:'display:flex;flex-direction:column;gap:10px'},
     h('button',{class:'orderbanner',onclick:openOrder},h('span',{class:'ce'},'🥢'),h('span',{style:'display:flex;flex-direction:column;text-align:left'},h('strong',null,'Bestelkaart'),h('span',{class:'small'},'Tik kip 🐔, pittigheid 🌶️ en wat er niet in mag 🚫. Je krijgt één Chinese zin om te laten zien.'))),
@@ -1363,7 +1389,14 @@ function paintBookBody(){const def=$('#bdef');if(!def)return;const favs=favList(
     catTiles(),
     section('sec-fav','⭐ Favorieten',favs,'Tik op het sterretje bij een zin om hem hier te bewaren.'),
     section('sec-freq','🔥 Veelgebruikt',frequent(),''),
-    ...PBC.map(c=>section('sec-'+c.id,c.e+'  '+c.nl,PHRASES.filter(p=>p.c===c.id),'',c.food?h('button',{class:'btn',style:'padding:6px 12px;font-size:.82rem',onclick:openOrder},'🥢 Bestelkaart'):null)));paintSearch()}
+    ...PBC.map(c=>h('section',{id:'sec-'+c.id,class:'secph'})));
+  clearTimeout(secTimer);secPending=PBC.slice();fillSections(2);paintSearch()}
+// Categorieën in kleine porties opbouwen, zodat het zinnenboek direct opent.
+let secTimer=null,secPending=[];
+function catSection(c){return section('sec-'+c.id,c.e+'  '+c.nl,PHRASES.filter(p=>p.c===c.id),'',c.food?h('button',{class:'btn',style:'padding:6px 12px;font-size:.82rem',onclick:openOrder},'🥢 Bestelkaart'):null)}
+function fillSections(n){if(book.q.trim()&&secPending.length){secTimer=setTimeout(()=>fillSections(2),400);return}while(n-->0&&secPending.length){const c=secPending.shift();const ph=document.getElementById('sec-'+c.id);if(ph&&ph.classList.contains('secph'))ph.replaceWith(catSection(c))}
+  secTimer=secPending.length?setTimeout(()=>fillSections(2),30):null}
+function flushSections(){clearTimeout(secTimer);fillSections(999)}
 
 // ---------- Offline-versie ----------
 let DL=null;if(window.claude&&window.claude.use){claude.use('downloads').then(d=>{DL=d;const b=$('#offbtn');if(b)b.hidden=!DL}).catch(()=>{})}
@@ -1414,8 +1447,7 @@ function renderHome(app){
   const head=h('div',{class:'top'},
     h('div',null,h('div',{class:'brand'},h('span',{class:'brandseal','aria-hidden':'true'},'中国'),h('span',{class:'eyebrow'},'B&C Go China')),
       h('div',{class:'days'},h('b',{class:'num'},dl),h('h1',null,dl===1?'dag te gaan':'dagen te gaan')),
-      h('p',{class:'muted small'},'Reis tot '+fmtDate(S.tripEnd)+'. Elke dag een beetje beter.')),
-    h('div',{class:'sync',id:'sync'}));
+      h('p',{class:'muted small'},'Reis tot '+fmtDate(S.tripEnd)+'. Elke dag een beetje beter.')));
 
   const chips=h('div',{class:'chips',role:'group','aria-label':'Hoeveel tijd heb je?'},...[2,5,10,15].map(m=>h('button',{class:'chip','aria-pressed':String(S.mins===m),onclick:()=>{S.mins=m;planCache=null;saveLocal();render()}},m+' min')));
   const train=h('section',{class:'train'},
@@ -1466,11 +1498,16 @@ function renderHome(app){
         h('div',{class:'muted small'},fmtWhen(u.t)+(u.ok?' · begrepen':' · met moeite'))))}))):null;
 
   const settings=h('section',{class:'panel'},h('h3',null,'Instellingen'),h('div',{class:'settings'},
+    h('p',{class:'sync small',id:'sync'}),
     h('label',{for:'tripend'},'Laatste dag van je reis',h('input',{type:'date',id:'tripend',value:S.tripEnd,onchange:e=>{if(e.target.value){S.tripEnd=e.target.value;if(S.start>S.tripEnd)S.start=S.tripEnd;commit();render()}}})),
     h('label',{for:'autop'},'Uitspraak automatisch afspelen',h('input',{type:'checkbox',id:'autop',checked:S.autoplay?true:null,onchange:e=>{S.autoplay=e.target.checked;commit()}})),
     h('p',{class:'muted small'},audioOK()?'Uitspraak via de Chinese stem van je apparaat.':'Op dit apparaat is (nog) geen Chinese stem gevonden. Op iPhone: Instellingen › Toegankelijkheid › Gesproken materiaal › Stemmen › Chinees.')));
 
-  const qs=h('form',{class:'qs',role:'search',onsubmit:e=>{e.preventDefault();book.q=$('#hsearch').value;setView('book')}},sfield(h('input',{class:'search',id:'hsearch',type:'search',enterkeyhint:'search',autocomplete:'off',placeholder:'Zoek een zin…'}),null,'grow'),h('button',{class:'btn primary',type:'submit'},'Zoek'),h('button',{class:'btn',type:'button',onclick:openOrder,'aria-label':'Bestelkaart'},'🥢'),langBtn('zh','中文',null,false,enterZh,'Chinese modus voor een local'));
+  const qs=h('div',{class:'homeqs'},
+    h('form',{class:'qs',role:'search',onsubmit:e=>{e.preventDefault();book.q=$('#hsearch').value;setView('book')}},sfield(h('input',{class:'search',id:'hsearch',type:'search',enterkeyhint:'search',autocomplete:'off',placeholder:'🔍 Zoek een zin, bijv. toilet, rekening…','aria-label':'Zoek een zin in het zinnenboek'}),null,'grow')),
+    h('div',{class:'tools2'},
+      h('button',{class:'lang',type:'button',onclick:openOrder},h('span',{class:'lseal emo','aria-hidden':'true'},'🥢'),h('span',{class:'ltxt'},h('span',{class:'ll'},'Bestelkaart'),h('small',null,'Eten samenstellen'))),
+      langBtn('zh','Local-modus','给中国朋友用',false,enterZh,'Chinese modus: geef je telefoon aan een local')));
   const quickP=quickPanel(8,()=>{setView('book');setTimeout(()=>jump('sec-kort'),0)},true);
   app.replaceChildren(...[head,qs,quickP,train,quick,todayP,prog,tryP,logP,settings].filter(Boolean));paintSync()}
 function suggestUse(n){const now=Date.now();return ITEMS.filter(i=>{const p=peek(i.id);return p&&p.s>0}).map(i=>{const p=peek(i.id);return{i,s:i.u*3+(p.b>=2?4:0)-(p.u||0)*3-(p.lu&&now-p.lu<D?10:0)+(i.l===1?3:0)}}).sort((a,b)=>b.s-a.s).slice(0,n).map(x=>x.i).concat(ITEMS.filter(i=>!peek(i.id)&&i.l===1)).slice(0,n)}
@@ -1740,7 +1777,7 @@ function translator(from){const zh=from==='zh';
     else parts.push(h('div',{class:'fb bad'},h('strong',null,zh?'现在无法翻译（可能没有网络）。':'Vertalen lukt nu niet (waarschijnlijk geen internet).'),h('span',null,zh?'请看下面的相似句子，或者打开翻译网站：':'Bekijk de vergelijkbare zinnen hieronder of open een vertaalsite:'),extLinks(t,from)));
     if(m.length)parts.push(h('h3',null,zh?'句子库里的相似句子':'Vergelijkbare zinnen uit het zinnenboek'),h('div',{class:'list'},...m.map(p=>zh?zhRow(p):bookRow(p))));
     out.replaceChildren(...parts)}
-  return h('div',{class:'translator'},ta,h('button',{class:'btn primary big',onclick:run},zh?'翻译成荷兰语':'Vertaal naar Chinees'),out)}
+  return h('div',{class:'translator'},ta,h('button',{class:'btn primary big',onclick:run},zh?'翻译成荷兰语':'Vertaal naar Chinees'),h('p',{class:'muted small'},zh?'翻译需要网络。没有网络时会显示相似的句子。':'Vertalen werkt alleen met internet. Zonder internet zie je vergelijkbare zinnen.'),out)}
 function openTranslate(){const layer=h('div',{class:'builder',role:'dialog','aria-modal':'true','aria-label':'Typ en vertaal'});
   const close=()=>layer.remove();
   layer.append(h('div',{class:'bwrap'},h('div',{class:'row between'},h('div',null,h('div',{class:'eyebrow'},'Vertalen · 翻译'),h('h1',{style:'font-size:1.5rem'},'✍️ Typ en vertaal')),h('button',{class:'icon-btn','aria-label':'Sluiten',onclick:close},icon('x'))),
