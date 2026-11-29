@@ -272,6 +272,16 @@ nav.tabs::before{top:2px;height:8px;background-size:auto 8px}
 .lang.big .ltxt small{font-size:.8rem}
 .qs .lang{padding:5px 10px 5px 5px}
 .show .lang{padding:6px 14px 6px 6px}
+/* actieve pagina in menubalk */
+nav.tabs .in button{position:relative;color:color-mix(in srgb,#FCEFD2 62%,transparent)}
+nav.tabs .in button .han{color:color-mix(in srgb,#FCEFD2 58%,transparent);width:34px;height:34px;display:grid;place-items:center;border-radius:50%;margin-bottom:1px;transition:background .2s,color .2s}
+nav.tabs .in button[aria-current="page"]{color:#FCEFD2;font-weight:700}
+nav.tabs .in button[aria-current="page"] .han{background:#F2CF78;color:#9F1D17;box-shadow:0 0 0 2px #9F1D17,0 0 0 3px #F2CF78}
+nav.tabs .in button.goldtab{color:#5A4420}
+nav.tabs .in button.goldtab .han{color:#8A6A35}
+nav.tabs .in button.goldtab[aria-current="page"]{color:#2A1A10}
+nav.tabs .in button.goldtab[aria-current="page"] .han{background:#9F1D17;color:#F2CF78;box-shadow:0 0 0 2px #E3C67E,0 0 0 3px #9F1D17}
+@media (prefers-reduced-motion:reduce){nav.tabs .in button .han{transition:none}}
 /* session */
 .sess-top{display:flex;align-items:center;gap:12px}
 .sess-top .bar{flex:1}
