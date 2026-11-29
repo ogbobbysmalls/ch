@@ -244,6 +244,14 @@ input,textarea,select{font-size:16px}
 .sclear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:var(--line);color:var(--ink);display:grid;place-items:center;padding:0}
 .sclear svg{width:16px;height:16px}
 .sclear:hover{background:var(--gold-soft)}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:600px){.qgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.qbtn{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:10px;display:flex;gap:10px;align-items:center;text-align:left;min-width:0}
+.qbtn:hover{border-color:var(--gold)}
+.qe{font-size:1.5rem;line-height:1;flex:none}
+.qt{display:flex;flex-direction:column;min-width:0}
+.qnl{font-family:var(--f-display);font-size:.98rem;line-height:1.2}
+.qzh{font-size:.9rem;color:var(--muted)}
 /* session */
 .sess-top{display:flex;align-items:center;gap:12px}
 .sess-top .bar{flex:1}
@@ -661,6 +669,7 @@ function distractors(it,n=3){const pool=ITEMS.filter(x=>x.id!==it.id&&x.nl!==it.
 
 // ---------- Zinnenboek (los van het leerprogramma) ----------
 const PBC=[
+ {id:'kort',e:'⚡',nl:'Snel antwoorden',s:'Snel antwoord'},
  {id:'eten',e:'🍽️',nl:'Restaurant & bestellen',s:'Bestellen',food:1},
  {id:'vragen',e:'❓',nl:'Wat zit erin?',s:'Wat zit erin',food:1},
  {id:'vlees',e:'🍖',nl:'Vlees & gevogelte',s:'Vlees',food:1},
@@ -1120,6 +1129,52 @@ const EMO={
 '入口':'➡️🚪','出口':'🚪➡️','男':'🚹','女':'🚺','洗手间':'🚻','推':'👐','拉':'🫴','营业中':'🟢','休息':'🔴','售票处':'🎟️','安检':'🛃','换乘':'🔄','紧急出口':'🚨','禁止吸烟':'🚭','禁止拍照':'📵','请勿入内':'⛔','危险':'⚠️','小心地滑':'⚠️','电梯':'🛗','楼梯':'🪜','停车场':'🅿️','饮用水':'🚰','非饮用水':'🚱',
 '早上好':'🌅','晚安':'🌙','不客气':'😊','没问题':'👌','欢迎光临':'🙌','慢走':'👋','是的':'✅','不是':'❌','可以':'🙆','不可以':'🙅','我不知道':'🤷','等一下':'✋','请用翻译软件':'📱','请对着手机说':'🎙️',
 };
+// ---------- Snel antwoorden ----------
+DICT.push(
+['kort','要，谢谢','yào, xièxie','Ja graag, dank je'],
+['kort','好啊','hǎo a','Ja, leuk! / Graag'],
+['kort','不要，谢谢','bú yào, xièxie','Nee, dank je'],
+['kort','不感兴趣','bù gǎn xìngqù','Niet geïnteresseerd'],
+['kort','我只是看看','wǒ zhǐshì kànkan','Ik kijk alleen even'],
+['kort','我不需要','wǒ bù xūyào','Ik heb het niet nodig'],
+['kort','不用帮忙','bú yòng bāngmáng','Ik heb geen hulp nodig'],
+['kort','不坐车','bú zuò chē','Geen taxi / rit nodig','Handig bij opdringerige taxi- en riksjachauffeurs.'],
+['kort','我们自己走','wǒmen zìjǐ zǒu','We lopen zelf wel'],
+['kort','我已经有了','wǒ yǐjīng yǒu le','Ik heb het al'],
+['kort','我已经买了','wǒ yǐjīng mǎi le','Ik heb het al gekocht'],
+['kort','够了，谢谢','gòu le, xièxie','Genoeg, dank je'],
+['kort','一点点','yìdiǎndiǎn','Een klein beetje'],
+['kort','就这样','jiù zhèyàng','Dat is alles'],
+['kort','当然','dāngrán','Natuurlijk'],
+['kort','也许','yěxǔ','Misschien'],
+['kort','我想想','wǒ xiǎngxiang','Ik denk er even over na'],
+['kort','借过','jièguò','Mag ik er even langs?'],
+['kort','你先请','nǐ xiān qǐng','U eerst'],
+['kort','麻烦你','máfan nǐ','Mag ik u even storen?'],
+['kort','辛苦了','xīnkǔ le','Bedankt voor de moeite'],
+['kort','不用找了','bú yòng zhǎo le','Laat het wisselgeld maar zitten'],
+['kort','不急','bù jí','Geen haast'],
+['kort','马上','mǎshàng','Zo meteen'],
+['kort','没事','méi shì','Geeft niks / niets aan de hand'],
+['kort','真的吗？','zhēn de ma?','Echt waar?'],
+['kort','我很好','wǒ hěn hǎo','Het gaat goed met mij'],
+['kort','还好','hái hǎo','Gaat wel'],
+['kort','我吃过了','wǒ chī guò le','Ik heb al gegeten'],
+['kort','一会儿见','yíhuìr jiàn','Tot zo'],
+['kort','明天见','míngtiān jiàn','Tot morgen'],
+['kort','抱歉','bàoqiàn','Excuses'],
+['kort','加油！','jiāyóu!','Zet hem op! / Succes!'],
+);
+ovr('kort','好的 不用了，谢谢 我不要 谢谢 对不起 没关系 不好意思 等一下 是的 不是 可以 不可以 我不知道 没问题 再见 不客气');
+Object.assign(EMO,{'要，谢谢':'✅','好啊':'😊','不要，谢谢':'🙅','不感兴趣':'🚫','我只是看看':'👀','我不需要':'✋','不用帮忙':'✋','不坐车':'🚫🚕','我们自己走':'🚶','我已经有了':'✅','我已经买了':'🛍️','够了，谢谢':'✋','一点点':'🤏','就这样':'👌','当然':'👍','也许':'🤔','我想想':'💭','借过':'🚶','你先请':'🙇','麻烦你':'🙏','辛苦了':'🙏','不用找了':'🪙','不急':'🐢','马上':'⏱️','没事':'🙂','真的吗？':'😮','我很好':'😊','还好':'😐','我吃过了':'🍽️','一会儿见':'👋','明天见':'📅','抱歉':'😔','加油！':'💪'});
+const KORT_ORDER=['要，谢谢','不要，谢谢','不用了，谢谢','不感兴趣','我只是看看','好的','是的','不是','谢谢','对不起','不好意思','借过','等一下','我不需要','没关系','够了，谢谢','一点点','可以','不可以','我不知道','没问题','再见'];
+function kortList(){const list=PHRASES.filter(p=>p.c==='kort');const ix=z=>{const i=KORT_ORDER.indexOf(z);return i<0?99:i};return list.slice().sort((a,b)=>ix(a.zh)-ix(b.zh))}
+function quickGrid(n){const L=kortList().slice(0,n||999);
+  return h('div',{class:'qgrid'},...L.map(p=>h('button',{class:'qbtn',onclick:()=>showBig(p)},h('span',{class:'qe','aria-hidden':'true'},emoOf(p)),h('span',{class:'qt'},h('span',{class:'qnl'},p.nl),h('span',{class:'han qzh'},p.zh)))))}
+function quickPanel(n,onAll){return h('section',{class:'panel'},
+  h('div',{class:'row between'},h('h3',null,'⚡ Snel antwoorden'),h('button',{class:'btn',style:'padding:6px 12px;font-size:.82rem',onclick:onAll},'Alle '+kortList().length+' →')),
+  h('p',{class:'muted small'},'Tik om groot te tonen of af te spelen.'),quickGrid(n))}
+
 // ---------- Bestelkaart ----------
 const OB={
  base:[['chaofan','🍳','Gebakken rijst','炒饭','chǎofàn'],['gaifan','🍛','Rijst met topping','盖饭','gàifàn'],['tangmian','🍜','Noedelsoep','汤面','tāngmiàn'],['chaomian','🍝','Gebakken noedels','炒面','chǎomiàn'],['banmian','🥢','Noedels met saus','拌面','bànmiàn'],['jiaozi','🥟','Dumplings','饺子','jiǎozi'],['tang','🍲','Soep','汤','tāng'],['zhou','🥣','Rijstepap','粥','zhōu'],['zhege','👉','Dit gerecht (wijs)','这个','zhège']],
@@ -1272,6 +1327,7 @@ function refreshFavs(){const old=$('#sec-fav');if(old)old.replaceWith(section('s
 function paintBookBody(){const def=$('#bdef');if(!def)return;const favs=favList();
   def.replaceChildren(
     h('button',{class:'btn gold big zhswitch',style:'justify-content:center',onclick:enterZh},'🔄 Geef je telefoon aan een local · 中文 → NL'),
+    quickPanel(12,()=>jump('sec-kort')),
     catTiles(),
     section('sec-fav','⭐ Favorieten',favs,'Tik op het sterretje bij een zin om hem hier te bewaren.'),
     section('sec-freq','🔥 Veelgebruikt',frequent(),''),
@@ -1383,7 +1439,8 @@ function renderHome(app){
     h('p',{class:'muted small'},audioOK()?'Uitspraak via de Chinese stem van je apparaat.':'Op dit apparaat is (nog) geen Chinese stem gevonden. Op iPhone: Instellingen › Toegankelijkheid › Gesproken materiaal › Stemmen › Chinees.')));
 
   const qs=h('form',{class:'qs',role:'search',onsubmit:e=>{e.preventDefault();book.q=$('#hsearch').value;setView('book')}},sfield(h('input',{class:'search',id:'hsearch',type:'search',enterkeyhint:'search',autocomplete:'off',placeholder:'Zoek een zin…'}),null,'grow'),h('button',{class:'btn primary',type:'submit'},'Zoek'),h('button',{class:'btn',type:'button',onclick:openOrder,'aria-label':'Bestelkaart'},'🥢'),h('button',{class:'btn gold',type:'button',onclick:enterZh,'aria-label':'Chinese modus voor een local'},'🔄 中文'));
-  app.replaceChildren(...[head,qs,train,quick,todayP,prog,tryP,logP,settings].filter(Boolean));paintSync()}
+  const quickP=quickPanel(8,()=>{setView('book');setTimeout(()=>jump('sec-kort'),0)});
+  app.replaceChildren(...[head,qs,quickP,train,quick,todayP,prog,tryP,logP,settings].filter(Boolean));paintSync()}
 function suggestUse(n){const now=Date.now();return ITEMS.filter(i=>{const p=peek(i.id);return p&&p.s>0}).map(i=>{const p=peek(i.id);return{i,s:i.u*3+(p.b>=2?4:0)-(p.u||0)*3-(p.lu&&now-p.lu<D?10:0)+(i.l===1?3:0)}}).sort((a,b)=>b.s-a.s).slice(0,n).map(x=>x.i).concat(ITEMS.filter(i=>!peek(i.id)&&i.l===1)).slice(0,n)}
 const MON=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
 function fmtDate(k){const[y,m,d]=k.split('-').map(Number);return d+' '+MON[m-1]}
@@ -1557,7 +1614,7 @@ const LOC_RAW=[
 ['chat','荷兰很漂亮','Nederland is heel mooi','🌷'],['chat','我很想去荷兰','Ik wil graag eens naar Nederland','❤️'],['chat','你们是做什么工作的？','Wat voor werk doen jullie?','💼'],['chat','中国菜好吃吗？','Is het Chinese eten lekker?','😋'],
 ];
 const LOC=LOC_RAW.map(([c,zh,nl,e])=>({c,zh,nl,e,key:'L:'+zh}));
-const PBC_ZH={eten:'点菜',vragen:'菜里有什么',vlees:'肉类',zee:'鱼和海鲜',groente:'蔬菜豆腐鸡蛋',rijst:'米饭面条',bereiding:'做法口味',drank:'饮料',vervoer:'交通',betalen:'付款',hotel:'住宿',weg:'问路',winkel:'购物',dorp:'乡村',hulp:'紧急情况',gezond:'健康',borden:'标志',tijd:'数字时间',sociaal:'聊天',begrip:'沟通'};
+const PBC_ZH={kort:'简短回答',eten:'点菜',vragen:'菜里有什么',vlees:'肉类',zee:'鱼和海鲜',groente:'蔬菜豆腐鸡蛋',rijst:'米饭面条',bereiding:'做法口味',drank:'饮料',vervoer:'交通',betalen:'付款',hotel:'住宿',weg:'问路',winkel:'购物',dorp:'乡村',hulp:'紧急情况',gezond:'健康',borden:'标志',tijd:'数字时间',sociaal:'聊天',begrip:'沟通'};
 const UNITS=[['yuan','💰','价格','一共 {n} 元','Totaal: ¥ {n}  ({n} yuan)'],['min','⏱️','分钟','{n} 分钟','{n} minuten'],['hour','⏳','小时','{n} 个小时','{n} uur'],['clock','🕐','几点','{n} 点','Om {n} uur'],
  ['ppl','👥','人数','{n} 个人','{n} personen'],['day','📅','天数','{n} 天','{n} dagen'],['km','📏','公里','{n} 公里','{n} kilometer'],['floor','🛗','楼层','{n} 楼','{n}e verdieping'],['line','🚇','地铁线','{n} 号线','Metrolijn {n}'],['room','🚪','房间号','{n} 号房间','Kamer {n}']];
 let ZH={on:false,tab:'home',cat:null,q:''};
