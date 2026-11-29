@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#9F1D17">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -231,6 +231,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 html[lang="zh-CN"] .eyebrow,html[lang="zh-CN"] h2,html[lang="zh-CN"] .btn,html[lang="zh-CN"] nav.tabs button{letter-spacing:0}
 .exitbig{font-size:.85rem}
 a.btn{color:var(--ink);text-decoration:none}
+/* zoekvelden en zoom */
+html{-webkit-text-size-adjust:100%;touch-action:manipulation}
+input,textarea,select{font-size:16px}
+.search{font-size:16px}
+.zsearch{font-size:1.15rem}
+.tin{font-size:1.1rem}
+.sfield{position:relative;display:flex;min-width:0}
+.sfield.grow{flex:1}
+.sfield .search{flex:1;min-width:0;padding-right:46px}
+.sfield .search::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+.sclear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:var(--line);color:var(--ink);display:grid;place-items:center;padding:0}
+.sclear svg{width:16px;height:16px}
+.sclear:hover{background:var(--gold-soft)}
 /* session */
 .sess-top{display:flex;align-items:center;gap:12px}
 .sess-top .bar{flex:1}
@@ -1224,10 +1237,14 @@ function bookRow(p){const fav=isFav(p.key);
       h('span',{class:'txt'},h('span',{class:'nlb'},p.nl),h('span',{class:'han zh'},p.zh),h('span',{class:'py'},p.py))),
     h('div',{class:'tools'},
       h('button',{class:'icon-btn','aria-label':'Uitspraak afspelen',onclick:()=>{say(p);bump(p.key)}},icon('play')),
-      h('button',{class:'icon-btn star'+(fav?' on':''),'aria-label':fav?'Verwijder uit favorieten':'Voeg toe aan favorieten','aria-pressed':String(fav),onclick:e=>{toggleFav(p.key);const on=isFav(p.key);e.currentTarget.classList.toggle('on',on);e.currentTarget.setAttribute('aria-pressed',String(on));if(!book.q)paintBookBody()}},icon('star'))))}
+      h('button',{class:'icon-btn star'+(fav?' on':''),'aria-label':fav?'Verwijder uit favorieten':'Voeg toe aan favorieten','aria-pressed':String(fav),onclick:e=>{toggleFav(p.key);const on=isFav(p.key);e.currentTarget.classList.toggle('on',on);e.currentTarget.setAttribute('aria-pressed',String(on));refreshFavs()}},icon('star'))))}
 let book={q:''};
+function debounce(fn,ms){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}}
+function sfield(inp,onClear,extra){const x=h('button',{type:'button',class:'sclear','aria-label':'Zoekveld leegmaken',hidden:!inp.value,onclick:()=>{inp.value='';x.hidden=true;if(onClear)onClear();inp.focus()}},icon('x'));
+  inp.addEventListener('input',()=>{x.hidden=!inp.value});return h('div',{class:'sfield'+(extra?' '+extra:'')},inp,x)}
+const bookSearchSoon=debounce(()=>paintSearch(),220);
 function renderBook(app){
-  const search=h('input',{class:'search',id:'bsearch',type:'search',enterkeyhint:'search',autocomplete:'off',placeholder:'Zoek: toilet, rekening, koorts, duoshao…',value:book.q,oninput:e=>{book.q=e.target.value;paintBookBody()}});
+  const search=h('input',{class:'search',id:'bsearch',type:'search',enterkeyhint:'search',autocomplete:'off',placeholder:'Zoek: toilet, rekening, koorts, duoshao…',value:book.q,oninput:e=>{book.q=e.target.value;bookSearchSoon()}});
   const jumps=h('div',{class:'qchips',id:'bjumps'},
     h('button',{class:'chip ord',onclick:openOrder},'🥢 Bestelkaart'),
     h('button',{class:'chip',onclick:openTranslate},'✍️ Typ & vertaal'),
@@ -1236,9 +1253,9 @@ function renderBook(app){
     ...PBC.map(c=>h('button',{class:'chip',onclick:()=>jump('sec-'+c.id)},c.e+' '+c.s)));
   const head=h('div',{class:'bookhead'},
     h('div',{class:'row between'},h('div',null,h('div',{class:'eyebrow'},'Zinnenboek · 书'),h('h1',{style:'font-size:1.5rem'},PHRASES.length+' zinnen en woorden')),h('div',{class:'row',style:'flex-wrap:nowrap'},offlineBtn(),h('button',{class:'btn gold',onclick:enterZh,'aria-label':'Wissel naar Chinees voor een local'},'🔄 中文'))),
-    search,jumps);
-  app.replaceChildren(head,h('div',{id:'bbody',style:'display:flex;flex-direction:column;gap:18px'}));paintBookBody()}
-function jump(id){book.q='';const s=$('#bsearch');if(s)s.value='';paintBookBody();const el=document.getElementById(id);if(el){const y=el.getBoundingClientRect().top+window.scrollY-($('.bookhead')?.offsetHeight||0)-8;window.scrollTo({top:y,behavior:'auto'})}}
+    sfield(search,()=>{book.q='';paintSearch()}),jumps);
+  app.replaceChildren(head,h('div',{id:'bbody',style:'display:flex;flex-direction:column;gap:18px'},h('div',{id:'bres',hidden:true,style:'display:flex;flex-direction:column;gap:12px'}),h('div',{id:'bdef',style:'display:flex;flex-direction:column;gap:18px'})));paintBookBody()}
+function jump(id){book.q='';const s=$('#bsearch');if(s){s.value='';s.dispatchEvent(new Event('input'))}paintSearch();const el=document.getElementById(id);if(el){const y=el.getBoundingClientRect().top+window.scrollY-($('.bookhead')?.offsetHeight||0)-8;window.scrollTo({top:y,behavior:'auto'})}}
 function catTiles(){const t=c=>h('button',{class:'ctile'+(c.food?' food':''),onclick:()=>jump('sec-'+c.id)},h('span',{class:'ce'},c.e),h('span',{class:'cl'},c.s));
   return h('div',{style:'display:flex;flex-direction:column;gap:10px'},
     h('button',{class:'orderbanner',onclick:openOrder},h('span',{class:'ce'},'🥢'),h('span',{style:'display:flex;flex-direction:column;text-align:left'},h('strong',null,'Bestelkaart'),h('span',{class:'small'},'Tik kip 🐔, pittigheid 🌶️ en wat er niet in mag 🚫. Je krijgt één Chinese zin om te laten zien.'))),
@@ -1246,16 +1263,19 @@ function catTiles(){const t=c=>h('button',{class:'ctile'+(c.food?' food':''),onc
     h('div',{class:'eyebrow'},'🧳 Onderweg'),h('div',{class:'ctiles'},...PBC.filter(c=>!c.food).map(t)))}
 function section(id,title,rows,empty,extra){return h('section',{id,style:'display:flex;flex-direction:column;gap:8px;scroll-margin-top:200px'},h('div',{class:'row between'},h('h2',{class:'sech'},title),extra||null),
   rows.length?h('div',{class:'list'},...rows.map(bookRow)):h('p',{class:'muted small'},empty))}
-function paintBookBody(){const body=$('#bbody');if(!body)return;
-  if(book.q.trim()){const r=searchPhrases(book.q);
-    body.replaceChildren(h('p',{class:'muted small'},r.length?r.length+' gevonden. Tik op een zin om hem groot te tonen.':'Niets gevonden. Probeer een ander Nederlands woord of pinyin zonder toontekens.'),r.length?h('div',{class:'list'},...r.map(bookRow)):'');return}
-  const favs=Object.entries(pb().fav).sort((a,b)=>b[1]-a[1]).map(([k])=>PBY[k]).filter(Boolean);
-  body.replaceChildren(
+function paintSearch(){const res=$('#bres'),def=$('#bdef');if(!res||!def)return;
+  if(book.q.trim()){const r=searchPhrases(book.q);def.hidden=true;res.hidden=false;
+    res.replaceChildren(h('p',{class:'muted small'},r.length?r.length+' gevonden. Tik op een zin om hem groot te tonen.':'Niets gevonden. Probeer een ander Nederlands woord of pinyin zonder toontekens.'),r.length?h('div',{class:'list'},...r.map(bookRow)):'');return}
+  res.hidden=true;res.replaceChildren();def.hidden=false}
+function favList(){return Object.entries(pb().fav).sort((a,b)=>b[1]-a[1]).map(([k])=>PBY[k]).filter(Boolean)}
+function refreshFavs(){const old=$('#sec-fav');if(old)old.replaceWith(section('sec-fav','⭐ Favorieten',favList(),'Tik op het sterretje bij een zin om hem hier te bewaren.'))}
+function paintBookBody(){const def=$('#bdef');if(!def)return;const favs=favList();
+  def.replaceChildren(
     h('button',{class:'btn gold big zhswitch',style:'justify-content:center',onclick:enterZh},'🔄 Geef je telefoon aan een local · 中文 → NL'),
     catTiles(),
     section('sec-fav','⭐ Favorieten',favs,'Tik op het sterretje bij een zin om hem hier te bewaren.'),
     section('sec-freq','🔥 Veelgebruikt',frequent(),''),
-    ...PBC.map(c=>section('sec-'+c.id,c.e+'  '+c.nl,PHRASES.filter(p=>p.c===c.id),'',c.food?h('button',{class:'btn',style:'padding:6px 12px;font-size:.82rem',onclick:openOrder},'🥢 Bestelkaart'):null)))}
+    ...PBC.map(c=>section('sec-'+c.id,c.e+'  '+c.nl,PHRASES.filter(p=>p.c===c.id),'',c.food?h('button',{class:'btn',style:'padding:6px 12px;font-size:.82rem',onclick:openOrder},'🥢 Bestelkaart'):null)));paintSearch()}
 
 // ---------- Offline-versie ----------
 let DL=null;if(window.claude&&window.claude.use){claude.use('downloads').then(d=>{DL=d;const b=$('#offbtn');if(b)b.hidden=!DL}).catch(()=>{})}
@@ -1362,7 +1382,7 @@ function renderHome(app){
     h('label',{for:'autop'},'Uitspraak automatisch afspelen',h('input',{type:'checkbox',id:'autop',checked:S.autoplay?true:null,onchange:e=>{S.autoplay=e.target.checked;commit()}})),
     h('p',{class:'muted small'},audioOK()?'Uitspraak via de Chinese stem van je apparaat.':'Op dit apparaat is (nog) geen Chinese stem gevonden. Op iPhone: Instellingen › Toegankelijkheid › Gesproken materiaal › Stemmen › Chinees.')));
 
-  const qs=h('form',{class:'qs',role:'search',onsubmit:e=>{e.preventDefault();book.q=$('#hsearch').value;setView('book')}},h('input',{class:'search',id:'hsearch',type:'search',enterkeyhint:'search',placeholder:'Snel een zin zoeken in het zinnenboek…'}),h('button',{class:'btn primary',type:'submit'},'Zoek'),h('button',{class:'btn',type:'button',onclick:openOrder,'aria-label':'Bestelkaart'},'🥢'),h('button',{class:'btn gold',type:'button',onclick:enterZh,'aria-label':'Chinese modus voor een local'},'🔄 中文'));
+  const qs=h('form',{class:'qs',role:'search',onsubmit:e=>{e.preventDefault();book.q=$('#hsearch').value;setView('book')}},sfield(h('input',{class:'search',id:'hsearch',type:'search',enterkeyhint:'search',autocomplete:'off',placeholder:'Zoek een zin…'}),null,'grow'),h('button',{class:'btn primary',type:'submit'},'Zoek'),h('button',{class:'btn',type:'button',onclick:openOrder,'aria-label':'Bestelkaart'},'🥢'),h('button',{class:'btn gold',type:'button',onclick:enterZh,'aria-label':'Chinese modus voor een local'},'🔄 中文'));
   app.replaceChildren(...[head,qs,train,quick,todayP,prog,tryP,logP,settings].filter(Boolean));paintSync()}
 function suggestUse(n){const now=Date.now();return ITEMS.filter(i=>{const p=peek(i.id);return p&&p.s>0}).map(i=>{const p=peek(i.id);return{i,s:i.u*3+(p.b>=2?4:0)-(p.u||0)*3-(p.lu&&now-p.lu<D?10:0)+(i.l===1?3:0)}}).sort((a,b)=>b.s-a.s).slice(0,n).map(x=>x.i).concat(ITEMS.filter(i=>!peek(i.id)&&i.l===1)).slice(0,n)}
 const MON=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
@@ -1382,7 +1402,7 @@ function showBig(it){const key=it.key||it.zh;const learnId=it.learn||(BYID[it.id
   const em=it.e||EMO[it.zh]||(PBY[key]&&emoOf(PBY[key]));const long=it.zh.length>9;
   const txt=h('div',{class:'showtxt'},em?h('div',{class:'bigemo','aria-hidden':'true'},em):null,h('div',{class:'zh'+(long?' long':'')},it.zh),h('div',{class:'py',style:'font-size:1.3rem'},it.py),h('div',{class:'muted'},it.nl));
   const star=!PBY[key]?null:h('button',{class:'btn star'+(isFav(key)?' on':''),'aria-pressed':String(isFav(key)),onclick:()=>{toggleFav(key);const on=isFav(key);star.classList.toggle('on',on);star.setAttribute('aria-pressed',String(on))}},icon('star'),'Favoriet');
-  const close=()=>{closeLayer();document.removeEventListener('keydown',onKey);if(view==='book'&&!sess&&!book.q)paintBookBody()};
+  const close=()=>{closeLayer();document.removeEventListener('keydown',onKey);if(view==='book'&&!sess)refreshFavs()};
   const onKey=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',onKey);
   const el=h('div',{class:'show',role:'dialog','aria-modal':'true','aria-label':'Zin tonen'},
   txt,
@@ -1586,8 +1606,9 @@ function renderZh(app){
         h('h2',null,'💬 常用回答'),h('div',{class:'list'},...LOC.filter(p=>p.c==='ans').slice(0,8).map(zhRow)),
         h('h2',null,'📚 更多句子'),
         h('div',{class:'ctiles'},...PBC.map(c=>h('button',{class:'ctile'+(c.food?' food':''),onclick:()=>{ZH.cat='P:'+c.id;render();window.scrollTo(0,0)}},h('span',{class:'ce'},c.e),h('span',{class:'cl han'},PBC_ZH[c.id])))))};
-    const search=h('input',{class:'search zsearch',id:'zsearch',type:'search',enterkeyhint:'search',autocomplete:'off',placeholder:'🔍 搜索句子，例如：多少钱',value:ZH.q,oninput:e=>{ZH.q=e.target.value;paint()}});
-    body=[search,res];paint()}
+    const paintSoon=debounce(paint,200);
+    const search=h('input',{class:'search zsearch',id:'zsearch',type:'search',enterkeyhint:'search',autocomplete:'off',placeholder:'🔍 搜索句子，例如：多少钱',value:ZH.q,oninput:e=>{ZH.q=e.target.value;paintSoon()}});
+    body=[sfield(search,()=>{ZH.q='';paint()}),res];paint()}
   app.replaceChildren(head,...body)}
 function numTool(){let n='';let unit='yuan';
   const disp=h('div',{class:'numdisp'});const out=h('div',{class:'numout'});
