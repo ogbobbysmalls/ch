@@ -1,0 +1,1365 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E6A54">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Reischinees">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Reischinees</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@500;700&display=swap">
+<style>:root{padding-top:env(safe-area-inset-top,0px);color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}</style>
+</head>
+<body>
+<style>
+/* Layout: mobile-first single column app, bottom tab bar; jade = learning, cinnabar seal = real use in China */
+:root{
+  --paper:#EEF2EF; --surface:#FFFFFF; --ink:#15201B; --muted:#5A6A62; --line:#D5DED9;
+  --jade:#0E6A54; --jade-ink:#FFFFFF; --jade-soft:#D9ECE4;
+  --seal:#C2352B; --seal-ink:#FFFFFF; --seal-soft:#F6DFDB;
+  --warn:#9A6A00; --warn-soft:#F6EBCF;
+  --f-display:"Bricolage Grotesque","Inter",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-han:"Noto Serif SC","Songti SC","SimSun","PingFang SC","Microsoft YaHei",serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0F1513; --surface:#17201C; --ink:#E6EDE9; --muted:#97A79F; --line:#29362F;
+  --jade:#4CC19E; --jade-ink:#06231A; --jade-soft:#16382D;
+  --seal:#EE6B5C; --seal-ink:#2A0A06; --seal-soft:#3B1C18;
+  --warn:#E2B54A; --warn-soft:#3A2F12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0F1513; --surface:#17201C; --ink:#E6EDE9; --muted:#97A79F; --line:#29362F;
+  --jade:#4CC19E; --jade-ink:#06231A; --jade-soft:#16382D;
+  --seal:#EE6B5C; --seal-ink:#2A0A06; --seal-soft:#3B1C18;
+  --warn:#E2B54A; --warn-soft:#3A2F12; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.btn svg{width:18px;height:18px;flex:none}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px calc(96px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:1.9rem;line-height:1.1}
+h2{font-size:1.25rem}
+h3{font-size:1.02rem}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600}
+.han{font-family:var(--f-han);font-weight:500}
+.py{color:var(--jade);font-weight:500}
+.num{font-variant-numeric:tabular-nums}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;font-weight:600;font-size:.92rem;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--jade)}
+.btn.primary{background:var(--jade);color:var(--jade-ink);border-color:var(--jade)}
+.btn.seal{background:var(--seal);color:var(--seal-ink);border-color:var(--seal)}
+.btn.ghost{background:transparent}
+.btn.big{padding:14px 22px;font-size:1.05rem}
+.btn[disabled]{opacity:.45;cursor:default}
+.icon-btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;width:38px;height:38px;display:inline-grid;place-items:center;flex:none}
+.icon-btn:hover{border-color:var(--jade)}
+.icon-btn svg{width:18px;height:18px}
+
+/* header */
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.days{display:flex;align-items:baseline;gap:10px}
+.days b{font-family:var(--f-display);font-size:3.4rem;line-height:.9;color:var(--jade)}
+.sync{font-size:.75rem;color:var(--muted);display:flex;align-items:center;gap:6px;text-align:right}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.dot.ok{background:var(--jade)}
+
+/* train card */
+.train{background:var(--jade);color:var(--jade-ink);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.train .eyebrow{color:inherit;opacity:.8}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.9rem}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.train .chip{background:transparent;color:inherit;border-color:currentColor;opacity:.85}
+.train .chip[aria-pressed="true"]{background:var(--jade-ink);color:var(--jade);opacity:1}
+.train .go{background:var(--jade-ink);color:var(--jade);border:0;border-radius:999px;padding:14px 22px;font-weight:700;font-size:1.08rem;font-family:var(--f-display);align-self:flex-start}
+.plan{font-size:.88rem;opacity:.92}
+.toggle{display:flex;gap:8px;align-items:center;font-size:.86rem}
+.toggle input{accent-color:var(--jade-ink);width:18px;height:18px}
+
+/* progress */
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%;background:var(--jade)}
+.bar i.lrn{background:color-mix(in srgb,var(--jade) 35%,var(--line))}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.levels{grid-template-columns:1fr}}
+.lvl{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.lvl .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat3 div{display:flex;flex-direction:column;gap:2px}
+.stat3 b{font-family:var(--f-display);font-size:1.6rem;line-height:1}
+.delta{font-size:.78rem;color:var(--jade);font-weight:600}
+.delta.neg{color:var(--muted)}
+
+/* stamp card */
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
+.day{aspect-ratio:1;max-width:100%;border:1px dashed var(--line);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.68rem;color:var(--muted);position:relative}
+.day.today{border:1.5px solid var(--ink);color:var(--ink)}
+.day.prac{background:var(--jade-soft)}
+.day .s{position:absolute;inset:4px;border-radius:6px;background:var(--seal);color:var(--seal-ink);display:grid;place-items:center;font-family:var(--f-han);font-weight:700;font-size:1rem;transform:rotate(-6deg)}
+.day .s small{position:absolute;right:2px;bottom:0;font-family:var(--f-body);font-size:.6rem;font-weight:700}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:620px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cat{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:8px;text-align:left;min-width:0}
+.cat .glyph{font-family:var(--f-han);font-size:1.5rem;font-weight:700;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:var(--jade-soft);color:var(--jade)}
+.cat .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.cat .acts .btn{padding:6px 11px;font-size:.82rem}
+.qchips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.qchips .chip{white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+.qchips .chip .han{font-size:1rem}
+
+/* phrase rows */
+.list{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ph{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+.ph:first-child{border-top:0}
+.ph .zh{font-size:1.35rem;line-height:1.25}
+.ph .meta{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ph .tip{font-size:.8rem;color:var(--muted)}
+.ph .tools{display:flex;gap:6px}
+.ms{width:10px;height:28px;border-radius:5px;background:var(--line);display:flex;flex-direction:column-reverse;overflow:hidden}
+.ms i{display:block;background:var(--jade)}
+.used-b{border-color:var(--seal);color:var(--seal)}
+.used-b.on{background:var(--seal);color:var(--seal-ink)}
+.lvl-h{padding:10px 14px;background:var(--paper);border-top:1px solid var(--line);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;font-weight:600;color:var(--muted)}
+.lvl-h:first-child{border-top:0}
+.search{width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:11px 14px;font:inherit}
+
+/* phrasebook */
+.bookhead{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:var(--paper);display:flex;flex-direction:column;gap:10px;padding-block:6px 10px;margin-top:-6px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.ph.book{grid-template-columns:minmax(0,1fr) auto;padding:0 10px 0 0}
+.ph.book .tap{border:0;background:none;text-align:left;padding:11px 14px;display:flex;flex-direction:column;gap:1px;min-width:0;width:100%}
+.ph.book .tap:hover .zh{color:var(--jade)}
+.nlb{font-weight:600}
+.ph.book .zh{font-size:1.3rem}
+.star{color:var(--muted)}
+.star.on{color:var(--warn);border-color:var(--warn)}
+.star.on svg{fill:currentColor}
+.sech{font-size:1.05rem;font-family:var(--f-display)}
+.qs{display:flex;gap:8px}
+.qs .search{flex:1;min-width:0}
+.showtxt{display:flex;flex-direction:column;gap:14px;align-items:center;transition:transform .3s}
+.showtxt.flipped{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.showtxt{transition:none}}
+.show .row .btn{padding:10px 14px}
+
+/* visual phrasebook */
+.emo{font-size:1.7rem;line-height:1;width:48px;height:48px;border-radius:12px;background:var(--paper);display:grid;place-items:center;flex:none;letter-spacing:-.15em;white-space:nowrap;overflow:hidden}
+.emo.two{font-size:1.05rem;letter-spacing:0}
+.emo.dim{opacity:.55;filter:grayscale(.3)}
+.ph.book .tap{flex-direction:row;align-items:center;gap:12px}
+.ph.book .txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ctiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (min-width:600px){.ctiles{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.ctile{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.ctile.food{background:var(--warn-soft);border-color:transparent}
+.ctile:hover{border-color:var(--jade)}
+.ctile .ce{font-size:1.8rem;line-height:1}
+.ctile .cl{font-size:.72rem;font-weight:600;text-align:center;line-height:1.2;overflow-wrap:anywhere}
+.orderbanner{border:0;border-radius:16px;background:var(--jade);color:var(--jade-ink);padding:14px 16px;display:flex;gap:14px;align-items:center}
+.orderbanner .ce{font-size:2.2rem;line-height:1}
+.chip.ord{background:var(--jade);color:var(--jade-ink);border-color:var(--jade)}
+.bigemo{font-size:clamp(3.5rem,18vw,6rem);line-height:1}
+.show .zh.long{font-size:clamp(1.8rem,8vw,3.4rem);max-width:22ch;line-height:1.35}
+.show{overflow-y:auto}
+/* order builder */
+.builder{position:fixed;inset:0;z-index:25;background:var(--paper);overflow-y:auto;display:flex;flex-direction:column}
+.bwrap{max-width:720px;width:100%;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:calc(16px + env(safe-area-inset-top,0px)) 24px;display:flex;flex-direction:column;gap:18px}
+.osec{display:flex;flex-direction:column;gap:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.tile{border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;position:relative}
+.tile .te{font-size:1.9rem;line-height:1.1;letter-spacing:-.15em;white-space:nowrap}
+.tile .tl{font-size:.75rem;font-weight:600;text-align:center;line-height:1.2}
+.tile .tz{font-size:.8rem;color:var(--muted)}
+.tile.on{border-color:var(--jade);background:var(--jade-soft)}
+.tile.neg.on{border-color:var(--seal);background:var(--seal-soft)}
+.tile.neg.on::after{content:"🚫";position:absolute;top:4px;right:6px;font-size:.8rem}
+.obar{position:sticky;bottom:0;margin-top:auto;background:var(--surface);border-top:1px solid var(--line);padding-block:12px calc(12px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-shadow:0 -8px 24px color-mix(in srgb,var(--ink) 10%,transparent)}
+.oprev{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:6px;max-height:42vh;overflow-y:auto}
+.ozh{font-size:1.35rem;line-height:1.4}
+
+/* session */
+.sess-top{display:flex;align-items:center;gap:12px}
+.sess-top .bar{flex:1}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px 18px;display:flex;flex-direction:column;gap:16px;min-height:340px}
+.prompt-zh{font-family:var(--f-han);font-size:clamp(2.2rem,9vw,3.4rem);line-height:1.15;font-weight:500;text-align:center;word-break:keep-all}
+.prompt-nl{font-family:var(--f-display);font-size:1.6rem;text-align:center;line-height:1.2}
+.prompt-py{text-align:center;font-size:1.15rem}
+.center{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.opts{display:grid;gap:8px}
+.opt{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;text-align:left;display:flex;gap:12px;align-items:center;font-size:1rem}
+.opt:hover:not([disabled]){border-color:var(--jade)}
+.opt .k{font-size:.75rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;width:22px;height:22px;display:grid;place-items:center;flex:none}
+.opt .han{font-size:1.25rem}
+.opt.right{border-color:var(--jade);background:var(--jade-soft)}
+.opt.wrong{border-color:var(--seal);background:var(--seal-soft)}
+.opt[disabled]{cursor:default}
+.fb{border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.fb.good{background:var(--jade-soft)}
+.fb.bad{background:var(--seal-soft)}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--jade-soft);color:var(--jade)}
+.tag.new{background:var(--warn-soft);color:var(--warn)}
+.playbig{width:96px;height:96px;border-radius:50%;border:0;background:var(--jade);color:var(--jade-ink);display:grid;place-items:center}
+.playbig svg{width:40px;height:40px}
+.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rate .btn{justify-content:center;border-radius:12px;padding:12px 6px}
+
+/* bottom nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);z-index:5}
+nav.tabs .in{display:grid;grid-template-columns:repeat(4,1fr);max-width:720px;width:100%}
+nav.tabs button{border:0;background:none;padding:9px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.72rem;font-weight:600;color:var(--muted)}
+nav.tabs button .han{font-size:1.2rem;line-height:1.2}
+nav.tabs button[aria-current="page"]{color:var(--jade)}
+
+/* overlays */
+.overlay{position:fixed;inset:0;background:color-mix(in srgb,var(--ink) 55%,transparent);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+@media (min-width:600px){.overlay{align-items:center}}
+.sheet{background:var(--surface);border-radius:20px;padding:20px;width:100%;max-width:440px;display:flex;flex-direction:column;gap:14px}
+.show{position:fixed;inset:0;background:var(--surface);z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:max(24px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));text-align:center}
+.show .zh{font-family:var(--f-han);font-weight:700;font-size:clamp(3rem,16vw,7rem);line-height:1.1}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:999px;font-weight:600;font-size:.9rem;z-index:40;max-width:calc(100% - 32px);text-align:center}
+.sealmark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--seal);color:var(--seal-ink);font-family:var(--f-han);font-weight:700;transform:rotate(-6deg);flex:none}
+.stamp-anim{animation:stamp .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stamp{from{transform:scale(2.2) rotate(-18deg);opacity:0}to{transform:scale(1) rotate(-6deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.stamp-anim{animation:none}}
+.log{display:flex;flex-direction:column;gap:8px}
+.log div{display:flex;gap:10px;align-items:center}
+.settings{display:flex;flex-direction:column;gap:10px}
+.settings label{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:.9rem}
+.settings input[type=date]{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 8px;font:inherit}
+</style>
+
+<div id="app" class="wrap"></div>
+<nav class="tabs" aria-label="Hoofdmenu"><div class="in" id="tabs"></div></nav>
+<div id="layer"></div>
+
+<script>
+// ---------- Content ----------
+const CATS=[
+ {id:'eten',nl:'Eten & drinken',g:'吃',hint:'Restaurant, eetkraam, theehuis'},
+ {id:'vervoer',nl:'Taxi & vervoer',g:'车',hint:'Didi, taxi, bus, trein'},
+ {id:'weg',nl:'De weg vragen',g:'路',hint:'Links, rechts, waar is…'},
+ {id:'betalen',nl:'Betalen & prijzen',g:'钱',hint:'QR-betalen, getallen, afdingen'},
+ {id:'hotel',nl:'Hotel & verblijf',g:'住',hint:'Inchecken, wifi, bagage'},
+ {id:'winkel',nl:'Winkelen',g:'买',hint:'Markt, supermarkt, souvenirs'},
+ {id:'dorp',nl:'Dorpen & afgelegen',g:'村',hint:'Laatste bus, slapen, foto’s'},
+ {id:'sociaal',nl:'Sociale gesprekjes',g:'聊',hint:'Groeten, kennismaken'},
+ {id:'hulp',nl:'Hulp & noodgevallen',g:'救',hint:'Ziek, verdwaald, politie'},
+ {id:'begrip',nl:'Niet begrijpen',g:'懂',hint:'Langzamer, opschrijven, nog eens'},
+];
+// [id, level, category, usefulness 1-5, hanzi, pinyin, Dutch, tip]
+const RAW=[
+// Niveau 1 — Survival
+['nihao',1,'sociaal',5,'你好','nǐ hǎo','Hallo','Werkt overal, ook om iemands aandacht te trekken.'],
+['xiexie',1,'sociaal',5,'谢谢','xièxie','Dank je wel'],
+['duibuqi',1,'sociaal',4,'对不起','duìbuqǐ','Sorry'],
+['haode',1,'begrip',5,'好的','hǎo de','Oké / prima'],
+['buyong',1,'winkel',5,'不用了，谢谢','bú yòng le, xièxie','Nee, dank je (hoeft niet)','Handig bij verkopers, tasjes en aanbiedingen.'],
+['duoshao',1,'betalen',5,'多少钱？','duōshao qián?','Hoeveel kost het?'],
+['taigui',1,'betalen',4,'太贵了','tài guì le','Dat is te duur','Op markten, met een glimlach.'],
+['saoma',1,'betalen',5,'可以扫码吗？','kěyǐ sǎo mǎ ma?','Kan ik met QR-code betalen?','Alipay of WeChat Pay is bijna overal de standaard.'],
+['woyao',1,'eten',5,'我要这个','wǒ yào zhège','Ik wil deze','Wijs erbij naar het menu of de vitrine.'],
+['bula',1,'eten',4,'不要辣','bú yào là','Niet pittig graag'],
+['shui',1,'eten',4,'水','shuǐ','Water'],
+['maidan',1,'eten',5,'买单','mǎi dān','De rekening graag'],
+['quzheli',1,'vervoer',5,'去这里','qù zhèlǐ','Hierheen graag','Laat er het adres in het Chinees bij zien.'],
+['ting',1,'vervoer',5,'在这里停','zài zhèlǐ tíng','Stop hier'],
+['cesuo',1,'weg',5,'厕所在哪里？','cèsuǒ zài nǎlǐ?','Waar is het toilet?'],
+['yuding',1,'hotel',4,'我有预订','wǒ yǒu yùdìng','Ik heb een reservering'],
+['tingbudong',1,'begrip',5,'我听不懂','wǒ tīng bu dǒng','Ik versta het niet'],
+['manyidian',1,'begrip',5,'请说慢一点','qǐng shuō màn yìdiǎn','Kunt u langzamer praten?'],
+['xiexialai',1,'begrip',4,'可以写下来吗？','kěyǐ xiě xiàlái ma?','Kunt u het opschrijven?','Daarna kun je het met je telefoon vertalen.'],
+['bangwo',1,'hulp',5,'请帮帮我','qǐng bāngbang wǒ','Help me alstublieft'],
+// Niveau 2 — Zelfstandig rondreizen
+['caidan',2,'eten',4,'菜单','càidān','Menukaart'],
+['jigeren',2,'eten',4,'两个人','liǎng ge rén','Twee personen','Antwoord op de vraag hoeveel mensen u bent.'],
+['yidianla',2,'eten',3,'一点点辣','yìdiǎndiǎn là','Een klein beetje pittig'],
+['burou',2,'eten',3,'我不吃肉','wǒ bù chī ròu','Ik eet geen vlees'],
+['mifan',2,'eten',3,'米饭','mǐfàn','Rijst (gekookt)'],
+['miantiao',2,'eten',3,'面条','miàntiáo','Noedels'],
+['jirou',2,'eten',2,'鸡肉','jīròu','Kip'],
+['pijiu',2,'eten',3,'啤酒','píjiǔ','Bier'],
+['cha',2,'eten',2,'茶','chá','Thee'],
+['dabao',2,'eten',4,'打包','dǎbāo','Inpakken / meenemen'],
+['chuzuche',2,'vervoer',4,'出租车','chūzūchē','Taxi'],
+['huochezhan',2,'vervoer',4,'火车站','huǒchēzhàn','Treinstation'],
+['jichang',2,'vervoer',3,'机场','jīchǎng','Vliegveld'],
+['ditie',2,'vervoer',3,'地铁','dìtiě','Metro'],
+['gongjiao',2,'vervoer',3,'公交车','gōngjiāochē','Bus (stad)'],
+['duochang',2,'vervoer',3,'要多长时间？','yào duō cháng shíjiān?','Hoe lang duurt het?'],
+['yizhangpiao',2,'vervoer',3,'一张票','yì zhāng piào','Eén kaartje'],
+['daole',2,'vervoer',3,'到了吗？','dào le ma?','Zijn we er?'],
+['dabiao',2,'vervoer',3,'请打表','qǐng dǎ biǎo','Zet de meter aan, alstublieft','Alleen bij gewone taxi’s, niet bij Didi.'],
+['zainali',2,'weg',5,'…在哪里？','… zài nǎlǐ?','Waar is …?','Zet er een plaats voor, bijvoorbeeld 地铁在哪里？'],
+['yuanma',2,'weg',4,'远吗？','yuǎn ma?','Is het ver?'],
+['zuobian',2,'weg',4,'左边','zuǒbian','Links'],
+['youbian',2,'weg',4,'右边','yòubian','Rechts'],
+['yizhi',2,'weg',4,'一直走','yìzhí zǒu','Rechtdoor'],
+['zheli',2,'weg',3,'这里 / 那里','zhèlǐ / nàlǐ','Hier / daar'],
+['fujin',2,'weg',3,'附近有…吗？','fùjìn yǒu … ma?','Is er een … in de buurt?'],
+['pianyi',2,'betalen',4,'便宜一点吧','piányi yìdiǎn ba','Kan het iets goedkoper?'],
+['shuaka',2,'betalen',3,'可以刷卡吗？','kěyǐ shuā kǎ ma?','Kan ik met kaart betalen?'],
+['xianjin',2,'betalen',3,'现金','xiànjīn','Contant geld'],
+['kuai',2,'betalen',4,'块','kuài','Yuan (spreektaal)','Zo hoor je prijzen: 二十块 = 20 yuan.'],
+['num15',2,'betalen',4,'一 二 三 四 五','yī èr sān sì wǔ','1 2 3 4 5'],
+['num610',2,'betalen',4,'六 七 八 九 十','liù qī bā jiǔ shí','6 7 8 9 10'],
+['yibai',2,'betalen',3,'一百','yìbǎi','Honderd'],
+['fangjian',2,'hotel',3,'房间','fángjiān','Kamer'],
+['huzhao',2,'hotel',4,'护照','hùzhào','Paspoort'],
+['tuifang',2,'hotel',3,'退房','tuì fáng','Uitchecken'],
+['wifi',2,'hotel',4,'WiFi密码是多少？','WiFi mìmǎ shì duōshao?','Wat is het wifi-wachtwoord?'],
+['zaofan',2,'hotel',3,'几点吃早饭？','jǐ diǎn chī zǎofàn?','Hoe laat is het ontbijt?'],
+['kongtiao',2,'hotel',2,'空调坏了','kōngtiáo huài le','De airco/verwarming is kapot'],
+['xingli',2,'hotel',3,'可以放行李吗？','kěyǐ fàng xíngli ma?','Mag ik mijn bagage hier laten?'],
+['youma',2,'winkel',4,'有…吗？','yǒu … ma?','Heeft u …?'],
+['kankan',2,'winkel',4,'我看看','wǒ kànkan','Ik kijk even rond'],
+['dayidian',2,'winkel',2,'大一点的','dà yìdiǎn de','Een grotere'],
+['xiaoyidian',2,'winkel',2,'小一点的','xiǎo yìdiǎn de','Een kleinere'],
+['buyao',2,'winkel',4,'我不要','wǒ bú yào','Ik wil het niet'],
+['liangge',2,'winkel',3,'两个','liǎng ge','Twee stuks','Bij tellen van dingen zeg je 两, niet 二.'],
+['fandian',2,'dorp',4,'这里有饭店吗？','zhèlǐ yǒu fàndiàn ma?','Is hier een restaurant?'],
+['zuihou',2,'dorp',4,'最后一班车几点？','zuìhòu yì bān chē jǐ diǎn?','Hoe laat gaat de laatste bus?'],
+['paizhao',2,'dorp',4,'可以拍照吗？','kěyǐ pāizhào ma?','Mag ik een foto maken?','Vraag het altijd bij portretten.'],
+['zhudifang',2,'dorp',3,'有住的地方吗？','yǒu zhù de dìfang ma?','Is er ergens om te slapen?'],
+['xinhao',2,'dorp',2,'没有信号','méiyǒu xìnhào','Ik heb geen bereik'],
+['zaijian',2,'sociaal',4,'再见','zàijiàn','Tot ziens'],
+['helan',2,'sociaal',4,'我是荷兰人','wǒ shì Hélán rén','Ik kom uit Nederland'],
+['meiguanxi',2,'sociaal',3,'没关系','méi guānxi','Geeft niet'],
+['buhaoyisi',2,'sociaal',4,'不好意思','bù hǎoyìsi','Pardon / neem me niet kwalijk','Ook om iemand vriendelijk aan te spreken.'],
+['qing',2,'sociaal',3,'请','qǐng','Alstublieft (verzoek)'],
+['milu',2,'hulp',4,'我迷路了','wǒ mílù le','Ik ben verdwaald'],
+['bushufu',2,'hulp',4,'我不舒服','wǒ bù shūfu','Ik voel me niet goed'],
+['yiyuan',2,'hulp',4,'医院','yīyuàn','Ziekenhuis'],
+['yaodian',2,'hulp',4,'药店','yàodiàn','Apotheek'],
+['jiuhuche',2,'hulp',3,'叫救护车！','jiào jiùhùchē!','Bel een ambulance!','Noodnummer ambulance: 120.'],
+['jingcha',2,'hulp',3,'警察','jǐngchá','Politie','Noodnummer politie: 110.'],
+['shoujidiu',2,'hulp',3,'我的手机丢了','wǒ de shǒujī diū le','Ik ben mijn telefoon kwijt'],
+['shenme',2,'begrip',4,'什么？','shénme?','Wat?'],
+['zaishuo',2,'begrip',5,'请再说一遍','qǐng zài shuō yí biàn','Kunt u het herhalen?'],
+['buhuishuo',2,'begrip',4,'我不会说中文','wǒ bú huì shuō Zhōngwén','Ik spreek geen Chinees'],
+['yingyu',2,'begrip',3,'你会说英语吗？','nǐ huì shuō Yīngyǔ ma?','Spreekt u Engels?'],
+['mingbai',2,'begrip',4,'我明白了','wǒ míngbai le','Ik begrijp het'],
+['zheshishenme',2,'begrip',4,'这是什么？','zhè shì shénme?','Wat is dit?'],
+['meiyou',2,'begrip',4,'没有','méiyǒu','Er is geen / heb ik niet','Een antwoord dat je vaak zult horen.'],
+// Niveau 3 — Contact met locals
+['mingzi',3,'sociaal',3,'你叫什么名字？','nǐ jiào shénme míngzi?','Hoe heet je?'],
+['wojiao',3,'sociaal',3,'我叫…','wǒ jiào …','Ik heet …'],
+['gaoxing',3,'sociaal',3,'很高兴认识你','hěn gāoxìng rènshi nǐ','Leuk je te ontmoeten'],
+['nalide',3,'sociaal',3,'你是哪里人？','nǐ shì nǎlǐ rén?','Waar kom je vandaan?'],
+['lvyou',3,'sociaal',3,'我来旅游','wǒ lái lǚyóu','Ik ben hier op reis'],
+['diyici',3,'sociaal',2,'我第一次来中国','wǒ dì yī cì lái Zhōngguó','Ik ben voor het eerst in China'],
+['piaoliang',3,'sociaal',3,'中国很漂亮','Zhōngguó hěn piàoliang','China is heel mooi'],
+['zhenhao',3,'sociaal',3,'你真好','nǐ zhēn hǎo','Wat aardig van je'],
+['taihaole',3,'sociaal',3,'太好了！','tài hǎo le!','Geweldig!'],
+['ganbei',3,'sociaal',3,'干杯！','gānbēi!','Proost!'],
+['weixin',3,'sociaal',3,'加个微信吧','jiā ge Wēixìn ba','Zullen we WeChat toevoegen?'],
+['yiqipai',3,'sociaal',2,'一起拍照吧','yìqǐ pāizhào ba','Zullen we samen op de foto?'],
+['xuezhongwen',3,'sociaal',2,'我在学一点中文','wǒ zài xué yìdiǎn Zhōngwén','Ik leer een beetje Chinees','Mensen vinden dit vaak leuk om te horen.'],
+['shenmecai',3,'dorp',3,'这是什么菜？','zhè shì shénme cài?','Wat voor gerecht is dit?'],
+['zhenmei',3,'dorp',3,'这里很美','zhèlǐ hěn měi','Het is hier prachtig'],
+['zijizuo',3,'dorp',2,'是你们自己做的吗？','shì nǐmen zìjǐ zuò de ma?','Hebben jullie dit zelf gemaakt?'],
+['laoban',3,'dorp',3,'老板','lǎobǎn','Baas (eigenaar aanspreken)','Gebruikelijk in winkeltjes en eethuisjes.'],
+['ayi',3,'dorp',3,'阿姨','āyí','Mevrouw (oudere vrouw)','Letterlijk tante; vriendelijk en gewoon.'],
+['shushu',3,'dorp',2,'叔叔','shūshu','Meneer (oudere man)','Letterlijk oom.'],
+['shifu',3,'vervoer',3,'师傅','shīfu','Meneer (chauffeur, vakman)','Zo spreek je een taxichauffeur aan.'],
+['mankai',3,'vervoer',2,'请开慢一点','qǐng kāi màn yìdiǎn','Rijd iets langzamer, alstublieft'],
+['taihaochi',3,'eten',3,'太好吃了！','tài hǎochī le!','Heel erg lekker!'],
+['tuijian',3,'eten',3,'你推荐什么？','nǐ tuījiàn shénme?','Wat raadt u aan?'],
+['zhaopai',3,'eten',2,'招牌菜','zhāopai cài','Specialiteit van het huis'],
+['chibao',3,'eten',2,'吃饱了','chī bǎo le','Ik zit vol'],
+['haokan',3,'winkel',2,'很好看','hěn hǎokàn','Heel mooi (om te zien)'],
+['liwu',3,'winkel',2,'我想买礼物','wǒ xiǎng mǎi lǐwù','Ik wil een cadeautje kopen'],
+['zenmeshuo',3,'begrip',3,'…用中文怎么说？','… yòng Zhōngwén zěnme shuō?','Hoe zeg je … in het Chinees?'],
+['zhongwenbuhao',3,'begrip',3,'我的中文不太好','wǒ de Zhōngwén bú tài hǎo','Mijn Chinees is niet zo goed'],
+];
+const ITEMS=RAW.map(([id,l,c,u,zh,py,nl,tip])=>({id,l,c,u,zh,py,nl,tip}));
+const BYID=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+const CATBY=Object.fromEntries(CATS.map(c=>[c.id,c]));
+const ESSENTIAL=ITEMS.filter(i=>i.l<=2);
+const LVNAME={1:'Survival Chinees',2:'Zelfstandig rondreizen',3:'Meer contact met locals'};
+const MIN_SIZE={2:{n:8,nw:2},5:{n:20,nw:4},10:{n:38,nw:6},15:{n:55,nw:9}};
+const H=3600e3, D=24*H;
+const INTERVAL=[0, 30*60e3, 8*H, 1*D, 3*D, 7*D];
+
+// ---------- Helpers ----------
+const $=s=>document.querySelector(s);
+function h(tag,attrs,...kids){const e=document.createElement(tag);if(attrs)for(const[k,v]of Object.entries(attrs)){if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='html')e.innerHTML=v;else e.setAttribute(k,v===true?'':v)}for(const k of kids.flat()){if(k==null||k===false)continue;e.append(k.nodeType?k:document.createTextNode(String(k)))}return e}
+const dkey=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const addDays=(k,n)=>{const[y,m,d]=k.split('-').map(Number);return dkey(new Date(y,m-1,d+n,12).getTime())};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ICON={
+ play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+ show:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+ down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+ flip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>',
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+};
+const icon=n=>h('span',{html:ICON[n],style:'display:inline-grid'});
+
+// ---------- State & persistence ----------
+const LS='reischinees-v1';
+function fresh(){const t=dkey();return{v:1,start:t,tripEnd:addDays(t,16),items:{},uses:[],days:{},xp:0,lvl3:false,autoplay:true,mins:5,updated:0}}
+function loadLocal(){try{const r=localStorage.getItem(LS);if(r){const s=JSON.parse(r);if(s&&s.v===1)return s}}catch(e){}if(window.__SEED&&window.__SEED.v===1)return JSON.parse(JSON.stringify(window.__SEED));return null}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+let S=loadLocal()||fresh();
+let DB=null,UID=null,saveT=null,saving=false,again=false,syncState='local';
+function docRef(){return DB.doc('data/users/'+UID+'/progress')}
+async function initCloud(){
+  if(!window.claude||!window.claude.use){return}
+  try{
+    const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!d||!u)return;
+    const id=await u.id(); if(!id)return;
+    DB=d;UID=id;
+    const snap=await docRef().get();
+    const remote=snap.exists?snap.data():null;
+    const rs=remote&&remote.state;
+    if(rs&&rs.v===1&&(rs.updated||0)>(S.updated||0)){S=JSON.parse(JSON.stringify(rs));saveLocal();if(!sess)render()}
+    else if((S.updated||0)>((rs&&rs.updated)||0)){queueSave()}
+    syncState='ok';paintSync();
+  }catch(e){syncState='local';paintSync()}
+}
+function queueSave(){if(!DB)return;clearTimeout(saveT);saveT=setTimeout(flush,2000)}
+async function flush(){if(!DB)return;if(saving){again=true;return}saving=true;
+  try{await docRef().set({state:S});syncState='ok'}catch(e){syncState='err'}
+  saving=false;paintSync();if(again){again=false;flush()}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&saveT){clearTimeout(saveT);flush()}});
+function commit(){S.updated=Date.now();const t=today();t.m=masteredCount(ESSENTIAL);saveLocal();queueSave()}
+function paintSync(){const el=$('#sync');if(!el)return;el.replaceChildren(h('span',{class:'dot'+(syncState==='ok'?' ok':'')}),syncState==='ok'?'Opgeslagen in je account':syncState==='err'?'Opslaan mislukt, lokaal bewaard':'Bewaard op dit apparaat')}
+
+function P(id){return S.items[id]||(S.items[id]={b:0,s:0,c:0,w:0,l:0,d:0,u:0})}
+function peek(id){return S.items[id]}
+function today(){const k=dkey();return S.days[k]||(S.days[k]={p:0,c:0,u:0,m:0})}
+const isMastered=id=>{const p=peek(id);return !!p&&p.b>=3};
+const isLearning=id=>{const p=peek(id);return !!p&&p.s>0&&p.b<3};
+function masteredCount(list){return list.filter(i=>isMastered(i.id)).length}
+function grade(id,ok){const p=P(id),now=Date.now(),was=p.b>=3;p.s++;p.l=now;
+  if(ok===true){p.c++;p.b=Math.min(5,p.b+1);p.d=now+INTERVAL[p.b];S.xp+=1}
+  else if(ok==='almost'){p.b=Math.max(1,p.b);p.d=now+15*60e3}
+  else{p.w++;p.b=1;p.d=now+5*60e3}
+  const t=today();t.p++;if(ok===true)t.c++;
+  if(!was&&p.b>=3)S.xp+=5;
+  commit();}
+function recordUse(id,ok){const p=P(id),now=Date.now();p.u++;p.lu=now;
+  if(ok){p.b=Math.max(3,Math.min(5,p.b+1));p.d=now+INTERVAL[p.b]}else{p.d=Math.min(p.d||now,now+H)}
+  if(!p.s)p.s=1;p.l=now;
+  S.uses.unshift({id,t:now,ok:!!ok});if(S.uses.length>400)S.uses.length=400;
+  today().u++;S.xp+=ok?15:10;commit();}
+
+// ---------- Audio ----------
+let zhVoice=null,TTS=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices();zhVoice=vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>/^(zh|cmn)/i.test(v.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}
+if(window.claude&&window.claude.use){claude.use('tts').then(t=>{TTS=t}).catch(()=>{})}
+function speakText(it){return it.zh.replace(/…/g,'').replace(/\s*\/\s*/g,'，').trim()}
+function say(it){const text=speakText(it);
+  if(zhVoice){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=zhVoice;u.lang=zhVoice.lang;u.rate=.8;speechSynthesis.speak(u);return true}catch(e){}}
+  if(TTS){TTS.speak(text,{language:'zh-CN',rate:.85}).catch(()=>{});return true}
+  toast('Geen Chinese stem op dit apparaat. Lees de pinyin hardop.');return false}
+const audioOK=()=>!!zhVoice||!!TTS;
+
+// ---------- Session building ----------
+function priority(it,now){const p=peek(it.id);let s=it.u*2+({1:12,2:5,3:0})[it.l];
+  if(!p||!p.s){s+=3}
+  else{const tot=p.c+p.w;const err=tot?p.w/tot:0;s+=err*12+Math.min(p.w,4)*1.5;
+    if(p.d<=now)s+=6+Math.min(10,(now-p.d)/D*3);else s-=8+p.b*2;
+    s-=p.b*1.2;if(p.u)s-=2}
+  return s+Math.random()*3}
+function kind(it){const p=peek(it.id);if(!p||!p.s)return'new';const tot=p.c+p.w;if(p.w>=2&&p.w/tot>=.34)return'hard';return'rev'}
+function buildPlan(mins,{cat=null,level=null}={}){
+  const cfg=MIN_SIZE[mins]||MIN_SIZE[5],now=Date.now();
+  let pool=ITEMS.filter(i=>(cat?i.c===cat:true)&&(level?i.l===level:(cat?true:(S.lvl3||i.l<3))));
+  const scored=pool.map(i=>({i,s:priority(i,now)}));
+  const picked=[],catN={};let budget=cfg.n,newN=0;const seenN=Object.values(S.items).filter(p=>p.s>0).length;const newCap=cfg.nw+(seenN<12?Math.ceil(cfg.nw/2):0);
+  while(budget>0&&scored.length){
+    let best=-1,bs=-1e9;
+    for(let k=0;k<scored.length;k++){const x=scored[k];const nw=kind(x.i)==='new';if(nw&&newN>=newCap)continue;
+      const v=x.s-(cat?0:(catN[x.i.c]||0)*3.5);if(v>bs){bs=v;best=k}}
+    if(best<0)break;const x=scored.splice(best,1)[0];const k=kind(x.i);
+    picked.push({it:x.i,k});catN[x.i.c]=(catN[x.i.c]||0)+1;
+    if(k==='new'){newN++;budget-=3}else budget-=(k==='hard'?2:1)}
+  return picked}
+function exType(it){const p=peek(it.id),b=p?p.b:0;
+  if(b<=1)return audioOK()&&Math.random()<.3?'listen':'rec';
+  if(b===2)return Math.random()<.6?'prod':(audioOK()?'listen':'rec');
+  return Math.random()<.55?'say':'prod'}
+function buildQueue(plan){const lists=plan.map(({it,k})=>k==='new'?[{t:'intro',id:it.id},{t:'rec',id:it.id},{t:'prod',id:it.id}]:k==='hard'?[{t:exType(it),id:it.id},{t:'say',id:it.id}]:[{t:exType(it),id:it.id}]);
+  const q=[];let r=0,any=true;while(any){any=false;for(const l of lists){if(l[r]){q.push(l[r]);any=true}}r++}
+  return q}
+function distractors(it,n=3){const pool=ITEMS.filter(x=>x.id!==it.id&&x.nl!==it.nl&&x.zh!==it.zh);
+  const same=shuffle(pool.filter(x=>x.c===it.c)).slice(0,2);const rest=shuffle(pool.filter(x=>!same.includes(x))).slice(0,n-same.length);return shuffle([it,...same,...rest])}
+
+// ---------- Zinnenboek (los van het leerprogramma) ----------
+const PBC=[
+ {id:'eten',e:'🍽️',nl:'Restaurant & bestellen',s:'Bestellen',food:1},
+ {id:'vragen',e:'❓',nl:'Wat zit erin?',s:'Wat zit erin',food:1},
+ {id:'vlees',e:'🍖',nl:'Vlees & gevogelte',s:'Vlees',food:1},
+ {id:'zee',e:'🐟',nl:'Vis & zeevruchten',s:'Vis',food:1},
+ {id:'groente',e:'🥦',nl:'Groenten, tofu & ei',s:'Groente',food:1},
+ {id:'rijst',e:'🍜',nl:'Rijst, noedels & gerechten',s:'Rijst & noedels',food:1},
+ {id:'bereiding',e:'🌶️',nl:'Bereiding, smaak & pittigheid',s:'Smaak & pit',food:1},
+ {id:'drank',e:'🥤',nl:'Drinken',s:'Drinken',food:1},
+ {id:'vervoer',e:'🚕',nl:'Vervoer & taxi',s:'Vervoer'},
+ {id:'betalen',e:'💳',nl:'Betalen & prijzen',s:'Betalen'},
+ {id:'hotel',e:'🏨',nl:'Overnachten',s:'Hotel'},
+ {id:'weg',e:'🧭',nl:'De weg & richtingen',s:'Richting'},
+ {id:'winkel',e:'🛍️',nl:'Winkels',s:'Winkel'},
+ {id:'dorp',e:'🏞️',nl:'Afgelegen dorpen',s:'Dorpen'},
+ {id:'hulp',e:'🆘',nl:'Noodgevallen',s:'Nood'},
+ {id:'gezond',e:'💊',nl:'Gezondheid & apotheek',s:'Gezondheid'},
+ {id:'borden',e:'🪧',nl:'Borden & opschriften',s:'Borden'},
+ {id:'tijd',e:'🔢',nl:'Getallen & tijd',s:'Getallen'},
+ {id:'sociaal',e:'💬',nl:'Praatje maken',s:'Praatje'},
+ {id:'begrip',e:'🤔',nl:'Communicatie & basis',s:'Basis'},
+];
+// [categorie, karakters, pinyin, Nederlands, tip]
+const DICT=[
+['eten','有空位吗？','yǒu kòngwèi ma?','Is er een tafel vrij?'],
+['eten','可以看菜单吗？','kěyǐ kàn càidān ma?','Mag ik het menu zien?'],
+['eten','有英文菜单吗？','yǒu Yīngwén càidān ma?','Heeft u een Engels menu?'],
+['eten','有图片菜单吗？','yǒu túpiàn càidān ma?','Heeft u een menu met foto’s?'],
+['eten','我要一样的','wǒ yào yíyàng de','Ik wil hetzelfde','Wijs naar het bord van iemand anders.'],
+['eten','跟那个一样','gēn nàge yíyàng','Hetzelfde als dat'],
+['eten','再来一个','zài lái yí ge','Nog eentje graag'],
+['eten','再来一瓶啤酒','zài lái yì píng píjiǔ','Nog een fles bier graag'],
+['eten','这个辣吗？','zhège là ma?','Is dit pittig?'],
+['eten','有没有不辣的菜？','yǒu méiyǒu bú là de cài?','Heeft u gerechten die niet pittig zijn?'],
+['eten','微辣','wēi là','Mild pittig'],
+['eten','不要香菜','bú yào xiāngcài','Geen koriander'],
+['eten','不要放味精','bú yào fàng wèijīng','Geen ve-tsin (MSG)'],
+['eten','少放油','shǎo fàng yóu','Weinig olie graag'],
+['eten','少放盐','shǎo fàng yán','Weinig zout graag'],
+['eten','我吃素','wǒ chī sù','Ik ben vegetariër'],
+['eten','我对花生过敏','wǒ duì huāshēng guòmǐn','Ik ben allergisch voor pinda’s'],
+['eten','我对海鲜过敏','wǒ duì hǎixiān guòmǐn','Ik ben allergisch voor zeevruchten'],
+['eten','要等多久？','yào děng duō jiǔ?','Hoe lang moet ik wachten?'],
+['eten','服务员！','fúwùyuán!','Ober! (personeel roepen)'],
+['eten','请给我一双筷子','qǐng gěi wǒ yì shuāng kuàizi','Mag ik eetstokjes?'],
+['eten','有勺子吗？','yǒu sháozi ma?','Heeft u een lepel?'],
+['eten','有叉子吗？','yǒu chāzi ma?','Heeft u een vork?'],
+['eten','请给我纸巾','qǐng gěi wǒ zhǐjīn','Mag ik een servetje?'],
+['eten','冰的','bīng de','Gekoeld / met ijs'],
+['eten','常温的','chángwēn de','Op kamertemperatuur'],
+['eten','在这儿吃','zài zhèr chī','Hier opeten'],
+['eten','带走','dài zǒu','Meenemen'],
+['eten','我们分开付','wǒmen fēnkāi fù','We betalen apart'],
+['eten','我没点这个','wǒ méi diǎn zhège','Dit heb ik niet besteld'],
+['eten','我的菜还没来','wǒ de cài hái méi lái','Mijn gerecht is er nog niet'],
+['eten','一碗','yì wǎn','Eén kom'],
+['eten','一杯','yì bēi','Eén glas / kopje'],
+['eten','一瓶','yì píng','Eén fles'],
+['eten','小份','xiǎo fèn','Kleine portie'],
+['eten','大份','dà fèn','Grote portie'],
+['eten','好吃','hǎochī','Lekker'],
+['menu','牛肉','niúròu','Rundvlees'],
+['menu','猪肉','zhūròu','Varkensvlees'],
+['menu','羊肉','yángròu','Lamsvlees / schapenvlees'],
+['menu','鱼','yú','Vis'],
+['menu','虾','xiā','Garnalen'],
+['menu','鸡蛋','jīdàn','Ei'],
+['menu','豆腐','dòufu','Tofu'],
+['menu','蔬菜','shūcài','Groenten'],
+['menu','青菜','qīngcài','Groene bladgroente'],
+['menu','土豆','tǔdòu','Aardappel'],
+['menu','蘑菇','mógu','Paddenstoelen'],
+['menu','饺子','jiǎozi','Dumplings (jiaozi)'],
+['menu','包子','bāozi','Gevuld gestoomd broodje'],
+['menu','炒饭','chǎofàn','Gebakken rijst'],
+['menu','炒面','chǎomiàn','Gebakken noedels'],
+['menu','汤','tāng','Soep'],
+['menu','粥','zhōu','Rijstepap (congee)'],
+['menu','火锅','huǒguō','Hotpot'],
+['menu','烤','kǎo','Geroosterd / gegrild'],
+['menu','炒','chǎo','Gewokt'],
+['menu','蒸','zhēng','Gestoomd'],
+['menu','煮','zhǔ','Gekookt'],
+['menu','炸','zhá','Gefrituurd'],
+['menu','辣','là','Pittig'],
+['menu','麻辣','málà','Pittig en tintelend (Sichuanpeper)'],
+['menu','甜','tián','Zoet'],
+['menu','酸','suān','Zuur'],
+['menu','咸','xián','Zout'],
+['menu','水果','shuǐguǒ','Fruit'],
+['menu','咖啡','kāfēi','Koffie'],
+['menu','牛奶','niúnǎi','Melk'],
+['menu','果汁','guǒzhī','Vruchtensap'],
+['menu','矿泉水','kuàngquánshuǐ','Mineraalwater'],
+['menu','开水','kāishuǐ','Gekookt heet water'],
+['menu','豆浆','dòujiāng','Sojamelk'],
+['menu','早餐','zǎocān','Ontbijt'],
+['menu','面包','miànbāo','Brood'],
+['menu','糖','táng','Suiker'],
+['menu','酱油','jiàngyóu','Sojasaus'],
+['menu','醋','cù','Azijn'],
+['vervoer','我要去…','wǒ yào qù …','Ik wil naar …'],
+['vervoer','请去这个地址','qǐng qù zhège dìzhǐ','Naar dit adres, alstublieft'],
+['vervoer','到…多少钱？','dào … duōshao qián?','Hoeveel kost het naar …?'],
+['vervoer','请等我一下','qǐng děng wǒ yíxià','Wacht even op me, alstublieft'],
+['vervoer','前面停','qiánmiàn tíng','Stop daar vooraan'],
+['vervoer','我在这里下车','wǒ zài zhèlǐ xià chē','Ik stap hier uit'],
+['vervoer','请快一点','qǐng kuài yìdiǎn','Iets sneller, alstublieft'],
+['vervoer','请开空调','qǐng kāi kōngtiáo','Kan de airco/verwarming aan?'],
+['vervoer','司机','sījī','Chauffeur'],
+['vervoer','我叫了滴滴','wǒ jiào le Dīdī','Ik heb een Didi besteld'],
+['vervoer','车牌号是多少？','chēpái hào shì duōshao?','Wat is het kenteken?'],
+['vervoer','你在哪里？','nǐ zài nǎlǐ?','Waar ben je? (tegen de chauffeur)'],
+['vervoer','我在门口','wǒ zài ménkǒu','Ik sta bij de ingang'],
+['vervoer','高铁','gāotiě','Hogesnelheidstrein'],
+['vervoer','火车票','huǒchē piào','Treinkaartje'],
+['vervoer','几号站台？','jǐ hào zhàntái?','Welk perron?'],
+['vervoer','这班车去…吗？','zhè bān chē qù … ma?','Gaat deze bus/trein naar …?'],
+['vervoer','下一站','xià yí zhàn','Volgende halte'],
+['vervoer','在哪里换车？','zài nǎlǐ huàn chē?','Waar moet ik overstappen?'],
+['vervoer','几点出发？','jǐ diǎn chūfā?','Hoe laat vertrekt het?'],
+['vervoer','几点到？','jǐ diǎn dào?','Hoe laat komen we aan?'],
+['vervoer','晚点了吗？','wǎndiǎn le ma?','Is het vertraagd?'],
+['vervoer','检票口','jiǎnpiàokǒu','Instapcontrole / poortjes'],
+['vervoer','候车室','hòuchēshì','Wachtruimte'],
+['vervoer','长途汽车站','chángtú qìchē zhàn','Busstation (lange afstand)'],
+['vervoer','我的座位在哪里？','wǒ de zuòwèi zài nǎlǐ?','Waar is mijn zitplaats?'],
+['vervoer','这是我的座位','zhè shì wǒ de zuòwèi','Dit is mijn plaats'],
+['vervoer','租自行车','zū zìxíngchē','Fiets huren'],
+['betalen','一共多少钱？','yígòng duōshao qián?','Hoeveel is het bij elkaar?'],
+['betalen','可以用支付宝吗？','kěyǐ yòng Zhīfùbǎo ma?','Kan ik met Alipay betalen?'],
+['betalen','可以用微信支付吗？','kěyǐ yòng Wēixìn zhīfù ma?','Kan ik met WeChat Pay betalen?'],
+['betalen','你扫我还是我扫你？','nǐ sǎo wǒ háishi wǒ sǎo nǐ?','Scan jij mijn code of scan ik de jouwe?'],
+['betalen','我扫你','wǒ sǎo nǐ','Ik scan jouw code'],
+['betalen','付好了','fù hǎo le','Ik heb betaald'],
+['betalen','付款失败了','fùkuǎn shībài le','De betaling is mislukt'],
+['betalen','我没有现金','wǒ méiyǒu xiànjīn','Ik heb geen contant geld'],
+['betalen','找钱','zhǎo qián','Wisselgeld'],
+['betalen','最低多少？','zuì dī duōshao?','Wat is uw laagste prijs?'],
+['betalen','…块可以吗？','… kuài kěyǐ ma?','Is … yuan goed?','Voor afdingen op markten.'],
+['betalen','能开发票吗？','néng kāi fāpiào ma?','Kan ik een bon krijgen?'],
+['betalen','ATM在哪里？','ATM zài nǎlǐ?','Waar is een geldautomaat?'],
+['betalen','免费','miǎnfèi','Gratis'],
+['betalen','打折','dǎzhé','Korting'],
+['betalen','押金','yājīn','Borg'],
+['tijd','零','líng','0 (nul)'],
+['tijd','十一','shíyī','11'],
+['tijd','二十','èrshí','20'],
+['tijd','五十','wǔshí','50'],
+['tijd','两百','liǎngbǎi','200'],
+['tijd','一千','yìqiān','1.000'],
+['tijd','一万','yíwàn','10.000'],
+['tijd','一半','yíbàn','De helft'],
+['tijd','现在几点？','xiànzài jǐ diǎn?','Hoe laat is het?'],
+['tijd','今天','jīntiān','Vandaag'],
+['tijd','明天','míngtiān','Morgen'],
+['tijd','昨天','zuótiān','Gisteren'],
+['tijd','上午','shàngwǔ','’s Ochtends'],
+['tijd','下午','xiàwǔ','’s Middags'],
+['tijd','晚上','wǎnshang','’s Avonds'],
+['tijd','早上八点','zǎoshang bā diǎn','8 uur ’s ochtends'],
+['tijd','分钟','fēnzhōng','Minuut'],
+['tijd','小时','xiǎoshí','Uur'],
+['tijd','几天？','jǐ tiān?','Hoeveel dagen?'],
+['tijd','星期一','xīngqīyī','Maandag','Dinsdag 星期二, woensdag 星期三, enz. Zondag 星期天.'],
+['tijd','周末','zhōumò','Weekend'],
+['hotel','我想办理入住','wǒ xiǎng bànlǐ rùzhù','Ik wil graag inchecken'],
+['hotel','有空房间吗？','yǒu kōng fángjiān ma?','Zijn er kamers vrij?'],
+['hotel','一晚多少钱？','yì wǎn duōshao qián?','Hoeveel kost het per nacht?'],
+['hotel','住两晚','zhù liǎng wǎn','Twee nachten'],
+['hotel','单人间','dānrénjiān','Eenpersoonskamer'],
+['hotel','双人间','shuāngrénjiān','Kamer met twee bedden'],
+['hotel','大床房','dàchuáng fáng','Kamer met tweepersoonsbed'],
+['hotel','可以看看房间吗？','kěyǐ kànkan fángjiān ma?','Mag ik de kamer eerst zien?'],
+['hotel','含早餐吗？','hán zǎocān ma?','Is het ontbijt inbegrepen?'],
+['hotel','几点退房？','jǐ diǎn tuì fáng?','Hoe laat moet ik uitchecken?'],
+['hotel','房卡','fángkǎ','Sleutelkaart'],
+['hotel','我的房卡不能用','wǒ de fángkǎ bù néng yòng','Mijn sleutelkaart werkt niet'],
+['hotel','没有热水','méiyǒu rè shuǐ','Er is geen warm water'],
+['hotel','房间太冷了','fángjiān tài lěng le','De kamer is te koud'],
+['hotel','暖气','nuǎnqì','Verwarming'],
+['hotel','太吵了','tài chǎo le','Het is te lawaaierig'],
+['hotel','可以换房间吗？','kěyǐ huàn fángjiān ma?','Kan ik een andere kamer krijgen?'],
+['hotel','请打扫房间','qǐng dǎsǎo fángjiān','Graag de kamer schoonmaken'],
+['hotel','请再给我一条毛巾','qǐng zài gěi wǒ yì tiáo máojīn','Nog een handdoek, alstublieft'],
+['hotel','可以帮我叫出租车吗？','kěyǐ bāng wǒ jiào chūzūchē ma?','Kunt u een taxi voor me bellen?'],
+['hotel','可以洗衣服吗？','kěyǐ xǐ yīfu ma?','Kan ik hier was laten doen?'],
+['hotel','电梯在哪里？','diàntī zài nǎlǐ?','Waar is de lift?'],
+['hotel','充电器','chōngdiànqì','Oplader'],
+['hotel','民宿','mínsù','Guesthouse / B&B'],
+['hotel','青年旅舍','qīngnián lǚshè','Hostel'],
+['weg','怎么走？','zěnme zǒu?','Hoe kom ik daar?'],
+['weg','…怎么走？','… zěnme zǒu?','Hoe kom ik bij …?'],
+['weg','走路要多久？','zǒulù yào duō jiǔ?','Hoe lang is het lopen?'],
+['weg','可以走路去吗？','kěyǐ zǒulù qù ma?','Kan ik er lopend heen?'],
+['weg','请在地图上指给我看','qǐng zài dìtú shang zhǐ gěi wǒ kàn','Wilt u het op de kaart aanwijzen?'],
+['weg','往左拐','wǎng zuǒ guǎi','Linksaf'],
+['weg','往右拐','wǎng yòu guǎi','Rechtsaf'],
+['weg','前面','qiánmiàn','Vooruit / verderop'],
+['weg','后面','hòumiàn','Achter'],
+['weg','对面','duìmiàn','Tegenover'],
+['weg','旁边','pángbiān','Naast'],
+['weg','路口','lùkǒu','Kruispunt'],
+['weg','红绿灯','hónglǜdēng','Verkeerslicht'],
+['weg','东 南 西 北','dōng nán xī běi','Oost, zuid, west, noord'],
+['weg','近','jìn','Dichtbij'],
+['weg','地铁站','dìtiězhàn','Metrostation'],
+['weg','公交车站','gōngjiāochē zhàn','Bushalte'],
+['weg','入口在哪里？','rùkǒu zài nǎlǐ?','Waar is de ingang?'],
+['weg','银行','yínháng','Bank'],
+['weg','超市','chāoshì','Supermarkt'],
+['weg','便利店','biànlìdiàn','Buurtwinkel (zoals 7-Eleven)'],
+['winkel','可以试试吗？','kěyǐ shìshi ma?','Mag ik het passen / proberen?'],
+['winkel','有别的颜色吗？','yǒu biéde yánsè ma?','Heeft u een andere kleur?'],
+['winkel','我就要这个','wǒ jiù yào zhège','Deze neem ik'],
+['winkel','我再看看','wǒ zài kànkan','Ik kijk nog even verder'],
+['winkel','要袋子吗？','yào dàizi ma?','Wilt u een tasje? (vraag je te horen krijgt)'],
+['winkel','要一个袋子','yào yí ge dàizi','Ik wil graag een tasje'],
+['winkel','可以退吗？','kěyǐ tuì ma?','Kan ik het terugbrengen?'],
+['winkel','几点关门？','jǐ diǎn guānmén?','Hoe laat gaat u dicht?'],
+['winkel','营业时间','yíngyè shíjiān','Openingstijden'],
+['winkel','SIM卡','SIM kǎ','Simkaart'],
+['winkel','充电宝','chōngdiànbǎo','Powerbank'],
+['winkel','雨伞','yǔsǎn','Paraplu'],
+['winkel','纸巾','zhǐjīn','Papieren zakdoekjes'],
+['winkel','卫生纸','wèishēngzhǐ','Wc-papier'],
+['winkel','牙膏','yágāo','Tandpasta'],
+['winkel','防晒霜','fángshàishuāng','Zonnebrandcrème'],
+['winkel','手套','shǒutào','Handschoenen'],
+['winkel','特产','tèchǎn','Streekproduct'],
+['winkel','手工的','shǒugōng de','Handgemaakt'],
+['dorp','这个村叫什么？','zhège cūn jiào shénme?','Hoe heet dit dorp?'],
+['dorp','去…的车在哪里坐？','qù … de chē zài nǎlǐ zuò?','Waar neem ik de bus naar …?'],
+['dorp','今天还有车吗？','jīntiān hái yǒu chē ma?','Gaat er vandaag nog een bus?'],
+['dorp','可以包车吗？','kěyǐ bāochē ma?','Kan ik een auto met chauffeur huren?'],
+['dorp','这条路能走吗？','zhè tiáo lù néng zǒu ma?','Is dit pad begaanbaar?'],
+['dorp','上山怎么走？','shàng shān zěnme zǒu?','Hoe kom ik de berg op?'],
+['dorp','可以住一晚吗？','kěyǐ zhù yì wǎn ma?','Kan ik hier een nacht blijven?'],
+['dorp','有吃的吗？','yǒu chī de ma?','Is er iets te eten?'],
+['dorp','有WiFi吗？','yǒu WiFi ma?','Is er wifi?'],
+['dorp','哪里可以充电？','nǎlǐ kěyǐ chōngdiàn?','Waar kan ik mijn telefoon opladen?'],
+['dorp','小卖部','xiǎomàibù','Dorpswinkeltje'],
+['dorp','农家乐','nóngjiālè','Boerderijrestaurant / -pension'],
+['dorp','古镇','gǔzhèn','Oud stadje'],
+['dorp','寺庙','sìmiào','Tempel'],
+['dorp','可以进去吗？','kěyǐ jìnqù ma?','Mag ik naar binnen?'],
+['dorp','门票多少钱？','ménpiào duōshao qián?','Hoeveel kost de toegang?'],
+['dorp','天黑以前','tiān hēi yǐqián','Voor het donker wordt'],
+['dorp','下雨了','xià yǔ le','Het regent'],
+['dorp','下雪了','xià xuě le','Het sneeuwt'],
+['dorp','谢谢你的帮助','xièxie nǐ de bāngzhù','Bedankt voor je hulp'],
+['hulp','救命！','jiùmìng!','Help! (in nood)'],
+['hulp','小心！','xiǎoxīn!','Pas op!'],
+['hulp','着火了！','zháohuǒ le!','Brand!','Brandweer: 119.'],
+['hulp','报警！','bàojǐng!','Bel de politie!','Politie: 110.'],
+['hulp','我需要医生','wǒ xūyào yīshēng','Ik heb een dokter nodig'],
+['hulp','最近的医院在哪里？','zuìjìn de yīyuàn zài nǎlǐ?','Waar is het dichtstbijzijnde ziekenhuis?','Ambulance: 120.'],
+['hulp','我受伤了','wǒ shòushāng le','Ik ben gewond'],
+['hulp','这里疼','zhèlǐ téng','Het doet hier pijn'],
+['hulp','我发烧了','wǒ fāshāo le','Ik heb koorts'],
+['hulp','我头疼','wǒ tóuténg','Ik heb hoofdpijn'],
+['hulp','我肚子疼','wǒ dùzi téng','Ik heb buikpijn'],
+['hulp','我拉肚子','wǒ lā dùzi','Ik heb diarree'],
+['hulp','我感冒了','wǒ gǎnmào le','Ik ben verkouden'],
+['hulp','我想吐','wǒ xiǎng tù','Ik moet overgeven'],
+['hulp','我过敏','wǒ guòmǐn','Ik heb een allergie'],
+['hulp','我有糖尿病','wǒ yǒu tángniàobìng','Ik heb diabetes'],
+['hulp','我需要这个药','wǒ xūyào zhège yào','Ik heb dit medicijn nodig','Laat de verpakking zien.'],
+['hulp','止痛药','zhǐtòngyào','Pijnstiller'],
+['hulp','创可贴','chuàngkětiē','Pleister'],
+['hulp','我的钱包被偷了','wǒ de qiánbāo bèi tōu le','Mijn portemonnee is gestolen'],
+['hulp','我的护照丢了','wǒ de hùzhào diū le','Ik ben mijn paspoort kwijt'],
+['hulp','请帮我打电话','qǐng bāng wǒ dǎ diànhuà','Kunt u voor me bellen?'],
+['hulp','荷兰大使馆','Hélán dàshǐguǎn','Nederlandse ambassade'],
+['hulp','我的朋友不见了','wǒ de péngyou bú jiàn le','Mijn vriend(in) is zoek'],
+['hulp','请离开我','qǐng líkāi wǒ','Laat me met rust'],
+['borden','入口','rùkǒu','Ingang'],
+['borden','出口','chūkǒu','Uitgang'],
+['borden','男','nán','Heren'],
+['borden','女','nǚ','Dames'],
+['borden','洗手间','xǐshǒujiān','Toilet'],
+['borden','推','tuī','Duwen'],
+['borden','拉','lā','Trekken'],
+['borden','营业中','yíngyè zhōng','Open'],
+['borden','休息','xiūxi','Gesloten / pauze'],
+['borden','售票处','shòupiàochù','Kaartverkoop'],
+['borden','安检','ānjiǎn','Veiligheidscontrole'],
+['borden','换乘','huànchéng','Overstappen'],
+['borden','紧急出口','jǐnjí chūkǒu','Nooduitgang'],
+['borden','禁止吸烟','jìnzhǐ xīyān','Niet roken'],
+['borden','禁止拍照','jìnzhǐ pāizhào','Fotograferen verboden'],
+['borden','请勿入内','qǐng wù rùnèi','Geen toegang'],
+['borden','危险','wēixiǎn','Gevaar'],
+['borden','小心地滑','xiǎoxīn dì huá','Pas op, glad'],
+['borden','电梯','diàntī','Lift'],
+['borden','楼梯','lóutī','Trap'],
+['borden','停车场','tíngchēchǎng','Parkeerplaats'],
+['borden','饮用水','yǐnyòngshuǐ','Drinkwater'],
+['borden','非饮用水','fēi yǐnyòngshuǐ','Geen drinkwater'],
+['sociaal','早上好','zǎoshang hǎo','Goedemorgen'],
+['sociaal','晚安','wǎn’ān','Welterusten'],
+['sociaal','不客气','bú kèqi','Graag gedaan'],
+['sociaal','没问题','méi wèntí','Geen probleem'],
+['sociaal','欢迎光临','huānyíng guānglín','Welkom! (hoor je in winkels)'],
+['sociaal','慢走','màn zǒu','Tot ziens, voorzichtig aan (hoor je bij vertrek)'],
+['begrip','是的','shì de','Ja (dat klopt)'],
+['begrip','不是','bú shì','Nee (dat is het niet)'],
+['begrip','可以','kěyǐ','Dat kan / mag'],
+['begrip','不可以','bù kěyǐ','Dat mag niet'],
+['begrip','我不知道','wǒ bù zhīdào','Ik weet het niet'],
+['begrip','等一下','děng yíxià','Wacht even'],
+['begrip','请用翻译软件','qǐng yòng fānyì ruǎnjiàn','Wilt u een vertaal-app gebruiken?'],
+['begrip','请对着手机说','qǐng duìzhe shǒujī shuō','Spreek alstublieft in mijn telefoon'],
+];
+const SYN={wc:'toilet',plee:'toilet',dokter:'dokter ziekenhuis arts',arts:'dokter',pinnen:'kaart geldautomaat',geld:'betalen geld contant',ober:'ober',hotel:'kamer inchecken',bus:'bus halte',trein:'trein perron',vlees:'vlees',ziek:'ziek koorts pijn dokter',kwijt:'kwijt gestolen',politie:'politie',ambulance:'ambulance',duur:'duur goedkoper',afdingen:'goedkoper prijs',wifi:'wifi',opladen:'opladen oplader powerbank',koud:'koud verwarming',taxi:'taxi didi chauffeur'};
+// Extra zinnen en woorden (vooral eten)
+DICT.push(
+['eten','这个不要','zhège bú yào','Deze niet'],
+['eten','我要这个和这个','wǒ yào zhège hé zhège','Ik wil deze en deze','Wijs twee gerechten aan.'],
+['eten','有套餐吗？','yǒu tàocān ma?','Heeft u een vast menu / combinatie?'],
+['eten','一个人吃够吗？','yí ge rén chī gòu ma?','Is dit genoeg voor één persoon?'],
+['eten','太多了','tài duō le','Dat is te veel'],
+['eten','请推荐不辣的菜','qǐng tuījiàn bú là de cài','Kunt u iets aanraden dat niet pittig is?'],
+['eten','要加钱吗？','yào jiā qián ma?','Kost dat extra?'],
+['eten','我不吃猪肉','wǒ bù chī zhūròu','Ik eet geen varkensvlees'],
+['eten','我不吃牛肉','wǒ bù chī niúròu','Ik eet geen rundvlees'],
+['eten','我不吃海鲜','wǒ bù chī hǎixiān','Ik eet geen zeevruchten'],
+['eten','不要带骨头的','bú yào dài gǔtou de','Liever geen stukjes met bot'],
+['eten','不要放葱','bú yào fàng cōng','Geen lente-ui erin'],
+['eten','不要放蒜','bú yào fàng suàn','Geen knoflook erin'],
+['eten','不要放花生','bú yào fàng huāshēng','Geen pinda’s erin'],
+['eten','卖完了','mài wán le','Uitverkocht (hoor je)'],
+['eten','有一点','yǒu yìdiǎn','Een beetje (antwoord dat je hoort)'],
+['vragen','这里面有什么？','zhè lǐmiàn yǒu shénme?','Wat zit hierin?'],
+['vragen','这是什么肉？','zhè shì shénme ròu?','Wat voor vlees is dit?'],
+['vragen','是鸡肉吗？','shì jīròu ma?','Is dit kip?'],
+['vragen','有肉吗？','yǒu ròu ma?','Zit er vlees in?'],
+['vragen','有猪肉吗？','yǒu zhūròu ma?','Zit er varkensvlees in?'],
+['vragen','有海鲜吗？','yǒu hǎixiān ma?','Zitten er zeevruchten in?'],
+['vragen','有花生吗？','yǒu huāshēng ma?','Zitten er pinda’s in?'],
+['vragen','有骨头吗？','yǒu gǔtou ma?','Zitten er botjes in?'],
+['vragen','有没有鱼刺？','yǒu méiyǒu yúcì?','Zitten er graten in?'],
+['vragen','有内脏吗？','yǒu nèizàng ma?','Zitten er ingewanden in?'],
+['vragen','是素的吗？','shì sù de ma?','Is het vegetarisch?'],
+['vragen','辣不辣？','là bu là?','Is het pittig?'],
+['vragen','放了味精吗？','fàng le wèijīng ma?','Zit er ve-tsin (MSG) in?'],
+['vragen','是热的还是凉的？','shì rè de háishi liáng de?','Is het warm of koud?'],
+['vragen','这个怎么吃？','zhège zěnme chī?','Hoe eet je dit?'],
+['vragen','够几个人吃？','gòu jǐ ge rén chī?','Voor hoeveel personen is dit?'],
+['vragen','是新鲜的吗？','shì xīnxiān de ma?','Is het vers?'],
+['vlees','鸭肉','yāròu','Eend'],
+['vlees','烤鸭','kǎoyā','Geroosterde eend (Pekingeend)'],
+['vlees','鹅肉','éròu','Gans'],
+['vlees','排骨','páigǔ','Spareribs (met bot)'],
+['vlees','鸡翅','jīchì','Kippenvleugels'],
+['vlees','鸡腿','jītuǐ','Kippenpoot / drumstick'],
+['vlees','鸡爪','jīzhuǎ','Kippenpootjes'],
+['vlees','腊肉','làròu','Gerookt / gedroogd spek'],
+['vlees','香肠','xiāngcháng','Worst'],
+['vlees','肉丝','ròusī','Reepjes vlees'],
+['vlees','肉末','ròumò','Gehakt'],
+['vlees','五花肉','wǔhuāròu','Buikspek'],
+['vlees','内脏','nèizàng','Ingewanden / orgaanvlees'],
+['vlees','骨头','gǔtou','Bot / botjes'],
+['zee','鱼片','yúpiàn','Visfilet'],
+['zee','鱼刺','yúcì','Graat'],
+['zee','虾仁','xiārén','Gepelde garnalen'],
+['zee','螃蟹','pángxiè','Krab'],
+['zee','鱿鱼','yóuyú','Inktvis'],
+['zee','蛤蜊','gélí','Venusschelpen'],
+['zee','海鲜','hǎixiān','Zeevruchten'],
+['zee','鱼丸','yúwán','Visballetjes'],
+['groente','白菜','báicài','Chinese kool'],
+['groente','西兰花','xīlánhuā','Broccoli'],
+['groente','西红柿','xīhóngshì','Tomaat'],
+['groente','茄子','qiézi','Aubergine'],
+['groente','黄瓜','huángguā','Komkommer'],
+['groente','胡萝卜','húluóbo','Wortel'],
+['groente','玉米','yùmǐ','Maïs'],
+['groente','豆芽','dòuyá','Taugé'],
+['groente','四季豆','sìjìdòu','Sperziebonen'],
+['groente','辣椒','làjiāo','Chilipeper'],
+['groente','洋葱','yángcōng','Ui'],
+['groente','葱','cōng','Lente-ui'],
+['groente','蒜','suàn','Knoflook'],
+['groente','姜','jiāng','Gember'],
+['groente','香菜','xiāngcài','Koriander'],
+['groente','花生','huāshēng','Pinda’s'],
+['groente','米饭','mǐfàn','Rijst (gekookt)'],
+['rijst','盖饭','gàifàn','Rijst met iets erop'],
+['rijst','蛋炒饭','dàn chǎofàn','Gebakken rijst met ei'],
+['rijst','汤面','tāngmiàn','Noedelsoep'],
+['rijst','牛肉面','niúròu miàn','Rundvleesnoedelsoep'],
+['rijst','拌面','bànmiàn','Noedels met saus (zonder bouillon)'],
+['rijst','米线','mǐxiàn','Rijstnoedels'],
+['rijst','河粉','héfěn','Brede rijstnoedels'],
+['rijst','馄饨','húntun','Wontons'],
+['rijst','馒头','mántou','Gestoomd broodje (zonder vulling)'],
+['rijst','煎饼','jiānbing','Chinese pannenkoek (ontbijt)'],
+['rijst','春卷','chūnjuǎn','Loempia'],
+['rijst','宫保鸡丁','gōngbǎo jīdīng','Kip kung pao (met pinda, pittig)'],
+['rijst','番茄炒蛋','fānqié chǎo dàn','Tomaat met roerei','Veilige, niet-pittige keuze.'],
+['rijst','麻婆豆腐','mápó dòufu','Mapo tofu (pittig, met gehakt)'],
+['rijst','糖醋里脊','tángcù lǐji','Zoetzuur varkensvlees'],
+['rijst','酸辣汤','suānlà tāng','Zuurpittige soep'],
+['bereiding','不辣','bú là','Niet pittig'],
+['bereiding','中辣','zhōng là','Gemiddeld pittig'],
+['bereiding','特辣','tè là','Extra pittig'],
+['bereiding','炖','dùn','Gestoofd'],
+['bereiding','红烧','hóngshāo','Gestoofd in sojasaus'],
+['bereiding','凉拌','liángbàn','Koud aangemaakt (salade)'],
+['bereiding','清蒸','qīngzhēng','Puur gestoomd'],
+['bereiding','干锅','gānguō','Droge hotpot (in pannetje)'],
+['bereiding','生的','shēng de','Rauw'],
+['bereiding','熟的','shú de','Gaar'],
+['bereiding','清淡','qīngdàn','Licht, mild gekruid'],
+['bereiding','油腻','yóunì','Vet'],
+['drank','热水','rè shuǐ','Heet water'],
+['drank','绿茶','lǜchá','Groene thee'],
+['drank','奶茶','nǎichá','Melkthee / bubbelthee'],
+['drank','白酒','báijiǔ','Chinese brandewijn (sterk!)'],
+['drank','可乐','kělè','Cola'],
+['drank','热的','rè de','Warm'],
+);
+// Categorie-indeling in het zinnenboek (overschrijft de oorspronkelijke situatie)
+const OVR={};
+const ovr=(cat,list)=>list.split(' ').forEach(z=>OVR[z]=cat);
+ovr('vlees','牛肉 猪肉 羊肉 鸡肉');
+ovr('zee','鱼 虾');
+ovr('groente','鸡蛋 豆腐 蔬菜 青菜 土豆 蘑菇 水果');
+ovr('rijst','饺子 包子 炒饭 炒面 汤 粥 火锅 早餐 面包 米饭 面条');
+ovr('bereiding','烤 炒 蒸 煮 炸 辣 麻辣 甜 酸 咸 糖 酱油 醋 微辣 一点点辣');
+ovr('drank','水 茶 啤酒 咖啡 牛奶 果汁 矿泉水 开水 豆浆 冰的 常温的 一瓶 再来一瓶啤酒');
+ovr('vragen','这是什么菜？ 这个辣吗？');
+ovr('gezond','我不舒服 医院 药店 我需要医生 最近的医院在哪里？ 我受伤了 这里疼 我发烧了 我头疼 我肚子疼 我拉肚子 我感冒了 我想吐 我过敏 我有糖尿病 我需要这个药 止痛药 创可贴');
+// Emoji per zin of woord
+const EMO={
+'你好':'👋','谢谢':'🙏','对不起':'😔','好的':'👌','不用了，谢谢':'🙅','多少钱？':'💰','太贵了':'💸','可以扫码吗？':'📱','我要这个':'👉','不要辣':'🚫🌶️','水':'💧','买单':'🧾','去这里':'📍','在这里停':'🛑','厕所在哪里？':'🚻','我有预订':'📋','我听不懂':'👂❓','请说慢一点':'🐢','可以写下来吗？':'✍️','请帮帮我':'🆘',
+'菜单':'📖','两个人':'👥','一点点辣':'🌶️','我不吃肉':'🚫🥩','米饭':'🍚','面条':'🍜','鸡肉':'🐔','啤酒':'🍺','茶':'🍵','打包':'🥡','出租车':'🚕','火车站':'🚉','机场':'✈️','地铁':'🚇','公交车':'🚌','要多长时间？':'⏳','一张票':'🎫','到了吗？':'🏁','请打表':'⏲️','…在哪里？':'📍','远吗？':'📏','左边':'⬅️','右边':'➡️','一直走':'⬆️','这里 / 那里':'👇','附近有…吗？':'🗺️','便宜一点吧':'🤝','可以刷卡吗？':'💳','现金':'💵','块':'💴','一 二 三 四 五':'🔢','六 七 八 九 十':'🔢','一百':'💯','房间':'🛏️','护照':'🛂','退房':'🧳','WiFi密码是多少？':'📶','几点吃早饭？':'🍳','空调坏了':'❄️','可以放行李吗？':'🧳','有…吗？':'❓','我看看':'👀','大一点的':'⬆️','小一点的':'⬇️','我不要':'🙅','两个':'✌️','这里有饭店吗？':'🍽️','最后一班车几点？':'🚌','可以拍照吗？':'📷','有住的地方吗？':'🛏️','没有信号':'📵','再见':'👋','我是荷兰人':'🇳🇱','没关系':'🙂','不好意思':'🙇','请':'🙏','我迷路了':'🧭','我不舒服':'🤒','医院':'🏥','药店':'💊','叫救护车！':'🚑','警察':'👮','我的手机丢了':'📱','什么？':'❓','请再说一遍':'🔁','我不会说中文':'🤐','你会说英语吗？':'🇬🇧','我明白了':'💡','这是什么？':'🤔','没有':'🈚',
+'你叫什么名字？':'🪪','我叫…':'🙋','很高兴认识你':'🤝','你是哪里人？':'🌍','我来旅游':'🎒','我第一次来中国':'🇨🇳','中国很漂亮':'🏯','你真好':'💛','太好了！':'🎉','干杯！':'🥂','加个微信吧':'💬','一起拍照吧':'🤳','我在学一点中文':'📚','这是什么菜？':'🍲','这里很美':'🌄','是你们自己做的吗？':'🧑‍🍳','老板':'🧑‍💼','阿姨':'👵','叔叔':'👴','师傅':'🧑‍🔧','请开慢一点':'🐢','太好吃了！':'😋','你推荐什么？':'👍','招牌菜':'⭐','吃饱了':'😌','很好看':'😍','我想买礼物':'🎁','…用中文怎么说？':'🗣️','我的中文不太好':'😅',
+'有空位吗？':'🪑','可以看菜单吗？':'📖','有英文菜单吗？':'🇬🇧','有图片菜单吗？':'🖼️','我要一样的':'👉','跟那个一样':'👉','再来一个':'➕','再来一瓶啤酒':'🍺','这个辣吗？':'🌶️❓','有没有不辣的菜？':'🚫🌶️','微辣':'🌶️','不要香菜':'🚫🌿','不要放味精':'🚫🧂','少放油':'🛢️','少放盐':'🧂','我吃素':'🥬','我对花生过敏':'⚠️🥜','我对海鲜过敏':'⚠️🦐','要等多久？':'⏳','服务员！':'🙋','请给我一双筷子':'🥢','有勺子吗？':'🥄','有叉子吗？':'🍴','请给我纸巾':'🧻','冰的':'🧊','常温的':'🌡️','在这儿吃':'🍽️','带走':'🥡','我们分开付':'➗','我没点这个':'🙅','我的菜还没来':'⌛','一碗':'🥣','一杯':'🥛','一瓶':'🍾','小份':'🔹','大份':'🔷','好吃':'😋',
+'这个不要':'👉🚫','我要这个和这个':'👉👉','有套餐吗？':'🍱','一个人吃够吗？':'👤','太多了':'🙌','请推荐不辣的菜':'👍🚫🌶️','要加钱吗？':'💰❓','我不吃猪肉':'🚫🐷','我不吃牛肉':'🚫🐄','我不吃海鲜':'🚫🦐','不要带骨头的':'🚫🦴','不要放葱':'🚫🧅','不要放蒜':'🚫🧄','不要放花生':'🚫🥜','卖完了':'🈵','有一点':'🤏',
+'这里面有什么？':'🔍','这是什么肉？':'🥩❓','是鸡肉吗？':'🐔❓','有肉吗？':'🥩❓','有猪肉吗？':'🐷❓','有海鲜吗？':'🦐❓','有花生吗？':'🥜❓','有骨头吗？':'🦴❓','有没有鱼刺？':'🐟❓','有内脏吗？':'🫀❓','是素的吗？':'🥬❓','辣不辣？':'🌶️❓','放了味精吗？':'🧂❓','是热的还是凉的？':'🌡️','这个怎么吃？':'🥢❓','够几个人吃？':'👥❓','是新鲜的吗？':'✨❓',
+'牛肉':'🐄','猪肉':'🐷','羊肉':'🐑','鸭肉':'🦆','烤鸭':'🦆','鹅肉':'🪿','排骨':'🍖','鸡翅':'🍗','鸡腿':'🍗','鸡爪':'🐾','腊肉':'🥓','香肠':'🌭','肉丝':'🥩','肉末':'🥩','五花肉':'🥓','内脏':'🫀','骨头':'🦴',
+'鱼':'🐟','鱼片':'🐟','鱼刺':'🦴','虾':'🦐','虾仁':'🦐','螃蟹':'🦀','鱿鱼':'🦑','蛤蜊':'🐚','海鲜':'🦞','鱼丸':'🍢',
+'鸡蛋':'🥚','豆腐':'⬜','蔬菜':'🥗','青菜':'🥬','白菜':'🥬','西兰花':'🥦','土豆':'🥔','西红柿':'🍅','茄子':'🍆','黄瓜':'🥒','胡萝卜':'🥕','蘑菇':'🍄','玉米':'🌽','豆芽':'🌱','四季豆':'🫛','辣椒':'🌶️','洋葱':'🧅','葱':'🧅','蒜':'🧄','姜':'🫚','香菜':'🌿','花生':'🥜','水果':'🍎',
+'饺子':'🥟','包子':'🥟','炒饭':'🍳','蛋炒饭':'🍳','盖饭':'🍛','汤':'🍲','粥':'🥣','火锅':'🫕','汤面':'🍜','牛肉面':'🍜','炒面':'🍝','拌面':'🥢','米线':'🍜','河粉':'🍜','馄饨':'🥟','馒头':'🍞','煎饼':'🫓','春卷':'🌯','早餐':'🍳','面包':'🍞','宫保鸡丁':'🐔','番茄炒蛋':'🍅','麻婆豆腐':'⬜','糖醋里脊':'🐷','酸辣汤':'🍲',
+'烤':'🔥','炒':'🍳','蒸':'♨️','煮':'🫕','炸':'🍤','炖':'🍲','红烧':'🟤','凉拌':'🥗','清蒸':'♨️','干锅':'🥘','生的':'🩸','熟的':'✅','辣':'🌶️','不辣':'🚫🌶️','中辣':'🌶️🌶️','特辣':'🌶️🌶️🌶️','麻辣':'🌶️⚡','甜':'🍬','酸':'🍋','咸':'🧂','清淡':'🍃','油腻':'🫗','糖':'🍬','酱油':'🫙','醋':'🫙',
+'咖啡':'☕','牛奶':'🥛','果汁':'🧃','矿泉水':'💧','开水':'♨️','热水':'♨️','豆浆':'🥛','绿茶':'🍵','奶茶':'🧋','白酒':'🥃','可乐':'🥤','热的':'🔥',
+'我要去…':'📍','请去这个地址':'📍','到…多少钱？':'💰','请等我一下':'✋','前面停':'🛑','我在这里下车':'🚪','请快一点':'⏩','请开空调':'❄️','司机':'🧑‍✈️','我叫了滴滴':'📱🚗','车牌号是多少？':'🔢','你在哪里？':'📞','我在门口':'🚪','高铁':'🚄','火车票':'🎫','几号站台？':'🚉','这班车去…吗？':'🚌❓','下一站':'⏭️','在哪里换车？':'🔄','几点出发？':'🕐','几点到？':'🏁','晚点了吗？':'⏰','检票口':'🎫','候车室':'🪑','长途汽车站':'🚌','我的座位在哪里？':'💺','这是我的座位':'💺','租自行车':'🚲',
+'一共多少钱？':'🧮','可以用支付宝吗？':'📱','可以用微信支付吗？':'📱','你扫我还是我扫你？':'🔁📱','我扫你':'📷','付好了':'✅','付款失败了':'❌','我没有现金':'🚫💵','找钱':'🪙','最低多少？':'📉','…块可以吗？':'🤝','能开发票吗？':'🧾','ATM在哪里？':'🏧','免费':'🆓','打折':'🏷️','押金':'🔐',
+'零':'0️⃣','十一':'🔢','二十':'🔢','五十':'🔢','两百':'🔢','一千':'🔢','一万':'🔢','一半':'½','现在几点？':'🕐','今天':'📅','明天':'➡️📅','昨天':'⬅️📅','上午':'🌅','下午':'🌤️','晚上':'🌙','早上八点':'🕗','分钟':'⏱️','小时':'⏳','几天？':'📆','星期一':'📅','周末':'🎉',
+'我想办理入住':'🛎️','有空房间吗？':'🛏️❓','一晚多少钱？':'🌙💰','住两晚':'🌙🌙','单人间':'🛏️','双人间':'🛏️🛏️','大床房':'🛌','可以看看房间吗？':'👀','含早餐吗？':'🍳❓','几点退房？':'🕚','房卡':'💳','我的房卡不能用':'💳❌','没有热水':'🚿❌','房间太冷了':'🥶','暖气':'🔥','太吵了':'🔊','可以换房间吗？':'🔄','请打扫房间':'🧹','请再给我一条毛巾':'🛁','可以帮我叫出租车吗？':'🚕','可以洗衣服吗？':'🧺','电梯在哪里？':'🛗','充电器':'🔌','民宿':'🏡','青年旅舍':'🛏️',
+'怎么走？':'🧭','…怎么走？':'🧭','走路要多久？':'🚶⏳','可以走路去吗？':'🚶','请在地图上指给我看':'🗺️','往左拐':'↩️','往右拐':'↪️','前面':'⬆️','后面':'⬇️','对面':'↔️','旁边':'⬅️➡️','路口':'✚','红绿灯':'🚦','东 南 西 北':'🧭','近':'📍','地铁站':'🚇','公交车站':'🚏','入口在哪里？':'🚪','银行':'🏦','超市':'🛒','便利店':'🏪',
+'可以试试吗？':'👕','有别的颜色吗？':'🎨','我就要这个':'✅','我再看看':'👀','要袋子吗？':'🛍️','要一个袋子':'🛍️','可以退吗？':'↩️','几点关门？':'🕘','营业时间':'🕘','SIM卡':'📶','充电宝':'🔋','雨伞':'☂️','纸巾':'🧻','卫生纸':'🧻','牙膏':'🪥','防晒霜':'🧴','手套':'🧤','特产':'🎁','手工的':'🧵',
+'这个村叫什么？':'🏘️','去…的车在哪里坐？':'🚌','今天还有车吗？':'🚌❓','可以包车吗？':'🚙','这条路能走吗？':'🥾','上山怎么走？':'⛰️','可以住一晚吗？':'🛏️','有吃的吗？':'🍲','有WiFi吗？':'📶','哪里可以充电？':'🔌','小卖部':'🏪','农家乐':'🏡','古镇':'🏯','寺庙':'🛕','可以进去吗？':'🚪','门票多少钱？':'🎟️','天黑以前':'🌇','下雨了':'🌧️','下雪了':'❄️','谢谢你的帮助':'🙏',
+'救命！':'🆘','小心！':'⚠️','着火了！':'🔥','报警！':'🚓','我需要医生':'👩‍⚕️','最近的医院在哪里？':'🏥','我受伤了':'🩹','这里疼':'👇😣','我发烧了':'🤒','我头疼':'🤕','我肚子疼':'😖','我拉肚子':'🚽','我感冒了':'🤧','我想吐':'🤢','我过敏':'⚠️','我有糖尿病':'💉','我需要这个药':'💊','止痛药':'💊','创可贴':'🩹','我的钱包被偷了':'👛','我的护照丢了':'🛂','请帮我打电话':'📞','荷兰大使馆':'🇳🇱','我的朋友不见了':'🔎','请离开我':'✋',
+'入口':'➡️🚪','出口':'🚪➡️','男':'🚹','女':'🚺','洗手间':'🚻','推':'👐','拉':'🫴','营业中':'🟢','休息':'🔴','售票处':'🎟️','安检':'🛃','换乘':'🔄','紧急出口':'🚨','禁止吸烟':'🚭','禁止拍照':'📵','请勿入内':'⛔','危险':'⚠️','小心地滑':'⚠️','电梯':'🛗','楼梯':'🪜','停车场':'🅿️','饮用水':'🚰','非饮用水':'🚱',
+'早上好':'🌅','晚安':'🌙','不客气':'😊','没问题':'👌','欢迎光临':'🙌','慢走':'👋','是的':'✅','不是':'❌','可以':'🙆','不可以':'🙅','我不知道':'🤷','等一下':'✋','请用翻译软件':'📱','请对着手机说':'🎙️',
+};
+// ---------- Bestelkaart ----------
+const OB={
+ base:[['chaofan','🍳','Gebakken rijst','炒饭','chǎofàn'],['gaifan','🍛','Rijst met topping','盖饭','gàifàn'],['tangmian','🍜','Noedelsoep','汤面','tāngmiàn'],['chaomian','🍝','Gebakken noedels','炒面','chǎomiàn'],['banmian','🥢','Noedels met saus','拌面','bànmiàn'],['jiaozi','🥟','Dumplings','饺子','jiǎozi'],['tang','🍲','Soep','汤','tāng'],['zhou','🥣','Rijstepap','粥','zhōu'],['zhege','👉','Dit gerecht (wijs)','这个','zhège']],
+ prot:[['ji','🐔','Kip','鸡肉','jīròu'],['zhu','🐷','Varken','猪肉','zhūròu'],['niu','🐄','Rund','牛肉','niúròu'],['yang','🐑','Lam','羊肉','yángròu'],['ya','🦆','Eend','鸭肉','yāròu'],['yu','🐟','Vis','鱼','yú'],['xia','🦐','Garnalen','虾仁','xiārén'],['dan','🥚','Ei','鸡蛋','jīdàn'],['doufu','⬜','Tofu','豆腐','dòufu'],['su','🥬','Vegetarisch','素','sù']],
+ spice:[['no','🚫🌶️','Niet pittig','不要辣','bú yào là','niet pittig'],['wei','🌶️','Een beetje','微辣','wēi là','een beetje pittig'],['zhong','🌶️🌶️','Gemiddeld','中辣','zhōng là','gemiddeld pittig'],['te','🌶️🌶️🌶️','Extra pittig','特辣','tè là','extra pittig']],
+ style:[['chao','🍳','Gewokt','炒','chǎo','gewokt'],['zheng','♨️','Gestoomd','蒸','zhēng','gestoomd'],['zhu','🫕','Gekookt','煮','zhǔ','gekookt'],['kao','🔥','Gegrild','烤','kǎo','gegrild'],['qingdan','🍃','Mild gekruid','清淡','qīngdàn','mild gekruid']],
+ no:[['xiangcai','🌿','Koriander','香菜','xiāngcài'],['cong','🧅','Lente-ui','葱','cōng'],['suan','🧄','Knoflook','蒜','suàn'],['jiang','🫚','Gember','姜','jiāng'],['weijing','🧂','Ve-tsin','味精','wèijīng'],['huajiao','⚡','Sichuanpeper','花椒','huājiāo'],['huasheng','🥜','Pinda','花生','huāshēng'],['tang','🍬','Suiker','糖','táng']],
+ noeat:[['zhurou','🐷','Varkensvlees','猪肉','zhūròu'],['niurou','🐄','Rundvlees','牛肉','niúròu'],['haixian','🦐','Zeevruchten','海鲜','hǎixiān'],['rou','🥩','Vlees','肉','ròu'],['neizang','🫀','Ingewanden','内脏','nèizàng'],['gutou','🦴','Botjes','骨头','gǔtou'],['yuci','🐟','Graten','鱼刺','yúcì']],
+ allergy:[['huasheng','🥜','Pinda','花生','huāshēng'],['haixian','🦐','Zeevruchten','海鲜','hǎixiān'],['jidan','🥚','Ei','鸡蛋','jīdàn'],['niunai','🥛','Melk','牛奶','niúnǎi'],['xiaomai','🌾','Tarwe','小麦','xiǎomài']],
+ extra:[['mifan','🍚','Kom rijst erbij','再加一碗米饭','zài jiā yì wǎn mǐfàn','plus een kom rijst'],['shaoyou','🛢️','Weinig olie','少放油','shǎo fàng yóu','weinig olie'],['shaoyan','🧂','Weinig zout','少放盐','shǎo fàng yán','weinig zout'],['dabao','🥡','Meenemen','要打包','yào dǎbāo','om mee te nemen'],['kuai','⏱️','Snel graag','请快一点','qǐng kuài yìdiǎn','graag een beetje snel']],
+};
+const QTY=[['一份','yí fèn'],['两份','liǎng fèn'],['三份','sān fèn'],['四份','sì fèn']];
+function ord(){if(!S.order)S.order={base:null,prot:null,qty:1,spice:null,style:null,no:[],noeat:[],allergy:[],extra:[]};return S.order}
+const lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function joinL(a,lang){if(a.length<2)return a.join('');const last=a[a.length-1],rest=a.slice(0,-1);return lang==='zh'?rest.join('、')+'和'+last:lang==='py'?rest.join(', ')+' hé '+last:rest.join(', ')+' en '+last}
+function buildOrder(o){
+  const f=(k,v)=>OB[k].find(x=>x[0]===v);const B=f('base',o.base),Pr=f('prot',o.prot),Q=QTY[(o.qty||1)-1];
+  const sents=[];
+  const c=[];
+  if(B){if(B[0]==='zhege')c.push(['我要'+Q[0]+'这个'+(Pr?'，要'+Pr[3]+'的':''),'wǒ yào '+Q[1]+' zhège'+(Pr?', yào '+Pr[4]+' de':''),'ik wil graag '+o.qty+'× dit gerecht'+(Pr?(Pr[0]==='su'?', vegetarisch':', met '+lc(Pr[2])):'')]);
+    else c.push(['我要'+Q[0]+(Pr?Pr[3]:'')+B[3],'wǒ yào '+Q[1]+' '+(Pr?Pr[4]+' ':'')+B[4],'ik wil graag '+o.qty+'× '+lc(B[2])+(Pr?(Pr[0]==='su'?', vegetarisch':' met '+lc(Pr[2])):'')])}
+  else if(Pr){c.push(Pr[0]==='su'?['我吃素','wǒ chī sù','ik eet vegetarisch']:['我想吃'+Pr[3],'wǒ xiǎng chī '+Pr[4],'ik wil graag iets met '+lc(Pr[2])])}
+  const Sp=f('spice',o.spice);if(Sp)c.push([Sp[3],Sp[4],Sp[5]]);
+  const St=f('style',o.style);if(St)c.push(St[0]==='qingdan'?['最好清淡一点','zuìhǎo qīngdàn yìdiǎn','graag mild gekruid']:['最好是'+St[3]+'的','zuìhǎo shì '+St[4]+' de','het liefst '+St[5]]);
+  if(c.length)sents.push(c);
+  const no=o.no.map(k=>f('no',k)).filter(Boolean);
+  const ne=o.noeat.map(k=>f('noeat',k)).filter(Boolean);
+  const neFood=ne.filter(x=>x[0]!=='gutou'&&x[0]!=='yuci');
+  const c2=[];
+  if(no.length)c2.push(['不要放'+joinL(no.map(x=>x[3]),'zh'),'bú yào fàng '+joinL(no.map(x=>x[4]),'py'),'doe er geen '+joinL(no.map(x=>lc(x[2])),'nl')+' in']);
+  if(neFood.length)c2.push(['我不吃'+joinL(neFood.map(x=>x[3]),'zh'),'wǒ bù chī '+joinL(neFood.map(x=>x[4]),'py'),'ik eet geen '+joinL(neFood.map(x=>lc(x[2])),'nl')]);
+  if(ne.some(x=>x[0]==='gutou'))c2.push(['不要带骨头的','bú yào dài gǔtou de','liever geen stukjes met bot']);
+  if(ne.some(x=>x[0]==='yuci'))c2.push(['不要有刺的','bú yào yǒu cì de','liever zonder graten']);
+  if(c2.length)sents.push(c2);
+  const al=o.allergy.map(k=>f('allergy',k)).filter(Boolean);
+  if(al.length)sents.push([['我对'+joinL(al.map(x=>x[3]),'zh')+'过敏','wǒ duì '+joinL(al.map(x=>x[4]),'py')+' guòmǐn','ik ben allergisch voor '+joinL(al.map(x=>lc(x[2])),'nl')],['请一定不要放','qǐng yídìng bú yào fàng','doe het er alstublieft echt niet in']]);
+  const ex=o.extra.map(k=>f('extra',k)).filter(Boolean);
+  if(ex.length)sents.push(ex.map(x=>[x[3],x[4],x[5]]));
+  if(!sents.length)return null;
+  const zh=['你好！'],py=['Nǐ hǎo!'],nl=['Hallo!'];
+  for(const s of sents){zh.push(s.map(x=>x[0]).join('，')+'。');py.push(cap(s.map(x=>x[1]).join(', '))+'.');nl.push(cap(s.map(x=>x[2]).join(', '))+'.')}
+  zh.push('谢谢！');py.push('Xièxie!');nl.push('Dank u!');
+  return{zh:zh.join(''),py:py.join(' '),nl:nl.join(' '),e:'🥢',key:'__order'}}
+function openOrder(){
+  const o=ord();
+  const layer=h('div',{class:'builder',role:'dialog','aria-modal':'true','aria-label':'Bestelkaart'});
+  const prev=h('div',{class:'oprev'});
+  function tiles(key,title,multi,hint){
+    const grid=h('div',{class:'tiles'});
+    function paint(){grid.replaceChildren(...OB[key].map(x=>{const on=multi?o[key].includes(x[0]):o[key]===x[0];
+      return h('button',{class:'tile'+(on?' on':'')+(key==='no'||key==='noeat'||key==='allergy'?' neg':''),'aria-pressed':String(on),onclick:()=>{
+        if(multi){o[key]=on?o[key].filter(k=>k!==x[0]):[...o[key],x[0]]}else{o[key]=on?null:x[0]}
+        commit();paint();paintPrev()}},h('span',{class:'te'},x[1]),h('span',{class:'tl'},x[2]),h('span',{class:'han tz'},x[3]))}))}
+    paint();
+    return h('section',{class:'osec'},h('h3',null,title),hint?h('p',{class:'muted small'},hint):null,grid)}
+  const qty=h('div',{class:'chips'});
+  function paintQty(){qty.replaceChildren(...[1,2,3,4].map(n=>h('button',{class:'chip','aria-pressed':String(o.qty===n),onclick:()=>{o.qty=n;commit();paintQty();paintPrev()}},n+'×')))}
+  paintQty();
+  function paintPrev(){const r=buildOrder(o);
+    if(!r){prev.replaceChildren(h('p',{class:'muted'},'👆 Tik hierboven wat je wilt. Je Chinese zin verschijnt hier.'));return}
+    prev.replaceChildren(h('div',{class:'han ozh'},r.zh),h('div',{class:'py small'},r.py),h('div',{class:'small muted'},r.nl),
+      h('div',{class:'row'},h('button',{class:'btn primary',onclick:()=>showBig(r)},icon('show'),'Toon groot'),h('button',{class:'btn',onclick:()=>say(r)},icon('play'),'Laat horen'),
+        h('button',{class:'btn ghost',onclick:()=>{S.order=null;commit();layer.remove();openOrder()}},'Wissen')))}
+  paintPrev();
+  const close=()=>{layer.remove();document.removeEventListener('keydown',onKey)};
+  const onKey=e=>{if(e.key==='Escape'&&!$('#layer').children.length)close()};document.addEventListener('keydown',onKey);
+  layer.append(h('div',{class:'bwrap'},
+    h('div',{class:'row between'},h('div',null,h('div',{class:'eyebrow'},'Bestelkaart · 点菜'),h('h1',{style:'font-size:1.5rem'},'🥢 Stel je bestelling samen')),h('button',{class:'icon-btn','aria-label':'Bestelkaart sluiten',onclick:close},icon('x'))),
+    tiles('base','🍚 Wat wil je eten?',false),
+    h('section',{class:'osec'},h('h3',null,'🔢 Hoeveel porties?'),qty),
+    tiles('prot','🍖 Met welk vlees, vis of tofu?',false),
+    tiles('spice','🌶️ Hoe pittig?',false),
+    tiles('style','🔥 Bereiding (optioneel)',false),
+    tiles('no','🚫 Niet erin doen',true,'Kruiden en toevoegingen die je niet wilt.'),
+    tiles('noeat','🙅 Dit eet ik niet',true),
+    tiles('allergy','⚠️ Allergie',true,'Wordt extra duidelijk gezegd.'),
+    tiles('extra','➕ Extra wensen',true)),
+    h('div',{class:'obar'},prev));
+  document.body.append(layer)}
+
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[’'?？!！,，.。…\/]/g,' ').replace(/\s+/g,' ').trim();
+const PHRASES=(()=>{const seen=new Set(),out=[];
+  for(const it of ITEMS){if(seen.has(it.zh))continue;seen.add(it.zh);out.push({key:it.zh,c:OVR[it.zh]||it.c,e:EMO[it.zh],zh:it.zh,py:it.py,nl:it.nl,tip:it.tip,learn:it.id})}
+  for(const[c,zh,py,nl,tip]of DICT){if(seen.has(zh))continue;seen.add(zh);out.push({key:zh,c:OVR[zh]||c,e:EMO[zh],zh,py,nl,tip})}
+  for(const p of out){p.sNl=norm(p.nl+' '+(p.tip||'')+' '+(PBC.find(x=>x.id===p.c)||{}).nl);p.sPy=norm(p.py);p.sPy2=p.sPy.replace(/ /g,'')}
+  const order=Object.fromEntries(PBC.map((c,i)=>[c.id,i]));out.sort((a,b)=>order[a.c]-order[b.c]);return out})();
+const PBY=Object.fromEntries(PHRASES.map(p=>[p.key,p]));
+const PBCBY=Object.fromEntries(PBC.map(c=>[c.id,c]));
+const gcount=s=>{try{return [...new Intl.Segmenter().segment(s)].length}catch(e){return s.length>2?2:1}};
+const emoOf=p=>p.e||(PBCBY[p.c]||{}).e||'💬';
+const DEFAULT_FREQ=['你好','谢谢','多少钱？','可以扫码吗？','我要这个','不要辣','买单','去这里','在这里停','厕所在哪里？','我听不懂','请帮帮我'];
+function pb(){if(!S.pb)S.pb={fav:{},n:{},r:[]};return S.pb}
+function isFav(k){return !!pb().fav[k]}
+function toggleFav(k){const f=pb().fav;if(f[k])delete f[k];else f[k]=Date.now();commit()}
+function bump(k){const b=pb();b.n[k]=(b.n[k]||0)+1;b.r=[k,...b.r.filter(x=>x!==k)].slice(0,12);commit()}
+function frequent(n=12){const b=pb();const mine=Object.entries(b.n).filter(([k])=>PBY[k]).sort((a,b)=>b[1]-a[1]).map(([k])=>k);
+  const keys=[...new Set([...mine.slice(0,n),...DEFAULT_FREQ])].slice(0,n);return keys.map(k=>PBY[k]).filter(Boolean)}
+function searchPhrases(q){const nq=norm(q);if(!nq)return[];const raw=q.trim();
+  const terms=nq.split(' ');const extra=terms.map(t=>SYN[t]).filter(Boolean).join(' ').split(' ').filter(Boolean);
+  const nq2=nq.replace(/ /g,'');const b=pb();
+  const res=[];for(const p of PHRASES){let s=0;
+    if(/[一-鿿]/.test(raw)){if(p.zh.includes(raw))s=50+(p.zh===raw?50:0)}
+    else{const words=p.sNl.split(' ');
+      if(terms.every(t=>p.sNl.includes(t)))s+=30+(terms.every(t=>words.some(w=>w.startsWith(t)))?20:0)+(p.sNl.startsWith(nq)?15:0);
+      if(p.sPy2.includes(nq2))s+=35+(p.sPy2.startsWith(nq2)?15:0);
+      if(extra.some(t=>p.sNl.includes(t)))s+=80}
+    if(s){s+=(b.n[p.key]||0)*2+(b.fav[p.key]?6:0)+(p.learn?3:0)-p.zh.length*.2;res.push([s,p])}}
+  return res.sort((a,b)=>b[0]-a[0]).slice(0,60).map(x=>x[1])}
+
+function bookRow(p){const fav=isFav(p.key);
+  return h('div',{class:'ph book'},
+    h('button',{class:'tap','aria-label':'Toon '+p.nl+' schermvullend',onclick:()=>showBig(p)},
+      h('span',{class:'emo'+(p.e?'':' dim')+(gcount(emoOf(p))>1?' two':''),'aria-hidden':'true'},emoOf(p)),
+      h('span',{class:'txt'},h('span',{class:'nlb'},p.nl),h('span',{class:'han zh'},p.zh),h('span',{class:'py'},p.py))),
+    h('div',{class:'tools'},
+      h('button',{class:'icon-btn','aria-label':'Uitspraak afspelen',onclick:()=>{say(p);bump(p.key)}},icon('play')),
+      h('button',{class:'icon-btn star'+(fav?' on':''),'aria-label':fav?'Verwijder uit favorieten':'Voeg toe aan favorieten','aria-pressed':String(fav),onclick:e=>{toggleFav(p.key);const on=isFav(p.key);e.currentTarget.classList.toggle('on',on);e.currentTarget.setAttribute('aria-pressed',String(on));if(!book.q)paintBookBody()}},icon('star'))))}
+let book={q:''};
+function renderBook(app){
+  const search=h('input',{class:'search',id:'bsearch',type:'search',enterkeyhint:'search',autocomplete:'off',placeholder:'Zoek: toilet, rekening, koorts, duoshao…',value:book.q,oninput:e=>{book.q=e.target.value;paintBookBody()}});
+  const jumps=h('div',{class:'qchips',id:'bjumps'},
+    h('button',{class:'chip ord',onclick:openOrder},'🥢 Bestelkaart'),
+    h('button',{class:'chip',onclick:()=>jump('sec-fav')},'⭐ Favorieten'),
+    h('button',{class:'chip',onclick:()=>jump('sec-freq')},'🔥 Veelgebruikt'),
+    ...PBC.map(c=>h('button',{class:'chip',onclick:()=>jump('sec-'+c.id)},c.e+' '+c.s)));
+  const head=h('div',{class:'bookhead'},
+    h('div',{class:'row between'},h('div',null,h('div',{class:'eyebrow'},'Zinnenboek · 书'),h('h1',{style:'font-size:1.5rem'},PHRASES.length+' zinnen en woorden')),offlineBtn()),
+    search,jumps);
+  app.replaceChildren(head,h('div',{id:'bbody',style:'display:flex;flex-direction:column;gap:18px'}));paintBookBody()}
+function jump(id){book.q='';const s=$('#bsearch');if(s)s.value='';paintBookBody();const el=document.getElementById(id);if(el){const y=el.getBoundingClientRect().top+window.scrollY-($('.bookhead')?.offsetHeight||0)-8;window.scrollTo({top:y,behavior:'auto'})}}
+function catTiles(){const t=c=>h('button',{class:'ctile'+(c.food?' food':''),onclick:()=>jump('sec-'+c.id)},h('span',{class:'ce'},c.e),h('span',{class:'cl'},c.s));
+  return h('div',{style:'display:flex;flex-direction:column;gap:10px'},
+    h('button',{class:'orderbanner',onclick:openOrder},h('span',{class:'ce'},'🥢'),h('span',{style:'display:flex;flex-direction:column;text-align:left'},h('strong',null,'Bestelkaart'),h('span',{class:'small'},'Tik kip 🐔, pittigheid 🌶️ en wat er niet in mag 🚫. Je krijgt één Chinese zin om te laten zien.'))),
+    h('div',{class:'eyebrow'},'🍽️ Eten & drinken'),h('div',{class:'ctiles'},...PBC.filter(c=>c.food).map(t)),
+    h('div',{class:'eyebrow'},'🧳 Onderweg'),h('div',{class:'ctiles'},...PBC.filter(c=>!c.food).map(t)))}
+function section(id,title,rows,empty,extra){return h('section',{id,style:'display:flex;flex-direction:column;gap:8px;scroll-margin-top:200px'},h('div',{class:'row between'},h('h2',{class:'sech'},title),extra||null),
+  rows.length?h('div',{class:'list'},...rows.map(bookRow)):h('p',{class:'muted small'},empty))}
+function paintBookBody(){const body=$('#bbody');if(!body)return;
+  if(book.q.trim()){const r=searchPhrases(book.q);
+    body.replaceChildren(h('p',{class:'muted small'},r.length?r.length+' gevonden. Tik op een zin om hem groot te tonen.':'Niets gevonden. Probeer een ander Nederlands woord of pinyin zonder toontekens.'),r.length?h('div',{class:'list'},...r.map(bookRow)):'');return}
+  const favs=Object.entries(pb().fav).sort((a,b)=>b[1]-a[1]).map(([k])=>PBY[k]).filter(Boolean);
+  body.replaceChildren(
+    catTiles(),
+    section('sec-fav','⭐ Favorieten',favs,'Tik op het sterretje bij een zin om hem hier te bewaren.'),
+    section('sec-freq','🔥 Veelgebruikt',frequent(),''),
+    ...PBC.map(c=>section('sec-'+c.id,c.e+'  '+c.nl,PHRASES.filter(p=>p.c===c.id),'',c.food?h('button',{class:'btn',style:'padding:6px 12px;font-size:.82rem',onclick:openOrder},'🥢 Bestelkaart'):null)))}
+
+// ---------- Offline-versie ----------
+let DL=null;if(window.claude&&window.claude.use){claude.use('downloads').then(d=>{DL=d;const b=$('#offbtn');if(b)b.hidden=!DL}).catch(()=>{})}
+const SELF_SRC=(document.currentScript&&document.currentScript.textContent)||'';
+function offlineBtn(){return h('button',{class:'btn',id:'offbtn',hidden:!DL,onclick:saveOffline},icon('down'),'Offline opslaan')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function saveOffline(){
+  const css=document.querySelector('style').textContent;
+  const stat=PBC.map(c=>'<h2 class="sech">'+c.e+' '+esc(c.nl)+'</h2><div class="list">'+PHRASES.filter(p=>p.c===c.id).map(p=>'<div class="ph book"><div class="tap"><span class="emo">'+emoOf(p)+'</span><span class="txt"><span class="nlb">'+esc(p.nl)+'</span><span class="han zh">'+esc(p.zh)+'</span><span class="py">'+esc(p.py)+'</span></span></div></div>').join('')+'</div>').join('');
+  const seed=JSON.stringify(S).replace(/</g,'\\u003c');
+  const html='<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reischinees offline</title><style>'+css+'</style></head><body>'
+    +'<div id="app" class="wrap"><h1>Reischinees – zinnenboek</h1>'+stat+'</div><nav class="tabs" aria-label="Hoofdmenu"><div class="in" id="tabs"></div></nav><div id="layer"></div>'
+    +'<script>window.__SEED='+seed+';window.__OFFLINE=1;</'+'script><script>'+SELF_SRC+'</'+'script></body></html>';
+  try{await DL.save({filename:'reischinees-offline.html',data:html});toast('Opgeslagen. Open het bestand in je browser, ook zonder internet.')}
+  catch(e){toast('Opslaan is niet gelukt of geannuleerd.')}}
+
+// ---------- UI state ----------
+let view='home',catView=null,sess=null,filter={q:'',lvl:0};
+let planCache=null;
+function setView(v){view=v;catView=null;render();window.scrollTo(0,0)}
+function toast(msg){const t=h('div',{class:'toast',role:'status'},msg);document.body.append(t);setTimeout(()=>t.remove(),2600)}
+function closeLayer(){$('#layer').replaceChildren()}
+
+function renderTabs(){const tabs=[['home','今','Vandaag'],['book','书','Zinnenboek'],['sit','场','Situaties'],['train','练','Train mij']];
+  $('#tabs').replaceChildren(...tabs.map(([v,g,l])=>h('button',{'aria-current':(sess?'train':view)===v?'page':null,onclick:()=>{if(v==='train'){startTrain(S.mins)}else{if(sess&&!confirmLeave(()=>{sess=null;setView(v)}))return;sess=null;setView(v)}}},h('span',{class:'han'},g),l)))}
+function confirmLeave(fn){if(!sess||sess.done)return true;
+  const sh=h('div',{class:'sheet'},h('h2',null,'Training stoppen?'),h('p',{class:'muted'},'Wat je al geoefend hebt is opgeslagen.'),
+    h('div',{class:'row'},h('button',{class:'btn primary',onclick:()=>{closeLayer();fn()}},'Stoppen'),h('button',{class:'btn',onclick:closeLayer},'Doorgaan')));
+  $('#layer').replaceChildren(h('div',{class:'overlay',onclick:e=>{if(e.target.classList.contains('overlay'))closeLayer()}},sh));return false}
+
+function render(){renderTabs();const app=$('#app');
+  if(sess)return renderSession(app);
+  if(view==='home')return renderHome(app);
+  if(view==='sit')return catView?renderCat(app,catView):renderSits(app);
+  if(view==='book')return renderBook(app)}
+
+// ---------- Home ----------
+function daysLeft(){const[y,m,d]=S.tripEnd.split('-').map(Number);const n=new Date();const a=new Date(n.getFullYear(),n.getMonth(),n.getDate(),12);return Math.max(0,Math.round((new Date(y,m-1,d,12)-a)/D))}
+function planSummary(plan){const c={new:0,rev:0,hard:0};plan.forEach(p=>c[p.k]++);const cats=new Set(plan.map(p=>p.it.c)).size;
+  const parts=[];if(c.new)parts.push(c.new+' nieuw');if(c.hard)parts.push(c.hard+' vaak fout');if(c.rev)parts.push(c.rev+' herhalen');return parts.join(' · ')+' · '+cats+' situaties'}
+function renderHome(app){
+  const dl=daysLeft(),essM=masteredCount(ESSENTIAL),essL=ESSENTIAL.filter(i=>isLearning(i.id)).length;
+  if(!planCache||planCache.m!==S.mins)planCache={m:S.mins,plan:buildPlan(S.mins)};
+  const t=today();const prevKey=Object.keys(S.days).filter(k=>k<dkey()).sort().pop();const prev=prevKey?S.days[prevKey]:null;
+  const gain=prev?essM-(prev.m||0):null;
+  const totalUses=S.uses.length;
+
+  const head=h('div',{class:'top'},
+    h('div',null,h('div',{class:'eyebrow'},'Reischinees · 中文'),
+      h('div',{class:'days'},h('b',{class:'num'},dl),h('h1',null,dl===1?'dag te gaan':'dagen te gaan')),
+      h('p',{class:'muted small'},'Reis tot '+fmtDate(S.tripEnd)+'. Elke dag een beetje beter.')),
+    h('div',{class:'sync',id:'sync'}));
+
+  const chips=h('div',{class:'chips',role:'group','aria-label':'Hoeveel tijd heb je?'},...[2,5,10,15].map(m=>h('button',{class:'chip','aria-pressed':String(S.mins===m),onclick:()=>{S.mins=m;planCache=null;saveLocal();render()}},m+' min')));
+  const train=h('section',{class:'train'},
+    h('div',{class:'eyebrow'},'Slimme training'),
+    h('h2',{style:'font-size:1.5rem'},'Hoeveel tijd heb je nu?'),chips,
+    h('p',{class:'plan'},planSummary(planCache.plan)),
+    h('button',{class:'go',onclick:()=>startTrain(S.mins,planCache.plan)},'Train mij · '+S.mins+' min'),
+    h('label',{class:'toggle'},h('input',{type:'checkbox',id:'lvl3',checked:S.lvl3?true:null,onchange:e=>{S.lvl3=e.target.checked;planCache=null;commit();render()}}),'Niveau 3 (contact met locals) meenemen'));
+
+  const quick=h('section',{class:'panel'},
+    h('div',null,h('h3',null,'Op weg naar…'),h('p',{class:'muted small'},'Twee minuten oefenen voor de situatie waar je zo in komt.')),
+    h('div',{class:'qchips'},...CATS.map(c=>h('button',{class:'chip',onclick:()=>startTrain(2,null,{cat:c.id})},h('span',{class:'han'},c.g),c.nl))));
+
+  const segM=essM/ESSENTIAL.length*100,segL=essL/ESSENTIAL.length*100;
+  const prog=h('section',{class:'panel'},
+    h('div',{class:'row between'},h('h3',null,'Essentieel beheerst'),h('span',{class:'num',style:'font-weight:600'},essM+' / '+ESSENTIAL.length)),
+    h('div',{class:'bar','aria-hidden':'true'},h('i',{style:'width:'+segM+'%'}),h('i',{class:'lrn',style:'width:'+segL+'%'})),
+    h('p',{class:'muted small'},essL+' aan het leren, nog '+(ESSENTIAL.length-essM-essL)+' te ontdekken. Beheerst = drie keer achter elkaar goed, of begrepen door een local.'),
+    h('div',{class:'levels'},...[1,2,3].map(l=>{const li=ITEMS.filter(i=>i.l===l);const m=masteredCount(li);return h('div',{class:'lvl'},
+      h('div',{class:'t'},h('span',{class:'eyebrow'},'Niveau '+l),h('span',{class:'num small'},m+'/'+li.length)),
+      h('strong',null,LVNAME[l]),h('div',{class:'bar'},h('i',{style:'width:'+(m/li.length*100)+'%'})),
+      h('button',{class:'btn',style:'align-self:flex-start;padding:6px 12px;font-size:.82rem',onclick:()=>startTrain(5,null,{level:l})},'Oefen niveau '+l))})));
+
+  const daysCells=[];let k=S.start;const endK=S.tripEnd;let guard=0;
+  while(k<=endK&&guard<40){const d=S.days[k];const isT=k===dkey();
+    daysCells.push(h('div',{class:'day'+(isT?' today':'')+(d&&d.p?' prac':''),title:fmtDate(k)},
+      h('span',null,String(Number(k.slice(8)))),
+      d&&d.u?h('span',{class:'s'},'用',d.u>1?h('small',null,'×'+d.u):null):null));k=addDays(k,1);guard++}
+  const todayP=h('section',{class:'panel'},
+    h('div',{class:'row between'},h('h3',null,'Vandaag'),gain!=null?h('span',{class:'delta'+(gain>0?'':' neg')},(gain>0?'+'+gain:gain)+' beheerst sinds '+(prevKey===addDays(dkey(),-1)?'gisteren':fmtDate(prevKey))):null),
+    h('div',{class:'stat3'},
+      h('div',null,h('b',{class:'num'},t.p),h('span',{class:'muted small'},'oefeningen')),
+      h('div',null,h('b',{class:'num'},t.p?Math.round(t.c/t.p*100)+'%':'–'),h('span',{class:'muted small'},'goed')),
+      h('div',null,h('b',{class:'num',style:'color:var(--seal)'},t.u),h('span',{class:'muted small'},'echt gebruikt'))),
+    h('div',null,h('div',{class:'eyebrow',style:'margin-bottom:8px'},'Stempelkaart van je reis'),h('div',{class:'stamps'},...daysCells),
+      h('p',{class:'muted small',style:'margin-top:8px'},'Groen = geoefend. Rode stempel 用 = je hebt Chinees echt gebruikt. Praktijk levert 15 punten op, een goed quizantwoord 1.')),
+    h('div',{class:'row between'},h('span',{class:'muted small'},'Totaal: '),h('span',{class:'num',style:'font-weight:600'},S.xp+' punten · '+totalUses+' keer gebruikt in China')));
+
+  const tryList=suggestUse(4);
+  const tryP=h('section',{class:'panel'},
+    h('div',null,h('h3',null,'Probeer vandaag in het echt'),h('p',{class:'muted small'},'Zinnen die je aan het leren bent. Tik op het stempel zodra je er één gebruikt hebt.')),
+    h('div',{class:'list'},...tryList.map(phraseRow)));
+
+  const recent=S.uses.slice(0,5);
+  const logP=recent.length?h('section',{class:'panel'},h('h3',null,'Je laatste praktijkmomenten'),
+    h('div',{class:'log'},...recent.map(u=>{const it=BYID[u.id];if(!it)return null;return h('div',null,h('span',{class:'sealmark'},'用'),
+      h('div',{style:'min-width:0'},h('span',{class:'han',style:'font-size:1.1rem'},it.zh),' ',h('span',{class:'muted small'},it.nl),
+        h('div',{class:'muted small'},fmtWhen(u.t)+(u.ok?' · begrepen':' · met moeite'))))}))):null;
+
+  const settings=h('section',{class:'panel'},h('h3',null,'Instellingen'),h('div',{class:'settings'},
+    h('label',{for:'tripend'},'Laatste dag van je reis',h('input',{type:'date',id:'tripend',value:S.tripEnd,onchange:e=>{if(e.target.value){S.tripEnd=e.target.value;if(S.start>S.tripEnd)S.start=S.tripEnd;commit();render()}}})),
+    h('label',{for:'autop'},'Uitspraak automatisch afspelen',h('input',{type:'checkbox',id:'autop',checked:S.autoplay?true:null,onchange:e=>{S.autoplay=e.target.checked;commit()}})),
+    h('p',{class:'muted small'},audioOK()?'Uitspraak via de Chinese stem van je apparaat.':'Op dit apparaat is (nog) geen Chinese stem gevonden. Op iPhone: Instellingen › Toegankelijkheid › Gesproken materiaal › Stemmen › Chinees.')));
+
+  const qs=h('form',{class:'qs',role:'search',onsubmit:e=>{e.preventDefault();book.q=$('#hsearch').value;setView('book')}},h('input',{class:'search',id:'hsearch',type:'search',enterkeyhint:'search',placeholder:'Snel een zin zoeken in het zinnenboek…'}),h('button',{class:'btn primary',type:'submit'},'Zoek'),h('button',{class:'btn',type:'button',onclick:openOrder,'aria-label':'Bestelkaart'},'🥢'));
+  app.replaceChildren(...[head,qs,train,quick,todayP,prog,tryP,logP,settings].filter(Boolean));paintSync()}
+function suggestUse(n){const now=Date.now();return ITEMS.filter(i=>{const p=peek(i.id);return p&&p.s>0}).map(i=>{const p=peek(i.id);return{i,s:i.u*3+(p.b>=2?4:0)-(p.u||0)*3-(p.lu&&now-p.lu<D?10:0)+(i.l===1?3:0)}}).sort((a,b)=>b.s-a.s).slice(0,n).map(x=>x.i).concat(ITEMS.filter(i=>!peek(i.id)&&i.l===1)).slice(0,n)}
+const MON=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+function fmtDate(k){const[y,m,d]=k.split('-').map(Number);return d+' '+MON[m-1]}
+function fmtWhen(t){const k=dkey(t);const time=new Date(t).toTimeString().slice(0,5);return(k===dkey()?'vandaag':k===addDays(dkey(),-1)?'gisteren':fmtDate(k))+' '+time}
+
+// ---------- Phrase row ----------
+function msBar(id){const p=peek(id),b=p?p.b:0;return h('span',{class:'ms',title:b>=3?'Beheerst':p&&p.s?'Aan het leren':'Nieuw'},h('i',{style:'height:'+Math.min(100,b/3*100)+'%'}))}
+function phraseRow(it){const p=peek(it.id);const used=p&&p.u;
+  return h('div',{class:'ph'},msBar(it.id),
+    h('div',{class:'meta'},h('span',{class:'han zh'},it.zh),h('span',{class:'py'},it.py),h('span',null,it.nl),it.tip?h('span',{class:'tip'},it.tip):null),
+    h('div',{class:'tools'},
+      h('button',{class:'icon-btn','aria-label':'Uitspraak afspelen',onclick:()=>say(it)},icon('play')),
+      h('button',{class:'icon-btn','aria-label':'Groot tonen aan iemand',onclick:()=>showBig(it)},icon('show')),
+      h('button',{class:'icon-btn used-b'+(used?' on':''),'aria-label':'Ik heb dit in China gebruikt',title:used?('Gebruikt: '+p.u+'×'):'Gebruikt in China?',onclick:()=>askUse(it)},h('span',{class:'han',style:'font-weight:700'},'用'))))}
+function showBig(it){const key=it.key||it.zh;const learnId=it.learn||(BYID[it.id]?it.id:null);bump(key);
+  const em=it.e||EMO[it.zh]||(PBY[key]&&emoOf(PBY[key]));const long=it.zh.length>9;
+  const txt=h('div',{class:'showtxt'},em?h('div',{class:'bigemo','aria-hidden':'true'},em):null,h('div',{class:'zh'+(long?' long':'')},it.zh),h('div',{class:'py',style:'font-size:1.3rem'},it.py),h('div',{class:'muted'},it.nl));
+  const star=!PBY[key]?null:h('button',{class:'btn star'+(isFav(key)?' on':''),'aria-pressed':String(isFav(key)),onclick:()=>{toggleFav(key);const on=isFav(key);star.classList.toggle('on',on);star.setAttribute('aria-pressed',String(on))}},icon('star'),'Favoriet');
+  const close=()=>{closeLayer();document.removeEventListener('keydown',onKey);if(view==='book'&&!sess&&!book.q)paintBookBody()};
+  const onKey=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',onKey);
+  const el=h('div',{class:'show',role:'dialog','aria-modal':'true','aria-label':'Zin tonen'},
+  txt,
+  h('div',{class:'row',style:'justify-content:center'},
+    h('button',{class:'btn primary',onclick:()=>say(it)},icon('play'),'Laat horen'),
+    h('button',{class:'btn',onclick:()=>txt.classList.toggle('flipped')},icon('flip'),'Draai om'),
+    star,
+    learnId?h('button',{class:'btn seal',onclick:()=>{close();askUse(BYID[learnId])}},'Gebruikt'):null,
+    h('button',{class:'btn',onclick:close},icon('x'),'Sluiten')));
+  $('#layer').replaceChildren(el);const c=el.querySelector('.btn:last-child');if(c)c.focus({preventScroll:true})}
+function askUse(it){const sh=h('div',{class:'sheet',role:'dialog','aria-label':'Gebruikt in China'},
+  h('div',{class:'row'},h('span',{class:'sealmark'},'用'),h('h2',null,'Gebruikt in China')),
+  h('p',null,h('span',{class:'han',style:'font-size:1.4rem'},it.zh),' ',h('span',{class:'muted'},it.nl)),
+  h('p',{class:'muted small'},'Hoe ging het?'),
+  h('div',{class:'row'},h('button',{class:'btn primary',onclick:()=>done(true)},'Ze begrepen me'),h('button',{class:'btn',onclick:()=>done(false)},'Met wat moeite'),h('button',{class:'btn ghost',onclick:closeLayer},'Annuleren')));
+  function done(ok){recordUse(it.id,ok);closeLayer();stampToast(ok);planCache=null;if(!sess)render()}
+  $('#layer').replaceChildren(h('div',{class:'overlay',onclick:e=>{if(e.target.classList.contains('overlay'))closeLayer()}},sh))}
+function stampToast(ok){const t=h('div',{class:'toast',role:'status',style:'display:flex;gap:10px;align-items:center'},h('span',{class:'sealmark stamp-anim'},'用'),ok?'+15 punten. Dit telt het zwaarst!':'+10 punten voor het proberen. Hij komt snel terug in je training.');document.body.append(t);setTimeout(()=>t.remove(),3200)}
+
+// ---------- Situations ----------
+function renderSits(app){
+  app.replaceChildren(
+    h('div',null,h('div',{class:'eyebrow'},'Situaties · 场合'),h('h1',null,'Waar ben je straks?'),h('p',{class:'muted'},'Alles is meteen beschikbaar. Kies wat nu relevant is.')),
+    h('div',{class:'cats'},...CATS.map(c=>{const li=ITEMS.filter(i=>i.c===c.id);const m=masteredCount(li);
+      return h('div',{class:'cat'},h('div',{class:'row'},h('span',{class:'glyph'},c.g),h('div',{style:'min-width:0;flex:1'},h('h3',null,c.nl),h('span',{class:'muted small num'},m+'/'+li.length+' beheerst'))),
+        h('p',{class:'muted small'},c.hint),
+        h('div',{class:'bar',style:'height:6px'},h('i',{style:'width:'+(m/li.length*100)+'%'})),
+        h('div',{class:'acts'},h('button',{class:'btn primary',onclick:()=>startTrain(5,null,{cat:c.id})},'Training'),h('button',{class:'btn',onclick:()=>{catView=c.id;render();window.scrollTo(0,0)}},'Zinnen')))})))}
+function renderCat(app,cid){const c=CATBY[cid];const li=ITEMS.filter(i=>i.c===cid);
+  const groups=[1,2,3].map(l=>{const g=li.filter(i=>i.l===l);return g.length?[h('div',{class:'lvl-h'},'Niveau '+l+' · '+LVNAME[l]),...g.map(phraseRow)]:[]}).flat();
+  app.replaceChildren(
+    h('div',{class:'row'},h('button',{class:'icon-btn','aria-label':'Terug naar situaties',onclick:()=>{catView=null;render()}},icon('back')),h('span',{class:'glyph',style:'font-family:var(--f-han);font-size:1.6rem;font-weight:700;color:var(--jade)'},c.g),h('h1',{style:'font-size:1.5rem'},c.nl)),
+    h('div',{class:'row'},h('button',{class:'btn primary',onclick:()=>startTrain(2,null,{cat:cid})},'2 min training'),h('button',{class:'btn',onclick:()=>startTrain(5,null,{cat:cid})},'5 min'),h('button',{class:'btn',onclick:()=>startTrain(10,null,{cat:cid})},'10 min')),
+    h('div',{class:'list'},...groups))}
+
+// ---------- All words ----------
+// ---------- Training session ----------
+function startTrain(mins,plan,opts={}){
+  if(sess&&!sess.done){if(!confirmLeave(()=>{sess=null;startTrain(mins,plan,opts)}))return}
+  plan=plan||buildPlan(mins,opts);
+  if(!plan.length){toast('Niets te oefenen in deze selectie.');return}
+  const q=buildQueue(plan);
+  sess={mins,opts,q,i:0,ok:0,bad:0,ids:[...new Set(plan.map(p=>p.it.id))],retried:{},t0:Date.now(),done:false,answered:false,startM:masteredCount(ITEMS)};
+  planCache=null;render();window.scrollTo(0,0)}
+function sessTitle(){if(sess.opts.cat)return CATBY[sess.opts.cat].nl;if(sess.opts.level)return'Niveau '+sess.opts.level;return'Train mij · '+sess.mins+' min'}
+function renderSession(app){
+  if(sess.done)return renderSummary(app);
+  const ex=sess.q[sess.i];const it=BYID[ex.id];
+  const top=h('div',{class:'sess-top'},
+    h('button',{class:'icon-btn','aria-label':'Training stoppen',onclick:()=>{if(confirmLeave(()=>{sess=null;render()})){sess=null;render()}}},icon('x')),
+    h('div',{class:'bar'},h('i',{style:'width:'+(sess.i/sess.q.length*100)+'%'})),
+    h('span',{class:'num small muted'},(sess.i+1)+'/'+sess.q.length));
+  const card=h('div',{class:'card'});
+  sess.answered=false;
+  const label=h('div',{class:'row between'},h('span',{class:'tag'+(ex.t==='intro'?' new':'')},{intro:'Nieuw',rec:'Wat betekent het?',prod:'Hoe zeg je het?',listen:'Luister',say:'Zeg het hardop'}[ex.t]),h('span',{class:'muted small'},CATBY[it.c].nl));
+  card.append(label);
+  if(ex.t==='intro'){
+    card.append(h('div',{class:'center'},h('div',{class:'prompt-zh'},it.zh),h('div',{class:'prompt-py py'},it.py),h('div',{class:'prompt-nl'},it.nl),it.tip?h('p',{class:'muted small',style:'max-width:44ch'},it.tip):null),
+      h('div',{class:'row',style:'justify-content:center'},h('button',{class:'btn',onclick:()=>say(it)},icon('play'),'Luister'),h('button',{class:'btn primary big',id:'next',onclick:()=>{P(it.id);if(!peek(it.id).s){peek(it.id).s=0}next()}},'Verder')));
+    if(S.autoplay)setTimeout(()=>say(it),250);
+  }else if(ex.t==='rec'||ex.t==='listen'){
+    const opts=distractors(it);
+    if(ex.t==='rec')card.append(h('div',{class:'center'},h('div',{class:'prompt-zh'},it.zh),h('div',{class:'prompt-py py'},it.py),h('button',{class:'btn ghost',onclick:()=>say(it)},icon('play'),'Luister')));
+    else card.append(h('div',{class:'center'},h('button',{class:'playbig','aria-label':'Speel opnieuw af',onclick:()=>say(it)},h('span',{html:ICON.play,style:'display:grid'})),h('p',{class:'muted small'},'Wat hoor je?')));
+    card.append(mc(it,opts,o=>h('span',null,o.nl)));
+    if(S.autoplay||ex.t==='listen')setTimeout(()=>say(it),250);
+  }else if(ex.t==='prod'){
+    const opts=distractors(it);
+    card.append(h('div',{class:'center'},h('div',{class:'prompt-nl'},it.nl)),mc(it,opts,o=>h('span',{style:'display:flex;flex-direction:column'},h('span',{class:'han'},o.zh),h('span',{class:'py small'},o.py))));
+  }else if(ex.t==='say'){
+    const reveal=h('div',{class:'center',hidden:true},h('div',{class:'prompt-zh'},it.zh),h('div',{class:'prompt-py py'},it.py));
+    const rate=h('div',{hidden:true,style:'display:flex;flex-direction:column;gap:8px'},h('p',{class:'muted small',style:'text-align:center'},'Hoe ging het?'),
+      h('div',{class:'rate'},h('button',{class:'btn primary',onclick:()=>answer(it,true)},'Wist ik'),h('button',{class:'btn',onclick:()=>answer(it,'almost')},'Bijna'),h('button',{class:'btn',onclick:()=>answer(it,false)},'Nog niet')));
+    const show=h('button',{class:'btn primary big',id:'next',style:'align-self:center',onclick:()=>{reveal.hidden=false;rate.hidden=false;show.remove();if(S.autoplay)say(it)}},'Toon antwoord');
+    card.append(h('div',{class:'center'},h('div',{class:'prompt-nl'},it.nl),h('p',{class:'muted small'},'Zeg het hardop alsof je in China bent.')),reveal,show,rate);
+  }
+  app.replaceChildren(top,card,h('p',{class:'muted small',style:'text-align:center'},sessTitle()))}
+function mc(it,opts,lab){const wrap=h('div',{class:'opts'});
+  opts.forEach((o,n)=>wrap.append(h('button',{class:'opt','data-id':o.id,onclick:e=>pick(o,e.currentTarget)},h('span',{class:'k'},n+1),lab(o))));
+  function pick(o,btn){if(sess.answered)return;sess.answered=true;const ok=o.id===it.id;
+    wrap.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.id===it.id)b.classList.add('right')});if(!ok)btn.classList.add('wrong');
+    feedback(it,ok,wrap.parentElement)}
+  return wrap}
+function feedback(it,ok,card){grade(it.id,ok);if(ok)sess.ok++;else{sess.bad++;requeue(it)}
+  if(!ok&&S.autoplay)say(it);
+  card.append(h('div',{class:'fb '+(ok?'good':'bad')},h('strong',null,ok?'Goed!':'Nog even niet. Hij komt zo terug.'),
+    h('div',null,h('span',{class:'han',style:'font-size:1.3rem'},it.zh),'  ',h('span',{class:'py'},it.py)),h('div',null,it.nl)),
+    h('div',{class:'row',style:'justify-content:space-between'},h('button',{class:'btn',onclick:()=>say(it)},icon('play'),'Luister'),h('button',{class:'btn primary big',id:'next',onclick:next},'Verder')));
+  setTimeout(()=>{const n=$('#next');if(n)n.focus({preventScroll:true})},50)}
+function answer(it,ok){grade(it.id,ok);if(ok===true)sess.ok++;else{sess.bad++;if(ok===false)requeue(it)}next()}
+function requeue(it){if(sess.retried[it.id])return;sess.retried[it.id]=1;sess.q.splice(Math.min(sess.q.length,sess.i+4),0,{t:'rec',id:it.id})}
+function next(){sess.i++;if(sess.i>=sess.q.length){sess.done=true}render();window.scrollTo(0,0)}
+function renderSummary(app){
+  const secs=Math.round((Date.now()-sess.t0)/1000);const tot=sess.ok+sess.bad;
+  const gained=masteredCount(ITEMS)-sess.startM;
+  const ids=sess.ids.map(id=>BYID[id]).sort((a,b)=>b.u-a.u);
+  app.replaceChildren(
+    h('div',null,h('div',{class:'eyebrow'},'Klaar · 完成'),h('h1',null,'Goed gedaan'),h('p',{class:'muted'},Math.max(1,Math.round(secs/60))+' min · '+ids.length+' zinnen uit '+new Set(ids.map(i=>i.c)).size+' situaties')),
+    h('section',{class:'panel'},h('div',{class:'stat3'},
+      h('div',null,h('b',{class:'num'},tot?Math.round(sess.ok/tot*100)+'%':'–'),h('span',{class:'muted small'},'goed')),
+      h('div',null,h('b',{class:'num'},(gained>0?'+':'')+gained),h('span',{class:'muted small'},'nieuw beheerst')),
+      h('div',null,h('b',{class:'num'},masteredCount(ESSENTIAL)+'/'+ESSENTIAL.length),h('span',{class:'muted small'},'essentieel')))),
+    h('section',{class:'panel'},h('div',null,h('h3',null,'Nu in het echt proberen'),h('p',{class:'muted small'},'Gebruik er vandaag één bij een local en tik op het stempel. Dat levert 15 punten op.')),
+      h('div',{class:'list'},...ids.slice(0,6).map(phraseRow))),
+    h('div',{class:'row'},h('button',{class:'btn primary big',onclick:()=>{const m=sess.mins,o=sess.opts;sess=null;startTrain(m,null,o)}},'Nog een ronde'),h('button',{class:'btn big',onclick:()=>{sess=null;setView('home')}},'Naar vandaag')))}
+
+document.addEventListener('keydown',e=>{if(!sess||sess.done||$('#layer').children.length)return;
+  if(/^[1-4]$/.test(e.key)){const b=document.querySelectorAll('.opt')[Number(e.key)-1];if(b&&!b.disabled)b.click()}
+  else if(e.key==='Enter'&&document.activeElement===document.body){const n=$('#next');if(n)n.click()}});
+
+if(!S.days[dkey()])today();
+render();
+initCloud();
+</script>
+
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+</script>
+</body>
+</html>
