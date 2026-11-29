@@ -442,7 +442,7 @@ nav.tabs .in{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:
 .ltxt .ll,.ltxt small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .secph{min-height:420px}
 /* carrousel snelle antwoorden */
-.qcar{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:calc((100% - 8px) / 2.3);gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:2px;scrollbar-width:none;padding:2px;margin:-2px}
+.qcar{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);grid-auto-columns:calc((100% - 8px) / 2.3);gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:2px;scrollbar-width:none;padding:2px;margin:-2px}
 .qcar::-webkit-scrollbar{display:none}
 .qcar .qbtn{scroll-snap-align:start;padding:8px 10px;gap:8px}
 .qcar .qe{font-size:1.3rem}
@@ -1218,10 +1218,11 @@ DICT.push(
 ['kort','明天见','míngtiān jiàn','Tot morgen'],
 ['kort','抱歉','bàoqiàn','Excuses'],
 ['kort','加油！','jiāyóu!','Zet hem op! / Succes!'],
+['kort','你很好看，可以给你拍张照吗？','nǐ hěn hǎokàn, kěyǐ gěi nǐ pāi zhāng zhào ma?','Je ziet er mooi uit, mag ik een foto van je maken?','Vriendelijk en beleefd; mensen vinden het vaak leuk.'],
 );
 ovr('kort','好的 不用了，谢谢 我不要 谢谢 对不起 没关系 不好意思 等一下 是的 不是 可以 不可以 我不知道 没问题 再见 不客气');
-Object.assign(EMO,{'要，谢谢':'✅','好啊':'😊','不要，谢谢':'🙅','不感兴趣':'🚫','我只是看看':'👀','我不需要':'✋','不用帮忙':'✋','不坐车':'🚫🚕','我们自己走':'🚶','我已经有了':'✅','我已经买了':'🛍️','够了，谢谢':'✋','一点点':'🤏','就这样':'👌','当然':'👍','也许':'🤔','我想想':'💭','借过':'🚶','你先请':'🙇','麻烦你':'🙏','辛苦了':'🙏','不用找了':'🪙','不急':'🐢','马上':'⏱️','没事':'🙂','真的吗？':'😮','我很好':'😊','还好':'😐','我吃过了':'🍽️','一会儿见':'👋','明天见':'📅','抱歉':'😔','加油！':'💪'});
-const KORT_ORDER=['要，谢谢','不要，谢谢','不用了，谢谢','不感兴趣','我只是看看','好的','是的','不是','谢谢','对不起','不好意思','借过','等一下','我不需要','没关系','够了，谢谢','一点点','可以','不可以','我不知道','没问题','再见'];
+Object.assign(EMO,{'要，谢谢':'✅','好啊':'😊','不要，谢谢':'🙅','不感兴趣':'🚫','我只是看看':'👀','我不需要':'✋','不用帮忙':'✋','不坐车':'🚫🚕','我们自己走':'🚶','我已经有了':'✅','我已经买了':'🛍️','够了，谢谢':'✋','一点点':'🤏','就这样':'👌','当然':'👍','也许':'🤔','我想想':'💭','借过':'🚶','你先请':'🙇','麻烦你':'🙏','辛苦了':'🙏','不用找了':'🪙','不急':'🐢','马上':'⏱️','没事':'🙂','真的吗？':'😮','我很好':'😊','还好':'😐','我吃过了':'🍽️','一会儿见':'👋','明天见':'📅','抱歉':'😔','加油！':'💪','你很好看，可以给你拍张照吗？':'📸'});
+const KORT_ORDER=['要，谢谢','不要，谢谢','不用了，谢谢','不感兴趣','我只是看看','你很好看，可以给你拍张照吗？','好的','是的','不是','谢谢','对不起','不好意思','借过','等一下','我不需要','没关系','够了，谢谢','一点点','可以','不可以','我不知道','没问题','再见'];
 function kortList(){const list=PHRASES.filter(p=>p.c==='kort');const ix=z=>{const i=KORT_ORDER.indexOf(z);return i<0?99:i};return list.slice().sort((a,b)=>ix(a.zh)-ix(b.zh))}
 function quickGrid(n,play){const L=kortList().slice(0,n||999);
   return h('div',{class:'qgrid'},...L.map(p=>h('button',{class:'qbtn',onclick:()=>{showBig(p);if(play)say(p)}},h('span',{class:'qe','aria-hidden':'true'},emoOf(p)),h('span',{class:'qt'},h('span',{class:'qnl'},p.nl),h('span',{class:'han qzh'},p.zh)))))}
@@ -1432,7 +1433,7 @@ function toast(msg){const t=h('div',{class:'toast',role:'status'},msg);document.
 function closeLayer(){$('#layer').replaceChildren()}
 
 function renderTabs(){const tabs=[['home','家','Home'],['book','书','Zinnenboek'],['sit','练','Leren']];
-  $('#tabs').replaceChildren(...tabs.map(([v,g,l])=>h('button',{class:v==='book'?'goldtab':null,'aria-current':(sess?'sit':view)===v?'page':null,onclick:()=>{if(sess&&!confirmLeave(()=>{sess=null;setView(v)}))return;sess=null;setView(v)}},h('span',{class:'han'},g),l)))}
+  $('#tabs').replaceChildren(...tabs.map(([v,g,l])=>h('button',{'aria-current':(sess?'sit':view)===v?'page':null,onclick:()=>{if(sess&&!confirmLeave(()=>{sess=null;setView(v)}))return;sess=null;setView(v)}},h('span',{class:'han'},g),l)))}
 // Gedeelde onderdelen voor Home en Leren
 function trainCard(){if(!planCache||planCache.m!==S.mins)planCache={m:S.mins,plan:buildPlan(S.mins)};
   const chips=h('div',{class:'chips',role:'group','aria-label':'Hoeveel tijd heb je?'},...[2,5,10,15].map(m=>h('button',{class:'chip','aria-pressed':String(S.mins===m),onclick:()=>{S.mins=m;planCache=null;saveLocal();render()}},m+' min')));
