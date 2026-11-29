@@ -515,10 +515,11 @@ const icon=n=>h('span',{html:ICON[n],style:'display:inline-grid'});
 
 // ---------- State & persistence ----------
 const LS='reischinees-v1';
-function fresh(){const t=dkey();return{v:1,start:t,tripEnd:addDays(t,16),items:{},uses:[],days:{},xp:0,lvl3:false,autoplay:true,mins:5,updated:0}}
+function fresh(){const t=dkey();return{v:1,start:t,tripEnd:'2026-12-14',items:{},uses:[],days:{},xp:0,lvl3:false,autoplay:true,mins:5,updated:0}}
 function loadLocal(){try{const r=localStorage.getItem(LS);if(r){const s=JSON.parse(r);if(s&&s.v===1)return s}}catch(e){}if(window.__SEED&&window.__SEED.v===1)return JSON.parse(JSON.stringify(window.__SEED));return null}
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 let S=loadLocal()||fresh();
+if(S.tripEnd==='2026-12-15'){S.tripEnd='2026-12-14';saveLocal()}
 let DB=null,UID=null,saveT=null,saving=false,again=false,syncState='local';
 function docRef(){return DB.doc('data/users/'+UID+'/progress')}
 async function initCloud(){
@@ -531,7 +532,7 @@ async function initCloud(){
     const snap=await docRef().get();
     const remote=snap.exists?snap.data():null;
     const rs=remote&&remote.state;
-    if(rs&&rs.v===1&&(rs.updated||0)>(S.updated||0)){S=JSON.parse(JSON.stringify(rs));saveLocal();if(!sess)render()}
+    if(rs&&rs.v===1&&(rs.updated||0)>(S.updated||0)){S=JSON.parse(JSON.stringify(rs));if(S.tripEnd==='2026-12-15')S.tripEnd='2026-12-14';saveLocal();if(!sess)render()}
     else if((S.updated||0)>((rs&&rs.updated)||0)){queueSave()}
     syncState='ok';paintSync();
   }catch(e){syncState='local';paintSync()}
