@@ -1,5 +1,5 @@
-// Reischinees offline: bewaart de app en lettertypen op je telefoon.
-const CACHE = 'reischinees-v3';
+// B&C Go China offline: bewaart de app en lettertypen op je telefoon.
+const CACHE = 'bc-go-china-v4';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

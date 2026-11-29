@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#0E6A54">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Reischinees">
+<meta name="apple-mobile-web-app-title" content="B&amp;C Go China">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Reischinees</title>
+<title>B&amp;C Go China</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@500;700&display=swap">
@@ -1126,8 +1126,8 @@ async function saveOffline(){
   const css=document.querySelector('style').textContent;
   const stat=PBC.map(c=>'<h2 class="sech">'+c.e+' '+esc(c.nl)+'</h2><div class="list">'+PHRASES.filter(p=>p.c===c.id).map(p=>'<div class="ph book"><div class="tap"><span class="emo">'+emoOf(p)+'</span><span class="txt"><span class="nlb">'+esc(p.nl)+'</span><span class="han zh">'+esc(p.zh)+'</span><span class="py">'+esc(p.py)+'</span></span></div></div>').join('')+'</div>').join('');
   const seed=JSON.stringify(S).replace(/</g,'\\u003c');
-  const html='<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reischinees offline</title><style>'+css+'</style></head><body>'
-    +'<div id="app" class="wrap"><h1>Reischinees – zinnenboek</h1>'+stat+'</div><nav class="tabs" aria-label="Hoofdmenu"><div class="in" id="tabs"></div></nav><div id="layer"></div>'
+  const html='<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>B&amp;C Go China offline</title><style>'+css+'</style></head><body>'
+    +'<div id="app" class="wrap"><h1>B&amp;C Go China – zinnenboek</h1>'+stat+'</div><nav class="tabs" aria-label="Hoofdmenu"><div class="in" id="tabs"></div></nav><div id="layer"></div>'
     +'<script>window.__SEED='+seed+';window.__OFFLINE=1;</'+'script><script>'+SELF_SRC+'</'+'script></body></html>';
   try{await DL.save({filename:'reischinees-offline.html',data:html});toast('Opgeslagen. Open het bestand in je browser, ook zonder internet.')}
   catch(e){toast('Opslaan is niet gelukt of geannuleerd.')}}
@@ -1164,7 +1164,7 @@ function renderHome(app){
   const totalUses=S.uses.length;
 
   const head=h('div',{class:'top'},
-    h('div',null,h('div',{class:'eyebrow'},'Reischinees · 中文'),
+    h('div',null,h('div',{class:'eyebrow'},'B&C Go China · 中文'),
       h('div',{class:'days'},h('b',{class:'num'},dl),h('h1',null,dl===1?'dag te gaan':'dagen te gaan')),
       h('p',{class:'muted small'},'Reis tot '+fmtDate(S.tripEnd)+'. Elke dag een beetje beter.')),
     h('div',{class:'sync',id:'sync'}));
