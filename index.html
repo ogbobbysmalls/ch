@@ -257,6 +257,20 @@ nav.tabs{padding-bottom:max(2px,calc(env(safe-area-inset-bottom,0px) - 18px))}
 nav.tabs button{padding:11px 4px 5px;gap:0}
 nav.tabs button .han{font-size:1.3rem;line-height:1.15}
 nav.tabs::before{top:2px;height:8px;background-size:auto 8px}
+/* taalwissel: zegel + tekst, in huisstijl */
+.lang{display:inline-flex;align-items:center;gap:10px;flex:none;border:1px solid var(--gold);background:var(--surface);color:var(--ink);border-radius:4px;padding:5px 12px 5px 5px;box-shadow:inset 0 0 0 2px var(--surface),inset 0 0 0 3px color-mix(in srgb,var(--gold) 45%,transparent);text-align:left;cursor:pointer}
+.lang:hover{border-color:var(--red)}
+.lang:active{background:var(--gold-soft)}
+.lseal{width:32px;height:32px;flex:none;background:var(--seal);color:var(--seal-ink);font-family:var(--f-brush);font-size:1.25rem;line-height:1;display:grid;place-items:center;border-radius:3px;transform:rotate(-4deg);box-shadow:inset 0 0 0 1.5px var(--seal),inset 0 0 0 2.5px var(--seal-ink)}
+.ltxt{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.ll{font-family:var(--f-display);font-size:1rem}
+.ltxt small{font-family:"Noto Serif SC",serif;font-size:.72rem;color:var(--muted)}
+.lang.big{display:flex;width:100%;padding:10px 16px 10px 10px;gap:14px}
+.lang.big .lseal{width:44px;height:44px;font-size:1.7rem}
+.lang.big .ll{font-size:1.15rem}
+.lang.big .ltxt small{font-size:.8rem}
+.qs .lang{padding:5px 10px 5px 5px}
+.show .lang{padding:6px 14px 6px 6px}
 /* session */
 .sess-top{display:flex;align-items:center;gap:12px}
 .sess-top .bar{flex:1}
@@ -1299,6 +1313,8 @@ function bookRow(p){const fav=isFav(p.key);
       h('button',{class:'icon-btn','aria-label':'Uitspraak afspelen',onclick:()=>{say(p);bump(p.key)}},icon('play')),
       h('button',{class:'icon-btn star'+(fav?' on':''),'aria-label':fav?'Verwijder uit favorieten':'Voeg toe aan favorieten','aria-pressed':String(fav),onclick:e=>{toggleFav(p.key);const on=isFav(p.key);e.currentTarget.classList.toggle('on',on);e.currentTarget.setAttribute('aria-pressed',String(on));refreshFavs()}},icon('star'))))}
 let book={q:''};
+function langBtn(to,label,sub,big,onclick,aria){return h('button',{class:'lang'+(big?' big':''),type:'button',onclick,'aria-label':aria||null},
+  h('span',{class:'lseal','aria-hidden':'true'},to==='zh'?'中':'荷'),h('span',{class:'ltxt'},h('span',{class:'ll'},label),sub?h('small',null,sub):null))}
 function debounce(fn,ms){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}}
 function sfield(inp,onClear,extra){const x=h('button',{type:'button',class:'sclear','aria-label':'Zoekveld leegmaken',hidden:!inp.value,onclick:()=>{inp.value='';x.hidden=true;if(onClear)onClear();inp.focus()}},icon('x'));
   inp.addEventListener('input',()=>{x.hidden=!inp.value});return h('div',{class:'sfield'+(extra?' '+extra:'')},inp,x)}
@@ -1312,7 +1328,7 @@ function renderBook(app){
     h('button',{class:'chip',onclick:()=>jump('sec-freq')},'🔥 Veelgebruikt'),
     ...PBC.map(c=>h('button',{class:'chip',onclick:()=>jump('sec-'+c.id)},c.e+' '+c.s)));
   const head=h('div',{class:'bookhead'},
-    h('div',{class:'row between'},h('div',null,h('div',{class:'eyebrow'},'Zinnenboek · 书'),h('h1',{style:'font-size:1.5rem'},PHRASES.length+' zinnen en woorden')),h('div',{class:'row',style:'flex-wrap:nowrap'},offlineBtn(),h('button',{class:'btn gold',onclick:enterZh,'aria-label':'Wissel naar Chinees voor een local'},'🔄 中文'))),
+    h('div',{class:'row between'},h('div',null,h('div',{class:'eyebrow'},'Zinnenboek · 书'),h('h1',{style:'font-size:1.5rem'},PHRASES.length+' zinnen en woorden')),h('div',{class:'row',style:'flex-wrap:nowrap'},offlineBtn(),langBtn('zh','中文','Chinees',false,enterZh,'Wissel naar Chinees voor een local'))),
     sfield(search,()=>{book.q='';paintSearch()}),jumps);
   app.replaceChildren(head,h('div',{id:'bbody',style:'display:flex;flex-direction:column;gap:18px'},h('div',{id:'bres',hidden:true,style:'display:flex;flex-direction:column;gap:12px'}),h('div',{id:'bdef',style:'display:flex;flex-direction:column;gap:18px'})));paintBookBody()}
 function jump(id){book.q='';const s=$('#bsearch');if(s){s.value='';s.dispatchEvent(new Event('input'))}paintSearch();const el=document.getElementById(id);if(el){const y=el.getBoundingClientRect().top+window.scrollY-($('.bookhead')?.offsetHeight||0)-8;window.scrollTo({top:y,behavior:'auto'})}}
@@ -1331,7 +1347,7 @@ function favList(){return Object.entries(pb().fav).sort((a,b)=>b[1]-a[1]).map(([
 function refreshFavs(){const old=$('#sec-fav');if(old)old.replaceWith(section('sec-fav','⭐ Favorieten',favList(),'Tik op het sterretje bij een zin om hem hier te bewaren.'))}
 function paintBookBody(){const def=$('#bdef');if(!def)return;const favs=favList();
   def.replaceChildren(
-    h('button',{class:'btn gold big zhswitch',style:'justify-content:center',onclick:enterZh},'🔄 Geef je telefoon aan een local · 中文 → NL'),
+    langBtn('zh','Geef je telefoon aan een local','点这里切换到中文 · de app wordt Chinees',true,enterZh),
     quickPanel(12,()=>jump('sec-kort')),
     catTiles(),
     section('sec-fav','⭐ Favorieten',favs,'Tik op het sterretje bij een zin om hem hier te bewaren.'),
@@ -1443,7 +1459,7 @@ function renderHome(app){
     h('label',{for:'autop'},'Uitspraak automatisch afspelen',h('input',{type:'checkbox',id:'autop',checked:S.autoplay?true:null,onchange:e=>{S.autoplay=e.target.checked;commit()}})),
     h('p',{class:'muted small'},audioOK()?'Uitspraak via de Chinese stem van je apparaat.':'Op dit apparaat is (nog) geen Chinese stem gevonden. Op iPhone: Instellingen › Toegankelijkheid › Gesproken materiaal › Stemmen › Chinees.')));
 
-  const qs=h('form',{class:'qs',role:'search',onsubmit:e=>{e.preventDefault();book.q=$('#hsearch').value;setView('book')}},sfield(h('input',{class:'search',id:'hsearch',type:'search',enterkeyhint:'search',autocomplete:'off',placeholder:'Zoek een zin…'}),null,'grow'),h('button',{class:'btn primary',type:'submit'},'Zoek'),h('button',{class:'btn',type:'button',onclick:openOrder,'aria-label':'Bestelkaart'},'🥢'),h('button',{class:'btn gold',type:'button',onclick:enterZh,'aria-label':'Chinese modus voor een local'},'🔄 中文'));
+  const qs=h('form',{class:'qs',role:'search',onsubmit:e=>{e.preventDefault();book.q=$('#hsearch').value;setView('book')}},sfield(h('input',{class:'search',id:'hsearch',type:'search',enterkeyhint:'search',autocomplete:'off',placeholder:'Zoek een zin…'}),null,'grow'),h('button',{class:'btn primary',type:'submit'},'Zoek'),h('button',{class:'btn',type:'button',onclick:openOrder,'aria-label':'Bestelkaart'},'🥢'),langBtn('zh','中文',null,false,enterZh,'Chinese modus voor een local'));
   const quickP=quickPanel(8,()=>{setView('book');setTimeout(()=>jump('sec-kort'),0)},true);
   app.replaceChildren(...[head,qs,quickP,train,quick,todayP,prog,tryP,logP,settings].filter(Boolean));paintSync()}
 function suggestUse(n){const now=Date.now();return ITEMS.filter(i=>{const p=peek(i.id);return p&&p.s>0}).map(i=>{const p=peek(i.id);return{i,s:i.u*3+(p.b>=2?4:0)-(p.u||0)*3-(p.lu&&now-p.lu<D?10:0)+(i.l===1?3:0)}}).sort((a,b)=>b.s-a.s).slice(0,n).map(x=>x.i).concat(ITEMS.filter(i=>!peek(i.id)&&i.l===1)).slice(0,n)}
@@ -1473,7 +1489,7 @@ function showBig(it){const key=it.key||it.zh;const learnId=it.learn||(BYID[it.id
     h('button',{class:'btn',onclick:()=>txt.classList.toggle('flipped')},icon('flip'),'Draai om'),
     star,
     learnId?h('button',{class:'btn seal',onclick:()=>{close();askUse(BYID[learnId])}},'Gebruikt'):null,
-    h('button',{class:'btn gold',onclick:()=>{close();enterZh()}},'🔄 Laat antwoorden · 请回答'),
+    langBtn('zh','Laat antwoorden','请用中文回答',false,()=>{close();enterZh()}),
     h('button',{class:'btn',onclick:close},icon('x'),'Sluiten')));
   $('#layer').replaceChildren(el);const c=el.querySelector('.btn:last-child');if(c)c.focus({preventScroll:true})}
 function askUse(it){const sh=h('div',{class:'sheet',role:'dialog','aria-label':'Gebruikt in China'},
@@ -1637,7 +1653,7 @@ function showNl(p){const el=h('div',{class:'show',role:'dialog','aria-modal':'tr
     h('div',{class:'han zhsmall'},p.zh)),
   h('div',{class:'row',style:'justify-content:center'},
     h('button',{class:'btn primary',onclick:()=>say(p)},icon('play'),'朗读中文'),
-    h('button',{class:'btn gold',onclick:exitZh},'↩️ Antwoorden in het Nederlands'),
+    langBtn('nl','Antwoorden','换荷兰朋友回答',false,exitZh,'Antwoorden in het Nederlands'),
     h('button',{class:'btn',onclick:closeLayer},icon('x'),'关闭')));
   $('#layer').replaceChildren(el)}
 const hanSet=s=>new Set([...s].filter(c=>/[一-鿿]/.test(c)));
@@ -1649,7 +1665,7 @@ function renderZh(app){
     h('div',{class:'row between',style:'flex-wrap:nowrap;align-items:flex-start'},
       h('div',null,h('div',{class:'brand'},h('span',{class:'brandseal','aria-hidden':'true'},'中国'),h('span',{class:'eyebrow'},'B&C Go China · 中文')),
         h('h1',null,'和荷兰朋友聊天'),h('p',{class:'muted'},'点一句话，荷兰朋友马上就能看懂。')),
-      h('button',{class:'btn gold exitbig',onclick:exitZh},'🇳🇱',h('span',null,'Terug naar',h('br'),'Nederlands'))));
+      langBtn('nl','Nederlands','返回荷兰语',false,exitZh,'Terug naar Nederlands')));
   let body;
   if(ZH.tab==='type')body=[h('h2',null,'✍️ 输入中文，翻译成荷兰语'),translator('zh')];
   else if(ZH.tab==='num')body=[numTool()];
