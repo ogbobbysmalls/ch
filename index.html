@@ -1249,8 +1249,14 @@ ovr('kort','好的 不用了，谢谢 我不要 谢谢 对不起 没关系 不�
 Object.assign(EMO,{'要，谢谢':'✅','好啊':'😊','不要，谢谢':'🙅','不感兴趣':'🚫','我只是看看':'👀','我不需要':'✋','不用帮忙':'✋','不坐车':'🚫🚕','我们自己走':'🚶','我已经有了':'✅','我已经买了':'🛍️','够了，谢谢':'✋','一点点':'🤏','就这样':'👌','当然':'👍','也许':'🤔','我想想':'💭','借过':'🚶','你先请':'🙇','麻烦你':'🙏','辛苦了':'🙏','不用找了':'🪙','不急':'🐢','马上':'⏱️','没事':'🙂','真的吗？':'😮','我很好':'😊','还好':'😐','我吃过了':'🍽️','一会儿见':'👋','明天见':'📅','抱歉':'😔','加油！':'💪','你很好看，可以给你拍张照吗？':'📸'});
 // Korte knoptekst voor lange zinnen; het grote scherm toont de volledige zin.
 const KORT_SHORT={'你很好看，可以给你拍张照吗？':'Foto vragen'};
-const KORT_ORDER=['要，谢谢','不要，谢谢','不用了，谢谢','不感兴趣','我只是看看','你很好看，可以给你拍张照吗？','好的','是的','不是','谢谢','对不起','不好意思','借过','等一下','我不需要','没关系','够了，谢谢','一点点','可以','不可以','我不知道','没问题','再见'];
-function kortList(){const list=PHRASES.filter(p=>p.c==='kort');const ix=z=>{const i=KORT_ORDER.indexOf(z);return i<0?99:i};return list.slice().sort((a,b)=>ix(a.zh)-ix(b.zh))}
+// Volgorde: wat een reiziger het vaakst nodig heeft eerst. Zinnen die je zelf vaak gebruikt schuiven vanzelf naar voren.
+const KORT_ORDER=['谢谢', '不用了，谢谢', '好的', '不要，谢谢', '要，谢谢', '你很好看，可以给你拍张照吗？', '不好意思', '对不起', '不感兴趣', '我只是看看', '是的', '不是', '可以', '不可以', '等一下', '借过', '够了，谢谢', '一点点', '没关系', '我不知道', '没问题', '再见', '不客气', '我不需要', '不坐车', '不用帮忙', '我们自己走', '就这样', '不用找了', '我已经有了', '我已经买了', '当然', '也许', '我想想', '一会儿见', '明天见', '马上', '不急', '没事', '你先请', '麻烦你', '辛苦了', '真的吗？', '我很好', '还好', '我吃过了', '抱歉', '好啊', '加油！'];
+const KORT_PIN='你很好看，可以给你拍张照吗？';
+function kortList(){const list=PHRASES.filter(p=>p.c==='kort');const used=pb().n;
+  const ix=z=>{const i=KORT_ORDER.indexOf(z);return i<0?KORT_ORDER.length:i};
+  const rank=p=>ix(p.zh)-Math.min(used[p.key]||0,8)*3;
+  const out=list.filter(p=>p.zh!==KORT_PIN).sort((a,b)=>rank(a)-rank(b)||ix(a.zh)-ix(b.zh));
+  const pin=list.find(p=>p.zh===KORT_PIN);if(pin)out.splice(Math.min(5,out.length),0,pin);return out}
 function quickGrid(n,play){const L=kortList().slice(0,n||999);
   return h('div',{class:'qgrid'},...L.map(p=>h('button',{class:'qbtn',onclick:()=>{showBig(p);if(play)say(p)}},h('span',{class:'qe','aria-hidden':'true'},emoOf(p)),h('span',{class:'qt'},h('span',{class:'qnl'},KORT_SHORT[p.zh]||p.nl),h('span',{class:'han qzh'},p.zh)))))}
 function quickCarousel(onAll){const L=kortList();
