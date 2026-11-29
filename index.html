@@ -253,8 +253,9 @@ input,textarea,select{font-size:16px}
 .qnl{font-family:var(--f-display);font-size:.98rem;line-height:1.2}
 .qzh{font-size:.9rem;color:var(--muted)}
 /* compactere menubalk */
-nav.tabs{padding-bottom:max(2px,calc(env(safe-area-inset-bottom,0px) - 18px))}
-nav.tabs button{padding:11px 4px 5px;gap:0}
+nav.tabs{padding-bottom:0!important}
+nav.tabs .in{align-items:stretch}
+nav.tabs button{padding:11px 4px max(6px,calc(env(safe-area-inset-bottom,0px) - 14px));gap:0;justify-content:flex-start}
 nav.tabs button .han{font-size:1.3rem;line-height:1.15}
 nav.tabs::before{top:2px;height:8px;background-size:auto 8px}
 /* taalwissel: zegel + tekst, in huisstijl */
