@@ -463,6 +463,16 @@ nav.tabs .in{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:
 .qcar .qe{font-size:1.3rem}
 .qcar .qnl{font-size:.92rem}
 .qcar .qzh{font-size:.85rem}
+.qcar{grid-template-rows:repeat(3,76px)}
+.qcar .qbtn{height:76px;overflow:hidden}
+.qcar .qnl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qcar .qzh{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qcar .qnl{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.qcar .qt{min-width:0;flex:1}
+@media (max-width:379px){.qcar{grid-auto-columns:calc((100% - 8px) / 1.6)}}
+.qcar .qbtn{gap:7px;padding:8px}
+.qcar .qe{font-size:1.15rem}
+.qcar .qnl{font-size:.88rem;line-height:1.18}
 @media (min-width:600px){.qcar{grid-auto-columns:calc((100% - 16px) / 3.3)}}
 .qbar{position:relative;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
 .qbar i{position:absolute;top:0;bottom:0;left:0;width:30%;border-radius:2px;background:var(--gold)}
