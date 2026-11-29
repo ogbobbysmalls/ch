@@ -13,7 +13,7 @@
 <title>B&amp;C Go China</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Ma+Shan+Zheng&family=Noto+Serif:wght@600;700&family=Noto+Serif+SC:wght@500;700&display=swap">
 <style>:root{padding-top:env(safe-area-inset-top,0px);color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}</style>
 </head>
 <body>
@@ -244,6 +244,95 @@ nav.tabs button[aria-current="page"]{color:var(--jade)}
 .settings{display:flex;flex-direction:column;gap:10px}
 .settings label{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:.9rem}
 .settings input[type=date]{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 8px;font:inherit}
+/* ===== Traditioneel Chinees thema: rijstpapier, rood lakwerk, goud, penseel, 回-motief ===== */
+:root{
+  --paper:#F3EAD6; --surface:#FBF5E8; --ink:#1F1915; --muted:#6F6150; --line:#D8C7A6;
+  --jade:#2D6A55; --jade-ink:#FFFFFF; --jade-soft:#DAE7DC;
+  --seal:#B3261C; --seal-ink:#FFF6E4; --seal-soft:#F4D9CF;
+  --warn:#94660A; --warn-soft:#F0E0BA;
+  --red:#9F1D17; --red-ink:#FCEFD2; --gold:#B4893A; --gold-soft:#ECDDB5;
+  --f-display:"Noto Serif SC","Noto Serif","Songti SC",serif;
+  --f-brush:"Ma Shan Zheng","Noto Serif SC","Kaiti SC","STKaiti",serif;
+  --r:6px;
+  --meander:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10' viewBox='0 0 20 10'%3E%3Cpath d='M0 9.5H9.5V.5H2.5V7H7V3H5' fill='none' stroke='%23B4893A' stroke-width='1.2'/%3E%3Cpath d='M9.5 9.5H20' fill='none' stroke='%23B4893A' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#16100D; --surface:#221813; --ink:#F2E6CF; --muted:#B4A186; --line:#423126;
+  --jade:#6FBE9C; --jade-ink:#0D1F17; --jade-soft:#1D3329;
+  --seal:#E05A48; --seal-ink:#24100B; --seal-soft:#3E1C15;
+  --warn:#E2B65C; --warn-soft:#3A2D15;
+  --red:#C4362A; --red-ink:#FFF1D6; --gold:#D6B067; --gold-soft:#3B2F1B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#16100D; --surface:#221813; --ink:#F2E6CF; --muted:#B4A186; --line:#423126;
+  --jade:#6FBE9C; --jade-ink:#0D1F17; --jade-soft:#1D3329;
+  --seal:#E05A48; --seal-ink:#24100B; --seal-soft:#3E1C15;
+  --warn:#E2B65C; --warn-soft:#3A2D15;
+  --red:#C4362A; --red-ink:#FFF1D6; --gold:#D6B067; --gold-soft:#3B2F1B; color-scheme:dark}
+body{background:var(--paper);background-image:radial-gradient(ellipse at 20% 0%,color-mix(in srgb,var(--gold) 10%,transparent),transparent 60%),radial-gradient(ellipse at 100% 100%,color-mix(in srgb,var(--red) 6%,transparent),transparent 55%);background-attachment:fixed}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;letter-spacing:0}
+.eyebrow{color:var(--gold);letter-spacing:.14em}
+.py{color:var(--jade)}
+/* omkaderde panelen, zoals een schildering met passe-partout */
+.panel,.card,.list{border-radius:var(--r);border-color:var(--line);outline:1px solid color-mix(in srgb,var(--gold) 45%,transparent);outline-offset:-5px}
+.list{outline:none}
+.lvl,.cat,.ctile,.tile,.opt,.search,.icon-btn{border-radius:var(--r)}
+.btn,.chip{border-radius:4px}
+.btn.primary,.chip.ord{background:var(--red);color:var(--red-ink);border-color:var(--red)}
+.btn.primary:hover{border-color:var(--gold)}
+.chip[aria-pressed="true"]{background:var(--red);color:var(--red-ink);border-color:var(--red)}
+.btn:hover,.icon-btn:hover,.ctile:hover,.opt:hover:not([disabled]){border-color:var(--gold)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline-color:var(--gold)}
+/* merk: rood zegel met penseelschrift */
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.brandseal{font-family:var(--f-brush);background:var(--seal);color:var(--seal-ink);width:46px;height:46px;border-radius:5px;display:grid;place-items:center;font-size:1.25rem;line-height:1;writing-mode:vertical-rl;letter-spacing:-.05em;transform:rotate(-4deg);box-shadow:inset 0 0 0 2px var(--seal),inset 0 0 0 3.5px var(--seal-ink)}
+.days b{color:var(--red);font-family:var(--f-display)}
+/* train-kaart als rood lakpaneel met gouden rand */
+.train{background:var(--red);color:var(--red-ink);border-radius:var(--r);position:relative;padding-block:30px;box-shadow:inset 0 0 0 1px var(--gold),inset 0 0 0 5px var(--red),inset 0 0 0 6px var(--gold)}
+.train::before,.train::after{content:"";position:absolute;left:14px;right:14px;height:10px;background:var(--meander) repeat-x;opacity:.9}
+.train::before{top:12px}.train::after{bottom:12px}
+.train .eyebrow{color:var(--gold-soft);opacity:1}
+.train .chip{border-color:color-mix(in srgb,var(--red-ink) 60%,transparent)}
+.train .chip[aria-pressed="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.train .go{background:var(--gold);color:var(--ink);border-radius:4px;font-family:var(--f-display)}
+.toggle input{accent-color:var(--gold)}
+.orderbanner{background:var(--red);color:var(--red-ink);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--gold),inset 0 0 0 4px var(--red),inset 0 0 0 5px var(--gold);padding:16px 18px}
+/* penseeltekens */
+.cat .glyph{font-family:var(--f-brush);font-weight:400;background:var(--red);color:var(--red-ink);border-radius:4px;font-size:1.6rem}
+.qchips .chip .han{font-family:var(--f-brush);font-weight:400;color:var(--red);font-size:1.15rem}
+.ctile{background:var(--surface)}
+.ctile.food{background:var(--gold-soft);border-color:color-mix(in srgb,var(--gold) 40%,transparent)}
+.emo{background:color-mix(in srgb,var(--gold-soft) 70%,var(--surface));border-radius:4px}
+.sech{display:flex;align-items:center;gap:8px}
+.sech::after{content:"";flex:1;min-width:20px;height:10px;background:var(--meander) repeat-x;opacity:.55}
+.lvl-h{background:var(--gold-soft);color:var(--ink)}
+/* stempelkaart */
+.day{border-radius:4px;border-color:var(--line)}
+.day.prac{background:var(--jade-soft)}
+.day.today{border-color:var(--red);color:var(--red)}
+.day .s{border-radius:3px;font-family:var(--f-brush);font-weight:400}
+.sealmark{font-family:var(--f-brush);font-weight:400;border-radius:3px}
+.used-b .han{font-family:var(--f-brush);font-weight:400}
+/* tabbalk als lakbalk */
+nav.tabs{background:var(--red);border-top:0;box-shadow:0 -1px 0 var(--gold)}
+nav.tabs::before{content:"";position:absolute;left:0;right:0;top:3px;height:10px;background:var(--meander) repeat-x;opacity:.5;pointer-events:none}
+nav.tabs button{color:color-mix(in srgb,var(--red-ink) 72%,transparent);padding-top:14px}
+nav.tabs button .han{font-family:var(--f-brush);font-weight:400;font-size:1.45rem}
+nav.tabs button[aria-current="page"]{color:var(--gold-soft)}
+nav.tabs button[aria-current="page"] .han{color:var(--gold)}
+/* sessie en schermvullend */
+.card{border-radius:var(--r)}
+.tag{background:var(--gold-soft);color:var(--ink);border-radius:3px}
+.tag.new{background:var(--seal);color:var(--seal-ink)}
+.playbig{background:var(--red);color:var(--red-ink);box-shadow:0 0 0 3px var(--surface),0 0 0 4px var(--gold)}
+.bar{border-radius:2px}
+.bar i{background:var(--jade)}
+.show{background:var(--surface);background-image:linear-gradient(var(--surface),var(--surface)),var(--meander);background-repeat:no-repeat,repeat-x;background-size:auto,auto}
+.show::before,.show::after{content:"";position:fixed;left:0;right:0;height:10px;background:var(--meander) repeat-x}
+.show::before{top:env(safe-area-inset-top,0px)}.show::after{bottom:env(safe-area-inset-bottom,0px)}
+.show .zh{color:var(--ink)}
+.obar{border-top:2px solid var(--gold)}
+.sheet{border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--gold)}
+.toast{border-radius:4px}
 </style>
 
 <div id="app" class="wrap"></div>
@@ -1164,7 +1253,7 @@ function renderHome(app){
   const totalUses=S.uses.length;
 
   const head=h('div',{class:'top'},
-    h('div',null,h('div',{class:'eyebrow'},'B&C Go China · 中文'),
+    h('div',null,h('div',{class:'brand'},h('span',{class:'brandseal','aria-hidden':'true'},'中国'),h('span',{class:'eyebrow'},'B&C Go China')),
       h('div',{class:'days'},h('b',{class:'num'},dl),h('h1',null,dl===1?'dag te gaan':'dagen te gaan')),
       h('p',{class:'muted small'},'Reis tot '+fmtDate(S.tripEnd)+'. Elke dag een beetje beter.')),
     h('div',{class:'sync',id:'sync'}));
