@@ -14,7 +14,8 @@
 <title>B&amp;C Go China</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;500;700&family=ZCOOL+XiaoWei&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap&text=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789%20.%2C%3A%3B%21%3F%27%E2%80%99%E2%80%98%22%E2%80%9C%E2%80%9D%28%29-%E2%80%93%E2%80%94%26%2F%2B%25%E2%82%AC%C2%A5%C2%B7%E2%80%A6%C3%97%23%40%2A_%C3%A9%C3%AB%C3%A8%C3%AA%C3%AF%C3%AD%C3%B6%C3%B3%C3%BC%C3%BA%C3%A0%C3%A1%C3%A4%C3%A2%C3%A7%C3%B1%C3%89">
 <style>:root{padding-top:env(safe-area-inset-top,0px);color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}</style>
 </head>
 <body>
@@ -196,6 +197,40 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .oprev{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:6px;max-height:42vh;overflow-y:auto}
 .ozh{font-size:1.35rem;line-height:1.4}
 
+/* 中文模式 en vertalen */
+.btn.gold{background:linear-gradient(180deg,#E9CD86,#C9A04E);color:#2A1A10;border-color:#B4893A}
+.btn.gold:hover{border-color:#9F1D17}
+.zhswitch{font-size:1rem;padding:11px 16px}
+.zhhead{display:flex;flex-direction:column;gap:6px}
+.zhhead h1{font-family:"Noto Serif SC",serif;font-weight:700!important;font-size:1.7rem}
+.exitbig{flex:none;flex-direction:row;padding:10px 14px;font-size:.95rem;line-height:1.15;text-align:left}
+.exitbig > :first-child{font-size:1.6rem}
+.zsearch{font-size:1.15rem;padding:14px 16px}
+.ztiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ztile{border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);background:var(--surface);border-radius:var(--r);padding:16px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.ztile:hover{border-color:var(--gold)}
+.ztile.tool{background:var(--gold-soft)}
+.ztile .ze{font-size:2.3rem;line-height:1}
+.ztile .zl{font-family:"Noto Serif SC",serif;font-weight:700;font-size:1.05rem;text-align:center}
+.zhrow{grid-template-columns:minmax(0,1fr) auto;padding:0 10px 0 0}
+.zhrow .tap{border:0;background:none;text-align:left;padding:12px 14px;display:flex;align-items:center;gap:14px;min-width:0;width:100%}
+.zhbig{font-size:1.45rem;line-height:1.3;font-weight:500}
+.nlbig{font-family:var(--f-display);font-size:clamp(1.9rem,8vw,3.2rem);line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.panel .nlbig{text-align:left;font-size:1.8rem}
+.zhsmall{font-size:1.3rem;color:var(--muted)}
+.tzh{font-size:1.7rem;line-height:1.4}
+.tin{font-size:1.1rem;min-height:96px;resize:vertical}
+.translator{display:flex;flex-direction:column;gap:12px}
+.translator > .btn{align-self:flex-start}
+.numdisp{font-family:"Noto Serif SC",serif;font-size:2.6rem;text-align:right;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:8px 16px;font-variant-numeric:tabular-nums}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kp-b{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);font-size:1.7rem;padding:12px 0;font-family:"Noto Serif SC",serif}
+.kp-b:active{background:var(--gold-soft)}
+.numout{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+
+html[lang="zh-CN"] .eyebrow,html[lang="zh-CN"] h2,html[lang="zh-CN"] .btn,html[lang="zh-CN"] nav.tabs button{letter-spacing:0}
+.exitbig{font-size:.85rem}
+a.btn{color:var(--ink);text-decoration:none}
 /* session */
 .sess-top{display:flex;align-items:center;gap:12px}
 .sess-top .bar{flex:1}
@@ -1195,11 +1230,12 @@ function renderBook(app){
   const search=h('input',{class:'search',id:'bsearch',type:'search',enterkeyhint:'search',autocomplete:'off',placeholder:'Zoek: toilet, rekening, koorts, duoshao…',value:book.q,oninput:e=>{book.q=e.target.value;paintBookBody()}});
   const jumps=h('div',{class:'qchips',id:'bjumps'},
     h('button',{class:'chip ord',onclick:openOrder},'🥢 Bestelkaart'),
+    h('button',{class:'chip',onclick:openTranslate},'✍️ Typ & vertaal'),
     h('button',{class:'chip',onclick:()=>jump('sec-fav')},'⭐ Favorieten'),
     h('button',{class:'chip',onclick:()=>jump('sec-freq')},'🔥 Veelgebruikt'),
     ...PBC.map(c=>h('button',{class:'chip',onclick:()=>jump('sec-'+c.id)},c.e+' '+c.s)));
   const head=h('div',{class:'bookhead'},
-    h('div',{class:'row between'},h('div',null,h('div',{class:'eyebrow'},'Zinnenboek · 书'),h('h1',{style:'font-size:1.5rem'},PHRASES.length+' zinnen en woorden')),offlineBtn()),
+    h('div',{class:'row between'},h('div',null,h('div',{class:'eyebrow'},'Zinnenboek · 书'),h('h1',{style:'font-size:1.5rem'},PHRASES.length+' zinnen en woorden')),h('div',{class:'row',style:'flex-wrap:nowrap'},offlineBtn(),h('button',{class:'btn gold',onclick:enterZh,'aria-label':'Wissel naar Chinees voor een local'},'🔄 中文'))),
     search,jumps);
   app.replaceChildren(head,h('div',{id:'bbody',style:'display:flex;flex-direction:column;gap:18px'}));paintBookBody()}
 function jump(id){book.q='';const s=$('#bsearch');if(s)s.value='';paintBookBody();const el=document.getElementById(id);if(el){const y=el.getBoundingClientRect().top+window.scrollY-($('.bookhead')?.offsetHeight||0)-8;window.scrollTo({top:y,behavior:'auto'})}}
@@ -1215,6 +1251,7 @@ function paintBookBody(){const body=$('#bbody');if(!body)return;
     body.replaceChildren(h('p',{class:'muted small'},r.length?r.length+' gevonden. Tik op een zin om hem groot te tonen.':'Niets gevonden. Probeer een ander Nederlands woord of pinyin zonder toontekens.'),r.length?h('div',{class:'list'},...r.map(bookRow)):'');return}
   const favs=Object.entries(pb().fav).sort((a,b)=>b[1]-a[1]).map(([k])=>PBY[k]).filter(Boolean);
   body.replaceChildren(
+    h('button',{class:'btn gold big zhswitch',style:'justify-content:center',onclick:enterZh},'🔄 Geef je telefoon aan een local · 中文 → NL'),
     catTiles(),
     section('sec-fav','⭐ Favorieten',favs,'Tik op het sterretje bij een zin om hem hier te bewaren.'),
     section('sec-freq','🔥 Veelgebruikt',frequent(),''),
@@ -1249,7 +1286,7 @@ function confirmLeave(fn){if(!sess||sess.done)return true;
     h('div',{class:'row'},h('button',{class:'btn primary',onclick:()=>{closeLayer();fn()}},'Stoppen'),h('button',{class:'btn',onclick:closeLayer},'Doorgaan')));
   $('#layer').replaceChildren(h('div',{class:'overlay',onclick:e=>{if(e.target.classList.contains('overlay'))closeLayer()}},sh));return false}
 
-function render(){renderTabs();const app=$('#app');
+function render(){const app=$('#app');if(ZH.on){renderZhTabs();return renderZh(app)}renderTabs();
   if(sess)return renderSession(app);
   if(view==='home')return renderHome(app);
   if(view==='sit')return catView?renderCat(app,catView):renderSits(app);
@@ -1325,7 +1362,7 @@ function renderHome(app){
     h('label',{for:'autop'},'Uitspraak automatisch afspelen',h('input',{type:'checkbox',id:'autop',checked:S.autoplay?true:null,onchange:e=>{S.autoplay=e.target.checked;commit()}})),
     h('p',{class:'muted small'},audioOK()?'Uitspraak via de Chinese stem van je apparaat.':'Op dit apparaat is (nog) geen Chinese stem gevonden. Op iPhone: Instellingen › Toegankelijkheid › Gesproken materiaal › Stemmen › Chinees.')));
 
-  const qs=h('form',{class:'qs',role:'search',onsubmit:e=>{e.preventDefault();book.q=$('#hsearch').value;setView('book')}},h('input',{class:'search',id:'hsearch',type:'search',enterkeyhint:'search',placeholder:'Snel een zin zoeken in het zinnenboek…'}),h('button',{class:'btn primary',type:'submit'},'Zoek'),h('button',{class:'btn',type:'button',onclick:openOrder,'aria-label':'Bestelkaart'},'🥢'));
+  const qs=h('form',{class:'qs',role:'search',onsubmit:e=>{e.preventDefault();book.q=$('#hsearch').value;setView('book')}},h('input',{class:'search',id:'hsearch',type:'search',enterkeyhint:'search',placeholder:'Snel een zin zoeken in het zinnenboek…'}),h('button',{class:'btn primary',type:'submit'},'Zoek'),h('button',{class:'btn',type:'button',onclick:openOrder,'aria-label':'Bestelkaart'},'🥢'),h('button',{class:'btn gold',type:'button',onclick:enterZh,'aria-label':'Chinese modus voor een local'},'🔄 中文'));
   app.replaceChildren(...[head,qs,train,quick,todayP,prog,tryP,logP,settings].filter(Boolean));paintSync()}
 function suggestUse(n){const now=Date.now();return ITEMS.filter(i=>{const p=peek(i.id);return p&&p.s>0}).map(i=>{const p=peek(i.id);return{i,s:i.u*3+(p.b>=2?4:0)-(p.u||0)*3-(p.lu&&now-p.lu<D?10:0)+(i.l===1?3:0)}}).sort((a,b)=>b.s-a.s).slice(0,n).map(x=>x.i).concat(ITEMS.filter(i=>!peek(i.id)&&i.l===1)).slice(0,n)}
 const MON=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
@@ -1354,6 +1391,7 @@ function showBig(it){const key=it.key||it.zh;const learnId=it.learn||(BYID[it.id
     h('button',{class:'btn',onclick:()=>txt.classList.toggle('flipped')},icon('flip'),'Draai om'),
     star,
     learnId?h('button',{class:'btn seal',onclick:()=>{close();askUse(BYID[learnId])}},'Gebruikt'):null,
+    h('button',{class:'btn gold',onclick:()=>{close();enterZh()}},'🔄 Laat antwoorden · 请回答'),
     h('button',{class:'btn',onclick:close},icon('x'),'Sluiten')));
   $('#layer').replaceChildren(el);const c=el.querySelector('.btn:last-child');if(c)c.focus({preventScroll:true})}
 function askUse(it){const sh=h('div',{class:'sheet',role:'dialog','aria-label':'Gebruikt in China'},
@@ -1451,6 +1489,153 @@ function renderSummary(app){
     h('section',{class:'panel'},h('div',null,h('h3',null,'Nu in het echt proberen'),h('p',{class:'muted small'},'Gebruik er vandaag één bij een local en tik op het stempel. Dat levert 15 punten op.')),
       h('div',{class:'list'},...ids.slice(0,6).map(phraseRow))),
     h('div',{class:'row'},h('button',{class:'btn primary big',onclick:()=>{const m=sess.mins,o=sess.opts;sess=null;startTrain(m,null,o)}},'Nog een ronde'),h('button',{class:'btn big',onclick:()=>{sess=null;setView('home')}},'Naar vandaag')))}
+
+// ---------- 中文模式: tweerichtingscommunicatie ----------
+const LCATS=[
+ {id:'ans',zh:'常用回答',e:'💬'},
+ {id:'ask',zh:'问问题',e:'❓'},
+ {id:'food',zh:'餐厅点菜',e:'🍜'},
+ {id:'dir',zh:'指路',e:'🧭'},
+ {id:'go',zh:'交通出行',e:'🚕'},
+ {id:'stay',zh:'住宿',e:'🏨'},
+ {id:'buy',zh:'购物付款',e:'💳'},
+ {id:'help',zh:'健康与紧急',e:'🆘'},
+ {id:'chat',zh:'聊天交朋友',e:'😊'},
+];
+// [categorie, Chinees, Nederlands, emoji]
+const LOC_RAW=[
+['ans','好的','Oké','👌'],['ans','可以','Dat kan / dat mag','✅'],['ans','不可以','Dat mag niet','🙅'],['ans','有','Ja, dat hebben we','✅'],['ans','没有','Nee, dat hebben we niet','❌'],
+['ans','对','Klopt, ja','✅'],['ans','不对','Dat klopt niet','❌'],['ans','卖完了','Het is uitverkocht','🈵'],['ans','请等一下','Een moment, alstublieft','✋'],['ans','马上来','Komt eraan!','⏱️'],
+['ans','不客气','Graag gedaan','😊'],['ans','没关系','Geen probleem','🙂'],['ans','欢迎！','Welkom!','🙌'],['ans','我不知道','Ik weet het niet','🤷'],['ans','我不会说英语','Ik spreek geen Engels','🤐'],
+['ans','我听不懂','Ik begrijp u niet','👂❓'],['ans','请再说一遍','Kunt u het herhalen?','🔁'],['ans','我帮你问一下','Ik vraag het even voor u','🙋'],['ans','稍等，我查一下','Een momentje, ik zoek het op','🔍'],
+['ans','是的，就是这里','Ja, het is hier','📍'],['ans','已经关门了','We zijn al dicht','🕘'],['ans','明天再来吧','Kom morgen terug','📅'],
+['ask','你们需要什么？','Wat heeft u nodig?','🤔'],['ask','我能帮你吗？','Kan ik u helpen?','🙋'],['ask','你们要去哪里？','Waar wilt u naartoe?','📍'],['ask','你们从哪里来？','Waar komt u vandaan?','🌍'],
+['ask','你们几个人？','Met hoeveel personen bent u?','👥'],['ask','你们在中国玩几天？','Hoeveel dagen bent u in China?','📆'],['ask','你是第一次来中国吗？','Is dit uw eerste keer in China?','🇨🇳'],
+['ask','喜欢中国吗？','Vindt u China leuk?','😊'],['ask','你们住在哪里？','Waar verblijft u?','🏨'],['ask','你有微信吗？','Heeft u WeChat?','💬'],['ask','你会用支付宝吗？','Kunt u Alipay gebruiken?','📱'],['ask','你的手机号码是多少？','Wat is uw telefoonnummer?','📞'],
+['food','几位？','Met hoeveel personen?','👥'],['food','这边请','Deze kant op, alstublieft','👉'],['food','想吃什么？','Wat wilt u eten?','🍽️'],['food','要喝什么？','Wat wilt u drinken?','🥤'],
+['food','要辣吗？','Wilt u het pittig?','🌶️❓'],['food','能吃辣吗？','Kunt u tegen pittig eten?','🌶️'],['food','在这儿吃还是带走？','Hier opeten of meenemen?','🥡'],['food','还要别的吗？','Wilt u nog iets anders?','➕'],
+['food','这个很好吃','Dit is erg lekker','👍'],['food','这是我们的招牌菜','Dit is onze specialiteit','⭐'],['food','这个很辣','Dit is erg pittig','🌶️🌶️'],['food','这个不辣','Dit is niet pittig','🚫🌶️'],
+['food','这里面有猪肉','Hier zit varkensvlees in','🐷'],['food','这里面有肉','Hier zit vlees in','🥩'],['food','这是素的','Dit is vegetarisch','🥬'],['food','有骨头，小心','Er zitten botjes in, voorzichtig','🦴'],
+['food','要等二十分钟','U moet twintig minuten wachten','⏳'],['food','请扫码点餐','Bestel door de QR-code te scannen','📱'],['food','请先付款','Eerst betalen, alstublieft','💳'],['food','米饭自己盛','De rijst schept u zelf op','🍚'],
+['food','吃得惯吗？','Smaakt het u?','😋'],['food','吃好了吗？','Bent u klaar met eten?','😌'],
+['dir','一直往前走','Loop rechtdoor','⬆️'],['dir','往左拐','Ga linksaf','↩️'],['dir','往右拐','Ga rechtsaf','↪️'],['dir','在那边','Het is daar','👉'],['dir','在对面','Het is aan de overkant','↔️'],
+['dir','就在这里','Het is hier','📍'],['dir','很近','Het is heel dichtbij','📍'],['dir','很远','Het is ver','📏'],['dir','走路五分钟','Vijf minuten lopen','🚶'],['dir','太远了，打车吧','Te ver om te lopen, neem een taxi','🚕'],
+['dir','到红绿灯往左拐','Bij het verkeerslicht linksaf','🚦'],['dir','过马路','Steek de straat over','🚸'],['dir','上楼','Naar boven','⬆️'],['dir','下楼','Naar beneden','⬇️'],['dir','跟我来','Loop maar met mij mee','🙋'],['dir','我带你去','Ik breng u erheen','🤝'],
+['go','坐地铁','Neem de metro','🚇'],['go','坐公交车','Neem de bus','🚌'],['go','坐出租车','Neem een taxi','🚕'],['go','在这里下车','Hier uitstappen','🚪'],['go','下一站下车','Bij de volgende halte uitstappen','⏭️'],
+['go','要换车','U moet overstappen','🔄'],['go','车已经走了','De bus/trein is al vertrokken','💨'],['go','去哪里？','Waar gaat u heen?','📍'],['go','到了','We zijn er','🏁'],['go','堵车了','Er staat file','🚗'],
+['go','请系好安全带','Doe uw gordel om, alstublieft','💺'],['go','这里不能停车','Hier kan ik niet stoppen','🚫'],['go','前面停可以吗？','Is stoppen iets verderop goed?','🛑'],['go','请出示车票','Uw kaartje, alstublieft','🎫'],
+['stay','请出示护照','Uw paspoort, alstublieft','🛂'],['stay','有预订吗？','Heeft u gereserveerd?','📋'],['stay','住几晚？','Hoeveel nachten?','🌙'],['stay','需要押金','Er is een borg nodig','🔐'],
+['stay','早餐七点到九点','Ontbijt is van 7 tot 9 uur','🍳'],['stay','十二点以前退房','Uitchecken vóór 12 uur','🕛'],['stay','WiFi密码在这里','Het wifi-wachtwoord staat hier','📶'],['stay','没有空房间了','Er zijn geen kamers meer vrij','🛏️'],
+['stay','这里不能接待外国人','Wij mogen helaas geen buitenlanders ontvangen','🚫'],['stay','行李可以放这里','U kunt uw bagage hier laten','🧳'],['stay','电梯在那边','De lift is daar','🛗'],
+['buy','不能再便宜了','Goedkoper kan niet','🚫'],['buy','可以便宜一点','Het kan iets goedkoper','🤝'],['buy','扫这个码','Scan deze code','📱'],['buy','我扫你','Ik scan uw code','📷'],['buy','只收现金','Alleen contant geld','💵'],
+['buy','不收现金','Geen contant geld','🚫💵'],['buy','付好了吗？','Heeft u betaald?','❓'],['buy','没付成功','De betaling is niet gelukt','❌'],['buy','要袋子吗？','Wilt u een tasje?','🛍️'],['buy','只有这个颜色','Alleen deze kleur','🎨'],['buy','可以试','U mag het passen','👕'],
+['help','你没事吧？','Gaat het met u?','🤕'],['help','你哪里不舒服？','Waar heeft u last van?','🤒'],['help','我帮你叫救护车','Ik bel een ambulance voor u','🚑'],['help','我帮你报警','Ik bel de politie voor u','🚓'],
+['help','医院在那边','Het ziekenhuis is daar','🏥'],['help','药店在那边','De apotheek is daar','💊'],['help','这个药一天吃三次','Neem dit medicijn drie keer per dag','💊'],['help','饭后吃','Na het eten innemen','🍽️'],
+['help','小心！','Pas op!','⚠️'],['help','别担心','Maak u geen zorgen','🤗'],['help','这里很安全','Het is hier veilig','🛡️'],
+['chat','你好！','Hallo!','👋'],['chat','欢迎来中国！','Welkom in China!','🇨🇳'],['chat','你的中文很好！','Uw Chinees is goed!','👍'],['chat','我们一起拍照吧','Zullen we samen op de foto?','🤳'],
+['chat','加个微信吧','Zullen we WeChat toevoegen?','💬'],['chat','祝你们玩得开心！','Veel plezier!','🎉'],['chat','一路平安！','Goede reis!','✈️'],['chat','再见！','Tot ziens!','👋'],['chat','谢谢你们！','Dank jullie wel!','🙏'],
+['chat','荷兰很漂亮','Nederland is heel mooi','🌷'],['chat','我很想去荷兰','Ik wil graag eens naar Nederland','❤️'],['chat','你们是做什么工作的？','Wat voor werk doen jullie?','💼'],['chat','中国菜好吃吗？','Is het Chinese eten lekker?','😋'],
+];
+const LOC=LOC_RAW.map(([c,zh,nl,e])=>({c,zh,nl,e,key:'L:'+zh}));
+const PBC_ZH={eten:'点菜',vragen:'菜里有什么',vlees:'肉类',zee:'鱼和海鲜',groente:'蔬菜豆腐鸡蛋',rijst:'米饭面条',bereiding:'做法口味',drank:'饮料',vervoer:'交通',betalen:'付款',hotel:'住宿',weg:'问路',winkel:'购物',dorp:'乡村',hulp:'紧急情况',gezond:'健康',borden:'标志',tijd:'数字时间',sociaal:'聊天',begrip:'沟通'};
+const UNITS=[['yuan','💰','价格','一共 {n} 元','Totaal: ¥ {n}  ({n} yuan)'],['min','⏱️','分钟','{n} 分钟','{n} minuten'],['hour','⏳','小时','{n} 个小时','{n} uur'],['clock','🕐','几点','{n} 点','Om {n} uur'],
+ ['ppl','👥','人数','{n} 个人','{n} personen'],['day','📅','天数','{n} 天','{n} dagen'],['km','📏','公里','{n} 公里','{n} kilometer'],['floor','🛗','楼层','{n} 楼','{n}e verdieping'],['line','🚇','地铁线','{n} 号线','Metrolijn {n}'],['room','🚪','房间号','{n} 号房间','Kamer {n}']];
+let ZH={on:false,tab:'home',cat:null,q:''};
+function enterZh(){if(sess&&!sess.done)return;sess=null;ZH={on:true,tab:'home',cat:null,q:''};closeLayer();document.querySelectorAll('.builder').forEach(b=>b.remove());document.documentElement.lang='zh-CN';render();window.scrollTo(0,0)}
+function exitZh(){ZH.on=false;document.documentElement.lang='nl';closeLayer();view='book';catView=null;render();window.scrollTo(0,0)}
+function renderZhTabs(){const tabs=[['home','句','常用句子'],['type','译','输入翻译'],['num','数','数字价格']];
+  $('#tabs').replaceChildren(...tabs.map(([v,g,l])=>h('button',{'aria-current':ZH.tab===v?'page':null,onclick:()=>{ZH.tab=v;ZH.cat=null;render();window.scrollTo(0,0)}},h('span',{class:'han'},g),l)),
+    h('button',{class:'goldtab',onclick:exitZh},h('span',{class:'han'},'荷'),'Nederlands'))}
+function zhRow(p){return h('div',{class:'ph zhrow'},
+  h('button',{class:'tap','aria-label':p.zh,onclick:()=>showNl(p)},h('span',{class:'emo'+(gcount(p.e||'💬')>1?' two':''),'aria-hidden':'true'},p.e||emoOf(p)),h('span',{class:'han zhbig'},p.zh)),
+  h('div',{class:'tools'},h('button',{class:'icon-btn','aria-label':'朗读',onclick:()=>say(p)},icon('play'))))}
+function showNl(p){const el=h('div',{class:'show',role:'dialog','aria-modal':'true','aria-label':'Nederlands'},
+  h('div',{class:'showtxt'},p.e?h('div',{class:'bigemo','aria-hidden':'true'},p.e):null,
+    h('div',{class:'eyebrow'},'荷兰语 · Nederlands'),h('div',{class:'nlbig'},p.nl),
+    h('div',{class:'han zhsmall'},p.zh)),
+  h('div',{class:'row',style:'justify-content:center'},
+    h('button',{class:'btn primary',onclick:()=>say(p)},icon('play'),'朗读中文'),
+    h('button',{class:'btn gold',onclick:exitZh},'↩️ Antwoorden in het Nederlands'),
+    h('button',{class:'btn',onclick:closeLayer},icon('x'),'关闭')));
+  $('#layer').replaceChildren(el)}
+const hanSet=s=>new Set([...s].filter(c=>/[一-鿿]/.test(c)));
+function zhMatches(t,n=6){const q=hanSet(t);if(!q.size)return[];const pool=[...LOC,...PHRASES];
+  return pool.map(p=>{const ps=hanSet(p.zh);let ov=0;q.forEach(c=>{if(ps.has(c))ov++});const s=p.zh.includes(t)?100:(ov/Math.max(q.size,1))*50+(ov/Math.max(ps.size,1))*30;return[s,ov,p]})
+    .filter(x=>x[0]>=100||x[1]>=2||(x[1]>=1&&q.size<=2)).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[2])}
+function renderZh(app){
+  const head=h('div',{class:'zhhead'},
+    h('div',{class:'row between',style:'flex-wrap:nowrap;align-items:flex-start'},
+      h('div',null,h('div',{class:'brand'},h('span',{class:'brandseal','aria-hidden':'true'},'中国'),h('span',{class:'eyebrow'},'B&C Go China · 中文')),
+        h('h1',null,'和荷兰朋友聊天'),h('p',{class:'muted'},'点一句话，荷兰朋友马上就能看懂。')),
+      h('button',{class:'btn gold exitbig',onclick:exitZh},'🇳🇱',h('span',null,'Terug naar',h('br'),'Nederlands'))));
+  let body;
+  if(ZH.tab==='type')body=[h('h2',null,'✍️ 输入中文，翻译成荷兰语'),translator('zh')];
+  else if(ZH.tab==='num')body=[numTool()];
+  else if(ZH.cat){const isL=ZH.cat.startsWith('L:');const id=ZH.cat.slice(2);
+    const list=isL?LOC.filter(p=>p.c===id):PHRASES.filter(p=>p.c===id);const c=isL?LCATS.find(x=>x.id===id):{e:PBCBY[id].e,zh:PBC_ZH[id]};
+    body=[h('div',{class:'row'},h('button',{class:'btn big',onclick:()=>{ZH.cat=null;render();window.scrollTo(0,0)}},icon('back'),'返回'),h('h2',null,c.e+'  '+c.zh)),
+      h('div',{class:'list'},...list.map(zhRow))]}
+  else{
+    const res=h('div',{id:'zres',style:'display:flex;flex-direction:column;gap:14px'});
+    const paint=()=>{const q=ZH.q.trim();
+      if(q){const r=zhMatches(q,30);res.replaceChildren(r.length?h('div',{class:'list'},...r.map(zhRow)):h('p',{class:'muted'},'没有找到。可以试试“输入翻译”。'),h('button',{class:'btn primary big',onclick:()=>{ZH.tab='type';render();setTimeout(()=>{const t=$('#tin-zh');if(t){t.value=q}},0)}},'✍️ 翻译“'+q+'”'));return}
+      res.replaceChildren(
+        h('div',{class:'ztiles'},...LCATS.map(c=>h('button',{class:'ztile',onclick:()=>{ZH.cat='L:'+c.id;render();window.scrollTo(0,0)}},h('span',{class:'ze'},c.e),h('span',{class:'zl'},c.zh))),
+          h('button',{class:'ztile tool',onclick:()=>{ZH.tab='type';render()}},h('span',{class:'ze'},'✍️'),h('span',{class:'zl'},'输入翻译')),
+          h('button',{class:'ztile tool',onclick:()=>{ZH.tab='num';render()}},h('span',{class:'ze'},'🔢'),h('span',{class:'zl'},'数字价格'))),
+        h('h2',null,'💬 常用回答'),h('div',{class:'list'},...LOC.filter(p=>p.c==='ans').slice(0,8).map(zhRow)),
+        h('h2',null,'📚 更多句子'),
+        h('div',{class:'ctiles'},...PBC.map(c=>h('button',{class:'ctile'+(c.food?' food':''),onclick:()=>{ZH.cat='P:'+c.id;render();window.scrollTo(0,0)}},h('span',{class:'ce'},c.e),h('span',{class:'cl han'},PBC_ZH[c.id])))))};
+    const search=h('input',{class:'search zsearch',id:'zsearch',type:'search',enterkeyhint:'search',autocomplete:'off',placeholder:'🔍 搜索句子，例如：多少钱',value:ZH.q,oninput:e=>{ZH.q=e.target.value;paint()}});
+    body=[search,res];paint()}
+  app.replaceChildren(head,...body)}
+function numTool(){let n='';let unit='yuan';
+  const disp=h('div',{class:'numdisp'});const out=h('div',{class:'numout'});
+  const unitsEl=h('div',{class:'tiles'});
+  function paint(){const u=UNITS.find(x=>x[0]===unit);disp.textContent=n||'0';
+    unitsEl.replaceChildren(...UNITS.map(x=>h('button',{class:'tile'+(x[0]===unit?' on':''),'aria-pressed':String(x[0]===unit),onclick:()=>{unit=x[0];paint()}},h('span',{class:'te'},x[1]),h('span',{class:'tl han'},x[2]))));
+    if(!n){out.replaceChildren(h('p',{class:'muted'},'输入数字，荷兰朋友会看到荷兰语。'));return}
+    const p={zh:u[3].replace(/\{n\}/g,n),nl:u[4].replace(/\{n\}/g,n),e:u[1]};
+    out.replaceChildren(h('div',{class:'eyebrow'},'荷兰语 · Nederlands'),h('div',{class:'nlbig'},p.nl),h('div',{class:'han muted'},p.zh),
+      h('button',{class:'btn primary big',onclick:()=>showNl(p)},icon('show'),'给荷兰朋友看'))}
+  const key=k=>h('button',{class:'kp-b',onclick:()=>{if(k==='⌫')n=n.slice(0,-1);else if(k==='.'){if(unit==='yuan'&&!n.includes('.'))n=(n||'0')+'.'}else if(n.length<7)n=(n==='0'?'':n)+k;paint()}},k);
+  const pad=h('div',{class:'kp'},...['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(key));
+  paint();
+  return h('div',{style:'display:flex;flex-direction:column;gap:14px'},h('h2',null,'🔢 数字和价格'),h('p',{class:'muted'},'先选种类，再输入数字。'),unitsEl,disp,h('div',{class:'panel'},out),pad)}
+
+// ---------- Vertalen (typen) ----------
+let SAMPLE=null;if(window.claude&&window.claude.use){claude.use('sample').then(s=>{SAMPLE=s}).catch(()=>{})}
+function decodeEnt(s){const d=document.createElement('textarea');d.innerHTML=s;return d.value}
+async function translateText(t,from){const to=from==='zh'?'Dutch (Nederlands)':'Simplified Chinese (简体中文)';
+  if(SAMPLE){try{const r=await SAMPLE('Translate the following text into natural, polite '+to+', as used in a conversation between a Dutch traveller and a local in China. Reply with only the translation, nothing else.\n\nText:\n'+t,{modelTier:'quick',cache:false});const o=(r&&r.text||'').trim();if(o)return o}catch(e){}}
+  try{const ctrl=new AbortController();const tm=setTimeout(()=>ctrl.abort(),9000);
+    const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(t.slice(0,480))+'&langpair='+encodeURIComponent(from==='zh'?'zh-CN|nl':'nl|zh-CN'),{signal:ctrl.signal});clearTimeout(tm);
+    const j=await r.json();const o=j&&j.responseData&&j.responseData.translatedText;if(o&&!/MYMEMORY|QUERY LENGTH|INVALID|LIMIT/i.test(o))return decodeEnt(o).trim()}catch(e){}
+  return null}
+function extLinks(t,from){const zh=from==='zh',q=encodeURIComponent(t);
+  return h('div',{class:'row'},
+    h('a',{class:'btn',href:'https://translate.google.com/?sl='+(zh?'zh-CN':'nl')+'&tl='+(zh?'nl':'zh-CN')+'&text='+q+'&op=translate',target:'_blank',rel:'noopener'},'Google Translate'),
+    h('a',{class:'btn',href:'https://cn.bing.com/translator?from='+(zh?'zh-Hans':'nl')+'&to='+(zh?'nl':'zh-Hans')+'&text='+q,target:'_blank',rel:'noopener'},'Bing 翻译'))}
+function translator(from){const zh=from==='zh';
+  const ta=h('textarea',{class:'search tin',id:'tin-'+from,rows:'3',placeholder:zh?'在这里输入中文…':'Typ hier in het Nederlands…'});
+  const out=h('div',{style:'display:flex;flex-direction:column;gap:12px'});
+  async function run(){const t=ta.value.trim();if(!t){ta.focus();return}
+    out.replaceChildren(h('p',{class:'muted'},zh?'正在翻译…':'Bezig met vertalen…'));
+    const r=await translateText(t,from);const m=zh?zhMatches(t,5):searchPhrases(t).slice(0,5);const parts=[];
+    if(r){parts.push(h('div',{class:'panel'},
+      zh?[h('div',{class:'eyebrow'},'荷兰语 · Nederlands'),h('div',{class:'nlbig'},r)]:[h('div',{class:'eyebrow'},'中文 · Chinees'),h('div',{class:'han tzh'},r)],
+      h('div',{class:'row'},zh?h('button',{class:'btn primary big',onclick:()=>showNl({zh:t,nl:r,e:'✍️'})},icon('show'),'给荷兰朋友看'):
+        [h('button',{class:'btn primary',onclick:()=>showBig({zh:r,py:'',nl:t,e:'✍️'})},icon('show'),'Toon groot'),h('button',{class:'btn',onclick:()=>say({zh:r})},icon('play'),'Laat horen')]),
+      h('p',{class:'muted small'},zh?'机器翻译，可能不完全准确。':'Automatische vertaling, kan onnauwkeurig zijn.')))}
+    else parts.push(h('div',{class:'fb bad'},h('strong',null,zh?'现在无法翻译（可能没有网络）。':'Vertalen lukt nu niet (waarschijnlijk geen internet).'),h('span',null,zh?'请看下面的相似句子，或者打开翻译网站：':'Bekijk de vergelijkbare zinnen hieronder of open een vertaalsite:'),extLinks(t,from)));
+    if(m.length)parts.push(h('h3',null,zh?'句子库里的相似句子':'Vergelijkbare zinnen uit het zinnenboek'),h('div',{class:'list'},...m.map(p=>zh?zhRow(p):bookRow(p))));
+    out.replaceChildren(...parts)}
+  return h('div',{class:'translator'},ta,h('button',{class:'btn primary big',onclick:run},zh?'翻译成荷兰语':'Vertaal naar Chinees'),out)}
+function openTranslate(){const layer=h('div',{class:'builder',role:'dialog','aria-modal':'true','aria-label':'Typ en vertaal'});
+  const close=()=>layer.remove();
+  layer.append(h('div',{class:'bwrap'},h('div',{class:'row between'},h('div',null,h('div',{class:'eyebrow'},'Vertalen · 翻译'),h('h1',{style:'font-size:1.5rem'},'✍️ Typ en vertaal')),h('button',{class:'icon-btn','aria-label':'Sluiten',onclick:close},icon('x'))),
+    h('p',{class:'muted'},'Typ een Nederlandse zin. Je krijgt de Chinese vertaling om te laten zien of af te spelen.'),translator('nl')));
+  document.body.append(layer);setTimeout(()=>{const t=$('#tin-nl');if(t)t.focus()},50)}
 
 document.addEventListener('keydown',e=>{if(!sess||sess.done||$('#layer').children.length)return;
   if(/^[1-4]$/.test(e.key)){const b=document.querySelectorAll('.opt')[Number(e.key)-1];if(b&&!b.disabled)b.click()}
