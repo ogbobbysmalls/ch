@@ -13,7 +13,7 @@
 <title>B&amp;C Go China</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Ma+Shan+Zheng&family=Noto+Serif:wght@600;700&family=Noto+Serif+SC:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap">
 <style>:root{padding-top:env(safe-area-inset-top,0px);color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}</style>
 </head>
 <body>
@@ -251,7 +251,8 @@ nav.tabs button[aria-current="page"]{color:var(--jade)}
   --seal:#B3261C; --seal-ink:#FFF6E4; --seal-soft:#F4D9CF;
   --warn:#94660A; --warn-soft:#F0E0BA;
   --red:#9F1D17; --red-ink:#FCEFD2; --gold:#B4893A; --gold-soft:#ECDDB5;
-  --f-display:"Noto Serif SC","Noto Serif","Songti SC",serif;
+  --f-display:"LXGW WenKai TC","Noto Serif SC","Kaiti SC","STKaiti",serif;
+  --f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei","Heiti SC",system-ui,sans-serif;
   --f-brush:"Ma Shan Zheng","Noto Serif SC","Kaiti SC","STKaiti",serif;
   --r:6px;
   --meander:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10' viewBox='0 0 20 10'%3E%3Cpath d='M0 9.5H9.5V.5H2.5V7H7V3H5' fill='none' stroke='%23B4893A' stroke-width='1.2'/%3E%3Cpath d='M9.5 9.5H20' fill='none' stroke='%23B4893A' stroke-width='1.2'/%3E%3C/svg%3E");
@@ -270,6 +271,9 @@ nav.tabs button[aria-current="page"]{color:var(--jade)}
   --red:#C4362A; --red-ink:#FFF1D6; --gold:#D6B067; --gold-soft:#3B2F1B; color-scheme:dark}
 body{background:var(--paper);background-image:radial-gradient(ellipse at 20% 0%,color-mix(in srgb,var(--gold) 10%,transparent),transparent 60%),radial-gradient(ellipse at 100% 100%,color-mix(in srgb,var(--red) 6%,transparent),transparent 55%);background-attachment:fixed}
 h1,h2,h3{font-family:var(--f-display);font-weight:700;letter-spacing:0}
+.days b,.stat3 b{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700}
+.btn,.chip,.opt,.search,nav.tabs button,.tag{font-family:var(--f-body)}
+.prompt-nl,.nlb,.train .go,.orderbanner strong{font-family:var(--f-display);font-weight:700}
 .eyebrow{color:var(--gold);letter-spacing:.14em}
 .py{color:var(--jade)}
 /* omkaderde panelen, zoals een schildering met passe-partout */

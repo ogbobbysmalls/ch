@@ -1,5 +1,5 @@
 // B&C Go China offline: bewaart de app en lettertypen op je telefoon.
-const CACHE = 'bc-go-china-v5';
+const CACHE = 'bc-go-china-v6';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
