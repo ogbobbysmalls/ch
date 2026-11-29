@@ -252,6 +252,11 @@ input,textarea,select{font-size:16px}
 .qt{display:flex;flex-direction:column;min-width:0}
 .qnl{font-family:var(--f-display);font-size:.98rem;line-height:1.2}
 .qzh{font-size:.9rem;color:var(--muted)}
+/* compactere menubalk */
+nav.tabs{padding-bottom:max(2px,calc(env(safe-area-inset-bottom,0px) - 18px))}
+nav.tabs button{padding:11px 4px 5px;gap:0}
+nav.tabs button .han{font-size:1.3rem;line-height:1.15}
+nav.tabs::before{top:2px;height:8px;background-size:auto 8px}
 /* session */
 .sess-top{display:flex;align-items:center;gap:12px}
 .sess-top .bar{flex:1}
