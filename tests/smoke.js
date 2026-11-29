@@ -9,7 +9,7 @@ const URL = 'http://localhost:8765/';
   const report = { errors: [], overflow: [], timings: {}, contrast: [] };
 
   const fresh = async (opts = {}) => {
-    const ctx = await b.newContext({ serviceWorkers: 'block', ...opts });
+    const ctx = await b.newContext({ serviceWorkers: 'block', ...opts }); ctx.setDefaultTimeout(8000);
     const p = await ctx.newPage();
     p.on('pageerror', e => report.errors.push(e.message));
     p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) report.errors.push(m.text()); });
@@ -43,7 +43,7 @@ const URL = 'http://localhost:8765/';
   });
   await step('naar vandaag', async () => { await p.click('text=Naar vandaag'); });
   await step('gebruikt-stempel', async () => { await p.click('.used-b >> nth=0'); await p.click('text=Ze begrepen me'); });
-  await step('situaties', async () => { await p.click('nav >> text=Situaties'); });
+  await step('leren', async () => { await p.click('nav >> text=Leren'); if (!await p.$('.train')) throw new Error('geen trainkaart'); });
   await step('situatie zinnen', async () => { await p.click('.cat >> nth=0 >> text=Zinnen'); await p.click('[aria-label="Terug naar situaties"]'); });
   await step('zinnenboek', async () => {
     await p.click('nav >> text=Zinnenboek');
