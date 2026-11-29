@@ -1247,12 +1247,14 @@ DICT.push(
 );
 ovr('kort','好的 不用了，谢谢 我不要 谢谢 对不起 没关系 不好意思 等一下 是的 不是 可以 不可以 我不知道 没问题 再见 不客气');
 Object.assign(EMO,{'要，谢谢':'✅','好啊':'😊','不要，谢谢':'🙅','不感兴趣':'🚫','我只是看看':'👀','我不需要':'✋','不用帮忙':'✋','不坐车':'🚫🚕','我们自己走':'🚶','我已经有了':'✅','我已经买了':'🛍️','够了，谢谢':'✋','一点点':'🤏','就这样':'👌','当然':'👍','也许':'🤔','我想想':'💭','借过':'🚶','你先请':'🙇','麻烦你':'🙏','辛苦了':'🙏','不用找了':'🪙','不急':'🐢','马上':'⏱️','没事':'🙂','真的吗？':'😮','我很好':'😊','还好':'😐','我吃过了':'🍽️','一会儿见':'👋','明天见':'📅','抱歉':'😔','加油！':'💪','你很好看，可以给你拍张照吗？':'📸'});
+// Korte knoptekst voor lange zinnen; het grote scherm toont de volledige zin.
+const KORT_SHORT={'你很好看，可以给你拍张照吗？':'Foto vragen'};
 const KORT_ORDER=['要，谢谢','不要，谢谢','不用了，谢谢','不感兴趣','我只是看看','你很好看，可以给你拍张照吗？','好的','是的','不是','谢谢','对不起','不好意思','借过','等一下','我不需要','没关系','够了，谢谢','一点点','可以','不可以','我不知道','没问题','再见'];
 function kortList(){const list=PHRASES.filter(p=>p.c==='kort');const ix=z=>{const i=KORT_ORDER.indexOf(z);return i<0?99:i};return list.slice().sort((a,b)=>ix(a.zh)-ix(b.zh))}
 function quickGrid(n,play){const L=kortList().slice(0,n||999);
-  return h('div',{class:'qgrid'},...L.map(p=>h('button',{class:'qbtn',onclick:()=>{showBig(p);if(play)say(p)}},h('span',{class:'qe','aria-hidden':'true'},emoOf(p)),h('span',{class:'qt'},h('span',{class:'qnl'},p.nl),h('span',{class:'han qzh'},p.zh)))))}
+  return h('div',{class:'qgrid'},...L.map(p=>h('button',{class:'qbtn',onclick:()=>{showBig(p);if(play)say(p)}},h('span',{class:'qe','aria-hidden':'true'},emoOf(p)),h('span',{class:'qt'},h('span',{class:'qnl'},KORT_SHORT[p.zh]||p.nl),h('span',{class:'han qzh'},p.zh)))))}
 function quickCarousel(onAll){const L=kortList();
-  const track=h('div',{class:'qcar',role:'list','aria-label':'Snelle antwoorden, veeg opzij voor meer'},...L.map(p=>h('button',{class:'qbtn',role:'listitem',onclick:()=>{showBig(p);say(p)}},h('span',{class:'qe','aria-hidden':'true'},emoOf(p)),h('span',{class:'qt'},h('span',{class:'qnl'},p.nl),h('span',{class:'han qzh'},p.zh)))));
+  const track=h('div',{class:'qcar',role:'list','aria-label':'Snelle antwoorden, veeg opzij voor meer'},...L.map(p=>h('button',{class:'qbtn',role:'listitem',onclick:()=>{showBig(p);say(p)}},h('span',{class:'qe','aria-hidden':'true'},emoOf(p)),h('span',{class:'qt'},h('span',{class:'qnl'},KORT_SHORT[p.zh]||p.nl),h('span',{class:'han qzh'},p.zh)))));
   const thumb=h('i');const bar=h('div',{class:'qbar','aria-hidden':'true'},thumb);
   const upd=()=>{const sw=track.scrollWidth,cw=track.clientWidth;if(!sw)return;const vis=Math.min(1,cw/sw),max=sw-cw;thumb.style.width=(vis*100)+'%';thumb.style.left=(max>0?track.scrollLeft/max*(1-vis)*100:0)+'%';bar.hidden=vis>=1};
   track.addEventListener('scroll',upd,{passive:true});requestAnimationFrame(upd);
