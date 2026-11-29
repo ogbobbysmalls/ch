@@ -29,6 +29,7 @@ const URL = 'http://localhost:8765/';
     catch (e) { report.errors.push(label + ': ' + e.message.split('\n')[0]); }
   };
   await step('home', async () => {});
+  await step('carrousel', async () => { const r = await p.$eval('.qcar', e => { const a = e.scrollLeft; e.scrollLeft = 400; return [e.scrollWidth > e.clientWidth, e.scrollLeft > a]; }); if (!r[0] || !r[1]) throw new Error('carrousel scrolt niet ' + r); await p.$eval('.qcar', e => { e.scrollLeft = 0; }); });
   await step('snel antwoord', async () => { await p.click('.qbtn >> nth=0'); await p.click('.show >> text=Sluiten'); });
   await step('train 2 min', async () => {
     await p.click('.train .chip >> text="2 min"');
@@ -41,7 +42,7 @@ const URL = 'http://localhost:8765/';
     }
     if (!await p.$('text=Goed gedaan')) throw new Error('sessie niet afgerond');
   });
-  await step('naar vandaag', async () => { await p.click('text=Naar vandaag'); });
+  await step('naar home', async () => { await p.click('text=Naar home'); });
   await step('gebruikt-stempel', async () => { await p.click('.used-b >> nth=0'); await p.click('text=Ze begrepen me'); });
   await step('leren', async () => { await p.click('nav >> text=Leren'); if (!await p.$('.train')) throw new Error('geen trainkaart'); });
   await step('situatie zinnen', async () => { await p.click('.cat >> nth=0 >> text=Zinnen'); await p.click('[aria-label="Terug naar situaties"]'); });
@@ -94,7 +95,7 @@ const URL = 'http://localhost:8765/';
     let t0 = Date.now(); await f.p.click('nav >> text=Zinnenboek'); await f.p.waitForSelector('#sec-kort .list'); report.timings.zinnenboekEersteBeeld4x = Date.now() - t0;
     await f.p.waitForSelector('#sec-begrip .list'); report.timings.zinnenboekCompleet4x = Date.now() - t0;
     t0 = Date.now(); await f.p.type('#bsearch', 'rekening', { delay: 60 }); await f.p.waitForTimeout(350); report.timings.typen8letters4x = Date.now() - t0;
-    t0 = Date.now(); await f.p.click('nav >> text=Vandaag'); await f.p.waitForSelector('.train'); report.timings.home4x = Date.now() - t0;
+    t0 = Date.now(); await f.p.click('nav >> text=Home'); await f.p.waitForSelector('.train'); report.timings.home4x = Date.now() - t0;
     await f.ctx.close();
   }
 
